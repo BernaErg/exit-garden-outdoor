@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-t-title="pageTitle">EXIT Garden — Barbekü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#626148;--olive-dark:#4a4a35;--cream:#F5F0E8;--cream-mid:#EDE5D6;--dark:#1C1612;--muted:#8A7E70;--border:#D9CFBC;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--cream);color:var(--dark);font-family:'Montserrat',sans-serif;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--cream);border-bottom:1px solid var(--border);padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;}
+.logo-img{height:36px;}
+.nav-links{list-style:none;display:flex;gap:32px;}
+.nav-links a{text-decoration:none;color:var(--dark);font-size:12px;letter-spacing:.08em;text-transform:uppercase;}
+.nav-links a:hover{color:var(--olive);}
+.nav-lang{display:flex;gap:8px;font-size:11px;letter-spacing:.06em;}
+.nav-lang span{cursor:pointer;color:var(--muted);}
+.nav-lang span.on{color:var(--dark);font-weight:600;}
+.page-wrap{padding:120px 40px 80px;}
+.breadcrumb{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:40px;}
+.breadcrumb a{color:var(--muted);text-decoration:none;}
+.breadcrumb a:hover{color:var(--olive);}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;max-width:1200px;}
+.gallery{position:sticky;top:100px;align-self:start;}
+.gallery-main{background:var(--cream-mid);border-radius:4px;overflow:hidden;margin-bottom:12px;}
+.gallery-main img{width:100%;height:520px;object-fit:cover;display:block;}
+.gallery-thumbs{display:flex;gap:8px;}
+.thumb{width:72px;height:72px;border-radius:3px;overflow:hidden;cursor:pointer;border:2px solid transparent;flex-shrink:0;}
+.thumb.active,.thumb:hover{border-color:var(--olive);}
+.thumb img{width:100%;height:100%;object-fit:cover;}
+.product-cat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);margin-bottom:16px;}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:400;line-height:1.1;margin-bottom:24px;}
+.product-desc{font-size:14px;line-height:1.8;color:var(--muted);margin-bottom:40px;}
+.specs{border-top:1px solid var(--border);padding-top:24px;margin-bottom:40px;}
+.specs h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);margin-bottom:16px;}
+.specs table{width:100%;border-collapse:collapse;}
+.specs td{padding:10px 0;font-size:13px;border-bottom:1px solid var(--border);}
+.specs td:first-child{color:var(--muted);width:50%;}
+.btn-contact{display:inline-block;background:var(--olive);color:var(--cream);text-decoration:none;padding:14px 32px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;}
+.btn-contact:hover{background:var(--olive-dark);}
+footer{background:var(--dark);color:var(--cream);padding:48px 40px 24px;}
+.ft-logo{height:32px;filter:brightness(0) invert(1);margin-bottom:12px;}
+.ft-tagline{font-family:'Cormorant Garamond',serif;font-size:16px;color:rgba(255,255,255,.5);margin-bottom:40px;}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-size:11px;color:rgba(255,255,255,.4);}
+</style>
+</head>
+<body>
+<nav id="mainNav">
+  <a href="index.html"><img src="exit-garden-logo.png" class="logo-img" alt="EXIT Garden"></a>
+  <ul class="nav-links">
+    <li><a href="index.html" data-t="navAnasayfa">Anasayfa</a></li>
+    <li><a href="koleksiyon.html" data-t="navKoleksiyon">Koleksiyon</a></li>
+    <li><a href="hakkimizda.html" data-t="navHakkimizda">Hakkımızda</a></li>
+    <li><a href="surdurulebilirlik.html" data-t="navSurdurulebilirlik">Sürdürülebilirlik</a></li>
+    <li><a href="uretim.html" data-t="navUretim">Üretim</a></li>
+    <li><a href="projeler.html" data-t="navProjeler">Projeler</a></li>
+    <li><a href="sss.html" data-t="navSss">SSS</a></li>
+    <li><a href="iletisim.html" data-t="navIletisim">İletişim</a></li>
+  </ul>
+  <div class="nav-lang">
+    <span class="on" data-lang="tr" onclick="setLang('tr')">TR</span>
+    <span style="color:var(--border)">|</span>
+    <span data-lang="en" onclick="setLang('en')">EN</span>
+  </div>
+</nav>
+<div class="page-wrap">
+  <div class="breadcrumb">
+    <a href="koleksiyon.html" data-t="navKoleksiyon">Koleksiyon</a> › 
+    <a href="kategori-barbeku.html" data-t="breadCat">Barbekü</a> › 
+    <span data-t="productName">Barbekü</span>
+  </div>
+  <div class="product-grid">
+    <div class="gallery">
+      <div class="gallery-main">
+        <img id="mainImg" src="barbeku-yeni-1.png" alt="Barbekü">
+      </div>
+      <div class="gallery-thumbs">
+        <div class="thumb active" onclick="switchImg(this,'barbeku-yeni-1.png')"><img src="barbeku-yeni-1.png"></div>
+        <div class="thumb" onclick="switchImg(this,'barbeku-yeni-2.png')"><img src="barbeku-yeni-2.png"></div>
+      </div>
+    </div>
+    <div class="product-info">
+      <div class="product-cat" data-t="productCat">Barbekü</div>
+      <h1 class="product-name" data-t="productName">Barbekü</h1>
+      <p class="product-desc" data-t="productDesc">Alüminyum gövde ve dayanıklı ızgara yüzeyi ile açık alanlara özel tasarlanmış barbekü ünitesi. Kompakt boyutu ve şık tasarımıyla her bahçe ve terasa uyum sağlar.</p>
+      <div class="specs">
+        <h3 data-t="specsTitle">Ölçüler</h3>
+        <table>
+          <tr><td data-t="matLabel">Malzeme</td><td data-t="matVal">Alüminyum</td></tr>
+          <tr><td data-t="colorLabel">Renk</td><td data-t="colorVal">Antrasit</td></tr>
+        </table>
+      </div>
+      <a href="iletisim.html" class="btn-contact" data-t="contactBtn">İletişime Geç →</a>
+    </div>
+  </div>
+</div>
+<footer>
+  <img src="exit-garden-logo.png" class="ft-logo" alt="EXIT Garden">
+  <p class="ft-tagline" data-t="footerTagline">Dış Mekânın Lüks Dili</p>
+  <div class="ft-bottom">© 2027 EXIT Garden. <span data-t="footerRights">Tüm hakları saklıdır.</span></div>
+</footer>
+<script>
+const T={
+  tr:{pageTitle:"EXIT Garden — Barbekü",navAnasayfa:"Anasayfa",navKoleksiyon:"Koleksiyon",navHakkimizda:"Hakkımızda",navSurdurulebilirlik:"Sürdürülebilirlik",navUretim:"Üretim",navProjeler:"Projeler",navSss:"SSS",navIletisim:"İletişim",breadCat:"Barbekü",productCat:"Barbekü",productName:"Barbekü",productDesc:"Alüminyum gövde ve dayanıklı ızgara yüzeyi ile açık alanlara özel tasarlanmış barbekü ünitesi. Kompakt boyutu ve şık tasarımıyla her bahçe ve terasa uyum sağlar.",specsTitle:"Ölçüler",matLabel:"Malzeme",matVal:"Alüminyum",colorLabel:"Renk",colorVal:"Antrasit",contactBtn:"İletişime Geç →",footerTagline:"Dış Mekânın Lüks Dili",footerRights:"Tüm hakları saklıdır."},
+  en:{pageTitle:"EXIT Garden — Barbecue",navAnasayfa:"Home",navKoleksiyon:"Collection",navHakkimizda:"About Us",navSurdurulebilirlik:"Sustainability",navUretim:"Production",navProjeler:"Projects",navSss:"FAQ",navIletisim:"Contact",breadCat:"Barbecue",productCat:"Barbecue",productName:"Barbecue",productDesc:"A barbecue unit designed specifically for outdoor spaces, featuring an aluminum frame and durable grill surface. Its compact size and elegant design complement any garden or terrace.",specsTitle:"Dimensions",matLabel:"Material",matVal:"Aluminum",colorLabel:"Color",colorVal:"Anthracite",contactBtn:"Get in Touch →",footerTagline:"The Language of Outdoor Luxury",footerRights:"All rights reserved."}
+};
+function setLang(lang){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const k=el.getAttribute('data-t');
+    if(T[lang][k])el.textContent=T[lang][k];
+  });
+  document.querySelectorAll('[data-t-title]').forEach(el=>{
+    const k=el.getAttribute('data-t-title');
+    if(T[lang][k])document.title=T[lang][k];
+  });
+  document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>{
+    s.classList.toggle('on',s.getAttribute('data-lang')===lang);
+  });
+  localStorage.setItem('eg-lang',lang);
+}
+function switchImg(thumb,src){
+  document.getElementById('mainImg').src=src;
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+setLang(localStorage.getItem('eg-lang')||'tr');
+</script>
+</body>
+</html>
