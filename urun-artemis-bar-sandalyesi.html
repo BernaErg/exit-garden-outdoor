@@ -4,120 +4,223 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EXIT Garden — Artemis Bar Sandalyesi</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --olive:#626148; --olive-dark:#4a4a35; --olive-light:#8a8a6a;
-      --khaki:#ADA796; --cream:#F5F0E8; --cream-mid:#EDE5D6; --cream-dark:#E3D9C8;
-      --white:#FDFAF6; --dark:#1C1612; --dark-mid:#3A3228; --border:#D9CFBC; --muted:#8A7E70; --beige:#C4AB8A;
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --olive:#626148;--olive-dark:#4a4a35;--cream:#F5F0E8;
+      --cream-mid:#EDE5D6;--dark:#1C1612;--muted:#8A7E70;--border:#D9CFBC;
     }
-    html { scroll-behavior: smooth; }
-    body { font-family:'Montserrat',sans-serif; background:var(--cream); color:var(--dark); overflow-x:hidden; font-size:13px; line-height:1.75; }
-    img { display:block; max-width:100%; }
-    a { text-decoration:none; color:inherit; }
-    .annbar { background:var(--olive); color:rgba(255,255,255,.88); text-align:center; padding:9px 20px; font-size:10px; letter-spacing:.32em; text-transform:uppercase; }
-    nav { position:fixed; top:34px; left:0; right:0; z-index:200; padding:4px 64px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; transition:background .4s,padding .3s,top .4s; }
-    nav.scrolled { top:0; background:rgba(253,250,246,.97); padding:4px 64px; border-bottom:1px solid var(--border); }
-    nav.page-nav { top:0; background:rgba(253,250,246,.97); padding:4px 64px; border-bottom:1px solid var(--border); }
-    .nav-logo { height:68px; width:auto; display:block; }
-    .logo-wordmark { display:flex; flex-direction:column; align-items:center; text-decoration:none; gap:3px; }
-    .logo-exit { font-family:'Philosopher',serif; font-size:24px; font-weight:400; letter-spacing:.18em; text-transform:uppercase; color:var(--dark); line-height:1; transition:color .2s; }
-    .logo-sub { font-family:'Philosopher',serif; font-size:9px; font-weight:400; letter-spacing:.40em; text-transform:uppercase; color:var(--olive); line-height:1; transition:color .2s; }
+    body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--dark);font-size:13px;line-height:1.75}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
 
-    .nav-divider { display:flex; align-items:center; gap:7px; width:100px; margin:0 auto 2px; }
-    .nav-divider::before, .nav-divider::after { content:''; flex:1; height:0.5px; background:var(--olive); opacity:.45; }
-    .nav-gem { width:4px; height:4px; border:0.5px solid var(--olive); transform:rotate(45deg); opacity:.6; flex-shrink:0; }
-    .hero-active .nav-divider::before, .hero-active .nav-divider::after { background:rgba(255,255,255,.35); opacity:1; }
-    .hero-active .nav-gem { border-color:rgba(255,255,255,.35); opacity:1; }
+    /* ── NAV ── */
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 64px;
+      display:flex;align-items:center;justify-content:space-between;
+      background:rgba(245,240,232,.97);border-bottom:1px solid var(--border);}
+    .logo-img{height:52px;width:auto;object-fit:contain}
+    .nav-links{display:flex;gap:32px;list-style:none}
+    .nav-links a{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+      color:var(--dark);position:relative;transition:color .2s}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+      background:var(--olive);transform:scaleX(0);transition:transform .3s ease}
+    .nav-links a:hover{color:var(--olive)}
+    .nav-links a:hover::after{transform:scaleX(1)}
+    .nav-lang{font-size:10px;letter-spacing:.15em;display:flex;gap:6px;color:var(--muted)}
+    .nav-lang span{cursor:pointer;transition:color .2s}
+    .nav-lang span.on{color:var(--dark);border-bottom:1px solid var(--dark);padding-bottom:1px}
 
-    .nav-links { display: flex; gap: 20px; list-style: none; }
-    .nav-links a { font-size:12px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--dark); position:relative; transition:color .2s; }
-    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--olive); transform:scaleX(0); transition:transform .3s ease; }
-    .nav-links a:hover { color:var(--olive); }
-    .nav-links a:hover::after { transform:scaleX(1); }
-    .nav-links a.active { color:var(--olive); }
-    .nav-links a.active::after { transform:scaleX(1); }
-    .nav-right { position:absolute; top:50%; right:64px; transform:translateY(-50%); display:flex; align-items:center; gap:24px; }
-    .nav-lang { font-size:10px; letter-spacing:.15em; display:flex; gap:6px; color:var(--muted); }
-    .nav-lang span { cursor:pointer; transition:color .2s; }
-    .nav-lang span.on { color:var(--dark); border-bottom:1px solid var(--dark); padding-bottom:1px; }
-    .nav-icon { cursor:pointer; opacity:.65; transition:opacity .2s; }
-    .nav-icon:hover { opacity:1; }
-    .prod-page { padding:140px 80px 96px; max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
-    .prod-page-img { width:100%; aspect-ratio:3/4; overflow:hidden; background:var(--cream-mid); }
-    .prod-page-img img { width:100%; height:100%; object-fit:cover; }
-    .prod-page-body { padding-top:24px; }
-    .prod-page-back { font-size:10px; letter-spacing:.22em; color:var(--muted); text-transform:uppercase; margin-bottom:40px; display:inline-flex; align-items:center; gap:8px; transition:color .2s; }
-    .prod-page-back:hover { color:var(--olive); }
-    .prod-page-name { font-family:'Cormorant Garamond',serif; font-size:clamp(42px,5vw,72px); font-weight:300; line-height:1.05; margin-bottom:10px; }
-    .prod-page-cat { font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted); margin-bottom:32px; }
-    .prod-page-price { font-size:13px; font-weight:500; color:var(--dark); padding:20px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-    footer { background: var(--olive-dark); color:var(--cream); padding:88px 80px 40px; }
-    .ft-top { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:56px; padding-bottom:64px; border-bottom:1px solid rgba(255,255,255,.09); margin-bottom:36px; }
-    .ft-logo { height:60px; width:auto; filter:brightness(0) invert(1); margin-bottom:24px; }
-    .ft-tagline { font-size:12px; line-height:1.85; color:rgba(245,240,232,.4); margin-bottom:28px; }
-    .ft-social { display:flex; gap:14px; }
-    .ft-social a { width:34px; height:34px; border:1px solid rgba(255,255,255,.18); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; color:rgba(245,240,232,.5); transition:border-color .2s,color .2s; }
-    .ft-social a:hover { border-color:var(--khaki); color:var(--khaki); }
-    .ft-col-title { font-size:9px; letter-spacing:.35em; text-transform:uppercase; color:var(--khaki); margin-bottom:24px; }
-    .ft-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
-    .ft-links a { font-size:12px; color:rgba(245,240,232,.48); transition:color .2s; }
-    .ft-links a:hover { color:var(--cream); }
-    .ft-bottom { display:flex; justify-content:space-between; align-items:center; font-size:10px; color:rgba(245,240,232,.25); }
-    .fu { opacity:0; transform:translateY(32px); transition:opacity .8s ease,transform .8s ease; }
-    .fu.vis { opacity:1; transform:translateY(0); }
-    [data-t] { transition:opacity .18s ease; }
-  </style>
+    /* ── PAGE ── */
+    .page-wrap{max-width:1240px;margin:0 auto;padding:120px 40px 80px}
+    .breadcrumb{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:40px}
+    .breadcrumb a{transition:color .2s}.breadcrumb a:hover{color:var(--olive)}
+    .breadcrumb span{margin:0 10px;opacity:.4}
+
+    /* ── PRODUCT LAYOUT ── */
+    .product-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+
+    /* Gallery */
+    .gallery{position:sticky;top:100px}
+    .gallery-main{aspect-ratio:1/1;overflow:hidden;background:var(--cream-mid)}
+    .gallery-main img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+    .gallery-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .thumb{width:72px;height:72px;cursor:pointer;background-size:cover;background-position:center;
+      opacity:.55;transition:opacity .2s;border:2px solid transparent}
+    .thumb.active{opacity:1;border-color:var(--olive)}
+
+    /* Info */
+    .product-cat{font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+      color:var(--olive);margin-bottom:16px}
+    .product-name{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,4vw,60px);
+      font-weight:300;line-height:1.05;margin-bottom:24px}
+    .product-desc{font-size:13px;color:var(--muted);line-height:1.85;max-width:420px;margin-bottom:40px}
+
+    /* Specs */
+    .specs{margin-bottom:40px}
+    .specs-title{font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+      color:var(--muted);margin-bottom:16px}
+    .specs-table{width:100%;border-collapse:collapse}
+    .specs-table tr{border-bottom:1px solid var(--border)}
+    .specs-table tr:first-child{border-top:1px solid var(--border)}
+    .spec-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);padding:12px 0;width:50%}
+    .spec-val{font-size:13px;padding:12px 0;font-weight:500}
+
+    /* CTA */
+    .btn-contact{display:inline-flex;align-items:center;gap:12px;
+      background:var(--olive);color:#fff;padding:14px 36px;
+      font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+      transition:background .25s}
+    .btn-contact:hover{background:var(--olive-dark)}
+
+    /* ── FOOTER ── */
+    footer{background:var(--dark);color:var(--cream);padding:64px 80px 32px;margin-top:120px}
+    .ft-logo{height:48px;width:auto;margin-bottom:20px}
+    .ft-tagline{font-size:12px;line-height:1.9;opacity:.6;margin-bottom:32px;max-width:280px}
+    .ft-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);
+      display:flex;justify-content:space-between;font-size:11px;opacity:.45;letter-spacing:.08em}
+
+    
+  
+    /* yatay galeri */
+    .page-wrap{max-width:1440px;padding-left:48px;padding-right:48px}
+    .product-grid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:56px}
+    .gallery-main{aspect-ratio:16/9;background:var(--cream-mid)}
+    .gallery-main img{object-fit:contain}
+    .gallery-thumbs{gap:10px}
+    .thumb{width:104px;height:64px}
+    .product-desc{max-width:none}
+    @media(max-width:900px){.page-wrap{padding-left:20px;padding-right:20px}.product-grid{grid-template-columns:1fr;gap:32px}.gallery{position:static}}
+</style>
 </head>
 <body>
-<nav id="mainNav" class="page-nav">
-  <a href="index.html" class="logo-wordmark">
-    <img src="exit-garden-logo.png" alt="EXIT Garden" class="nav-logo">
-  </a>
+<nav id="mainNav">
+  <a href="index.html"><img src="exit-garden-logo.png" alt="EXIT Garden" class="logo-img"></a>
   <ul class="nav-links">
-    <li><a href="koleksiyon.html" class="active" data-t="navCollections">Koleksiyonlar</a></li>
-    <li><a href="about.html" data-t="navStory">Hakkımızda</a></li>
-    <li><a href="projeler.html" data-t="navProjects">Projeler</a></li>
-    <li><a href="etkinlikler-fuarlar.html" data-t="navEvents">Etkinlikler</a></li>
-    <li><a href="uretim.html" data-t="navUretim">Üretim</a></li>
-    <li><a href="surdurulebilirlik.html" data-t="navSurdurulebilirlik">Sürdürülebilirlik</a></li>
-    <li><a href="iletisim.html" data-t="navContact">İletişim</a></li>
-    <li><a href="sss.html" data-t="navSSS">SSS</a></li>
+    <li><a href="koleksiyon.html" data-t="navCollections">Koleksiyonlar</a></li>
+<li><a href="about.html" data-t="navStory">Hakkımızda</a></li>
+<li><a href="projeler.html" data-t="navProjects">Projeler</a></li>
+<li><a href="etkinlikler-fuarlar.html" data-t="navEvents">Etkinlikler</a></li>
+<li><a href="uretim.html" data-t="navUretim">Üretim</a></li>
+<li><a href="surdurulebilirlik.html" data-t="navSurdurulebilirlik">Sürdürülebilirlik</a></li>
+<li><a href="iletisim.html" data-t="navContact">İletişim</a></li>
+<li><a href="sss.html" data-t="navSSS">SSS</a></li>
   </ul>
-  <div class="nav-right">
-    <div class="nav-lang"><span class="on" data-lang="tr" onclick="setLang('tr')">TR</span><span style="opacity:.3;cursor:default;">/</span><span data-lang="en" onclick="setLang('en')">EN</span></div>
-    <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M12 12 L16 16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+  <div class="nav-lang">
+    <span class="on" data-lang="tr" onclick="setLang('tr')">TR</span>
+    <span style="opacity:.3">/</span>
+    <span data-lang="en" onclick="setLang('en')">EN</span>
   </div>
 </nav>
-<div class="prod-page fu">
-  <div class="prod-page-img"><img src="artemis-bar-sandalyesi.png" alt="Artemis Bar Sandalyesi"></div>
-  <div class="prod-page-body">
-    <a href="kategori-bar-bistro.html" class="prod-page-back" data-t="backLink">← Bar &amp; Bistro</a>
-    <h1 class="prod-page-name">Artemis Bar Sandalyesi</h1>
-    <div class="prod-page-cat" data-t="prodCat">Bar &amp; Bistro</div>
-    <div class="prod-page-price" data-t="prodContact">Fiyat için iletişime geçin</div>
+<div class="page-wrap">
+  <div class="breadcrumb">
+    <a href="koleksiyon.html" data-t="navCollections">Koleksiyonlar</a>
+    <span>›</span>
+    <a href="kategori-bar-barbeku.html" data-t="breadCat">Bar, Bistro & Barbekü</a>
+    <span>›</span>
+    <span data-t="breadProduct">Artemis Bar Sandalyesi</span>
+  </div>
+  <div class="product-grid">
+    <div class="gallery">
+      <div class="gallery-main"><img id="mainImg" src="artemis-bar-sandalye-yeni-1.png" alt="Artemis Bar Sandalyesi"></div>
+      <div class="gallery-thumbs">
+<div class="thumb active" onclick="switchImg(this,'artemis-bar-sandalye-yeni-1.png')" style="background-image:url('artemis-bar-sandalye-yeni-1.png')"></div>
+<div class="thumb" onclick="switchImg(this,'artemis-bar-sandalye-yeni-2.png')" style="background-image:url('artemis-bar-sandalye-yeni-2.png')"></div>
+      </div>
+    </div>
+    <div class="product-info">
+      <div class="product-cat" data-t="productCat">Bar, Bistro & Barbekü</div>
+      <h1 class="product-name" data-t="productName">Artemis Bar Sandalyesi</h1>
+      <p class="product-desc" data-t="productDesc">Örgü halat tasarımlı, dayanıklı alüminyum profil iskeletli bar sandalyesi. Oturma yüzeyinde dış mekâna uygun su itici kumaş kullanılmıştır.</p>
+      <div class="specs">
+        <div class="specs-title" data-t="specsTitle">Ürün Ölçüleri</div>
+        <table class="specs-table"><tr><td class="spec-label" data-t="sl0">Ölçüler (G × D × Y)</td><td class="spec-val" data-t="sv0">56,5 × 60 × Y 109,5 cm</td></tr><tr><td class="spec-label" data-t="sl1">İstiflenebilirlik</td><td class="spec-val" data-t="sv1">İstiflenemez</td></tr><tr><td class="spec-label" data-t="sl2">Malzeme</td><td class="spec-val" data-t="sv2">Alüminyum iskelet</td></tr></table>
+      </div>
+      <a href="iletisim.html" class="btn-contact" data-t="contactBtn">İletişime Geç &nbsp;→</a>
+    </div>
   </div>
 </div>
-
 <footer>
-  <div class="ft-top">
-    <div><img class="ft-logo" src="exit-garden-logo.png" alt="EXIT Garden" onerror="this.style.display='none'"><p class="ft-tagline" data-t="ftTagline">Zamansız dış mekânlar için tasarlandı.<br>Türkiye ve Dünya Geneli Projeler<br>www.exitgarden.com</p><div class="ft-social"><a href="#" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="#" title="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7 10v7M7 7v.5M11 17v-4c0-1.5 1-3 3-3s3 1 3 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div></div>
-    <div><div class="ft-col-title" data-t="ftCol1">Koleksiyonlar</div><ul class="ft-links"><li><a href="koleksiyon.html" data-t="ftLink1a">Oturma Grupları</a></li><li><a href="koleksiyon.html" data-t="ftLink1b">Şezlonglar</a></li><li><a href="koleksiyon.html" data-t="ftLink1c">Yemek Setleri ve Bistrolar</a></li><li><a href="koleksiyon.html" data-t="ftLink1d">Sehpalar</a></li></ul></div>
-    <div><div class="ft-col-title" data-t="ftCol2">Şirket</div><ul class="ft-links"><li><a href="about.html" data-t="ftLink2a">Hakkımızda</a></li><li><a href="index.html#projects" data-t="ftLink2b">Projeler</a></li><li><a href="#" data-t="ftLink2c">Malzemeler</a></li><li><a href="index.html#projects" data-t="ftLink2d">B2B &amp; Otelcilik</a></li><li><a href="ziyaret-edin.html" data-t="ftLink2e">Showroom</a></li></ul></div>
-    <div><div class="ft-col-title" data-t="ftCol3">İletişim</div><ul class="ft-links"><li><a href="mailto:info@exitgarden.com.tr">info@exitgarden.com.tr</a></li><li><a href="tel:02244110724">0 224 411 07 24</a></li><li style="margin-top:4px;"><a href="https://wa.me/905547784570" target="_blank" rel="noopener" style="font-size:12px;color:rgba(245,240,232,.48);">WhatsApp: +90 554 778 45 70</a></li></ul></div>
+  <img src="exit-garden-logo.png" alt="EXIT Garden" class="ft-logo">
+  <p class="ft-tagline" data-t="ftTagline">Zamansız dış mekânlar için tasarlandı.<br>Türkiye — Dünya Geneli Projeler</p>
+  <div class="ft-bottom">
+    <span data-t="ftCopyright">© 2026 EXIT Garden. Tüm hakları saklıdır.</span>
+    <span data-t="ftMotto">Tasarım · Kalite · Deneyim</span>
   </div>
-  <div class="ft-bottom"><span data-t="ftCopyright">© 2025 EXIT Garden. Tüm hakları saklıdır.</span><span data-t="ftMotto">Tasarım · Kalite · Deneyim</span></div>
 </footer>
 <script>
-  const T = {
-    tr: { pageTitle:'EXIT Garden — Artemis Bar Sandalyesi', annbar:'2026 Koleksiyonu &nbsp;·&nbsp; Dünya Geneli Teslimat', navCollections:'Koleksiyonlar', navStory:'Hakkımızda', navProjects:'Projeler', navContact:'İletişim', navSSS:'SSS', navDesigners:'Tasarımcılar', navEvents:'Etkinlikler', navUretim:'Üretim', navSurdurulebilirlik:'Sürdürülebilirlik', navLounge:'EXIT Lounge', backLink:'← Bar &amp; Bistro', prodCat:'Bar &amp; Bistro', prodContact:'Fiyat için iletişime geçin', ftTagline:'Zamansız dış mekânlar için tasarlandı.<br>Türkiye ve Dünya Geneli Projeler<br>www.exitgarden.com', ftCol1:'Koleksiyonlar', ftLink1a:'Oturma Grupları', ftLink1b:'Şezlonglar', ftLink1c:'Yemek Setleri ve Bistrolar', ftLink1d:'Sehpalar', ftLink1e:'Aksesuarlar', ftCol2:'Şirket', ftLink2a:'Hakkımızda', ftLink2b:'Projeler', ftLink2c:'Malzemeler', ftLink2d:'B2B &amp; Otelcilik', ftLink2e:'Showroom', ftCol3:'İletişim', ftCopyright:'© 2025 EXIT Garden. Tüm hakları saklıdır.', ftMotto:'Tasarım · Kalite · Deneyim' },
-    en: { pageTitle:'EXIT Garden — Artemis Bar Chair', annbar:'New 2026 Collection &nbsp;·&nbsp; Worldwide Delivery', navCollections:'Collections', navStory:'About Us', navProjects:'Projects', navContact:'Contact', navSSS:'FAQ', navDesigners:'Designers', navEvents:'Events', navLounge:'EXIT Lounge', backLink:'← Bar &amp; Bistro', prodCat:'Bar &amp; Bistro', prodContact:'Contact for pricing', ftTagline:'Crafted for timeless outdoor spaces.<br>Türkiye and Worldwide Projects<br>www.exitgarden.com', ftCol1:'Collections', ftLink1a:'Seating Groups', ftLink1b:'Sun Loungers', ftLink1c:'Dining Sets & Bistro', ftLink1d:'Side Tables', ftLink1e:'Accessories', ftCol2:'Company', ftLink2a:'About Us', ftLink2b:'Projects', ftLink2c:'Materials', ftLink2d:'B2B &amp; Hospitality', ftLink2e:'Showroom', ftCol3:'Contact', ftCopyright:'© 2025 EXIT Garden. All rights reserved.', ftMotto:'Design · Quality · Experience' }
-  };
-  function setLang(lang) { document.documentElement.lang=lang; document.title=T[lang].pageTitle; document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(T[lang][k]!==undefined)el.innerHTML=T[lang][k];}); document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>s.classList.toggle('on',s.dataset.lang===lang)); localStorage.setItem('eg-lang',lang); }
-  const nav=document.getElementById('mainNav'); window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10),{passive:true});
-  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:0.1}); document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
-  setLang(localStorage.getItem('eg-lang')||'tr');
+const T = {
+ "tr": {
+  "navCollections": "Koleksiyonlar",
+  "navStory": "Hakkımızda",
+  "navProjects": "Projeler",
+  "navEvents": "Etkinlikler",
+  "navUretim": "Üretim",
+  "navSurdurulebilirlik": "Sürdürülebilirlik",
+  "navContact": "İletişim",
+  "navSSS": "SSS",
+  "ftTagline": "Zamansız dış mekânlar için tasarlandı.\nTürkiye — Dünya Geneli Projeler",
+  "ftCopyright": "© 2026 EXIT Garden. Tüm hakları saklıdır.",
+  "ftMotto": "Tasarım · Kalite · Deneyim",
+  "pageTitle": "EXIT Garden — Artemis Bar Sandalyesi",
+  "breadCat": "Bar, Bistro & Barbekü",
+  "breadProduct": "Artemis Bar Sandalyesi",
+  "productCat": "Bar, Bistro & Barbekü",
+  "productName": "Artemis Bar Sandalyesi",
+  "productDesc": "Örgü halat tasarımlı, dayanıklı alüminyum profil iskeletli bar sandalyesi. Oturma yüzeyinde dış mekâna uygun su itici kumaş kullanılmıştır.",
+  "specsTitle": "Ürün Ölçüleri",
+  "contactBtn": "İletişime Geç →",
+  "sl0": "Ölçüler (G × D × Y)",
+  "sv0": "56,5 × 60 × Y 109,5 cm",
+  "sl1": "İstiflenebilirlik",
+  "sv1": "İstiflenemez",
+  "sl2": "Malzeme",
+  "sv2": "Alüminyum iskelet"
+ },
+ "en": {
+  "navCollections": "Collections",
+  "navStory": "About Us",
+  "navProjects": "Projects",
+  "navEvents": "Events",
+  "navUretim": "Production",
+  "navSurdurulebilirlik": "Sustainability",
+  "navContact": "Contact",
+  "navSSS": "FAQ",
+  "ftTagline": "Designed for timeless outdoor spaces.\nTurkey — Global Projects",
+  "ftCopyright": "© 2026 EXIT Garden. All rights reserved.",
+  "ftMotto": "Design · Quality · Experience",
+  "pageTitle": "EXIT Garden — Artemis Bar Chair",
+  "breadCat": "Bar, Bistro & Barbecue",
+  "breadProduct": "Artemis Bar Chair",
+  "productCat": "Bar, Bistro & Barbecue",
+  "productName": "Artemis Bar Chair",
+  "productDesc": "A bar chair with a woven rope design and a durable aluminium profile frame. The seat uses water-repellent fabric suitable for outdoor use.",
+  "specsTitle": "Dimensions",
+  "contactBtn": "Get in Touch →",
+  "sl0": "Dimensions (W × D × H)",
+  "sv0": "56.5 × 60 × H 109.5 cm",
+  "sl1": "Stackable",
+  "sv1": "No",
+  "sl2": "Material",
+  "sv2": "Aluminium frame"
+ }
+};
+
+function setLang(lang){
+  document.documentElement.lang = lang === 'tr' ? 'tr' : 'en';
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t'); if(T[lang][k]!==undefined) el.textContent=T[lang][k];});
+  document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>s.classList.toggle('on',s.getAttribute('data-lang')===lang));
+  const pt=T[lang]['pageTitle']; if(pt) document.title=pt;
+  localStorage.setItem('eg-lang',lang);
+}
+function switchImg(thumb,src){
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+  thumb.classList.add('active');
+  const m=document.getElementById('mainImg');
+  if(m){m.style.opacity='0';setTimeout(()=>{m.src=src;m.style.opacity='1';},150);}
+}
+setLang(localStorage.getItem('eg-lang')||'tr');
 </script>
 </body>
 </html>

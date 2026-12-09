@@ -82,6 +82,16 @@
       display:flex;justify-content:space-between;font-size:11px;opacity:.45;letter-spacing:.08em}
 
     
+  
+    /* yatay galeri */
+    .page-wrap{max-width:1440px;padding-left:48px;padding-right:48px}
+    .product-grid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:56px}
+    .gallery-main{aspect-ratio:16/9;background:var(--cream-mid)}
+    .gallery-main img{object-fit:contain}
+    .gallery-thumbs{gap:10px}
+    .thumb{width:104px;height:64px}
+    .product-desc{max-width:none}
+    @media(max-width:900px){.page-wrap{padding-left:20px;padding-right:20px}.product-grid{grid-template-columns:1fr;gap:32px}.gallery{position:static}}
   </style>
 </head>
 <body>
