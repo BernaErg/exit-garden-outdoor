@@ -25,7 +25,7 @@
     .page-header{padding:140px 80px 60px;background:var(--cream)}
     .page-eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--olive);margin-bottom:16px;display:block}
     .page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,80px);font-weight:300;line-height:1.0}
-    .cat-grid{display:grid;padding:0 80px 120px;gap:3px;grid-template-columns:1fr 1fr;}
+    .cat-grid{display:grid;padding:0 80px 80px;gap:3px;grid-template-columns:1fr 1fr;}
     .cat-card{position:relative;overflow:hidden;cursor:pointer;display:block}
     .cat-card:hover .cat-img{transform:scale(1.05)}
     .cat-img-wrap{overflow:hidden}
@@ -40,6 +40,11 @@
     .ft-logo{height:48px;width:auto;margin-bottom:20px}
     .ft-tagline{font-size:12px;line-height:1.9;opacity:.6;max-width:300px}
     .ft-bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;font-size:11px;opacity:.45;letter-spacing:.08em}
+    .color-opts{padding:0 80px 120px;text-align:center}
+    .color-opts .co-eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    .color-opts h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,48px);font-weight:300;margin-bottom:40px;color:var(--dark)}
+    .color-opts img{width:100%;max-width:820px;height:auto;margin:0 auto;box-shadow:0 2px 24px rgba(28,22,18,.08)}
+    @media(max-width:700px){.color-opts{padding:0 20px 80px}}
   </style>
 </head>
 <body>
@@ -91,6 +96,11 @@
     <div class="cat-overlay"><div><div class="cat-name" data-t="cat6Name">Bar, Bistro &amp; Barbekü</div><div class="cat-count" data-t="cat6Count">Bar Masa · Bar Sandalye · Barbekü</div></div><div class="cat-arrow">&#8594;</div></div>
   </a>
 </div>
+<section class="color-opts" id="renk-secenekleri">
+  <div class="co-eyebrow" data-t="coEyebrow">Katalogdan</div>
+  <h2 data-t="coTitle">Renk Seçenekleri</h2>
+  <img src="renk-secenekleri.jpg" alt="Color Options — Aluminum, Fabric, Mesh, Rope" loading="lazy">
+</section>
 <footer>
   <img src="exit-garden-logo.png" alt="EXIT Garden" class="ft-logo">
   <p class="ft-tagline" data-t="ftTagline">Zamansız dış mekânlar için tasarlandı.<br>Türkiye — Dünya Geneli Projeler</p>
@@ -100,7 +110,7 @@
   </div>
 </footer>
 <script>
-const T={tr:{navCollections:'Koleksiyonlar',navStory:'Hakkımızda',navProjects:'Projeler',navEvents:'Etkinlikler',navUretim:'Üretim',navSurdurulebilirlik:'Sürdürülebilirlik',navContact:'İletişim',navSSS:'SSS',colEyebrow:'Tüm Ürünler',colTitle:'Koleksiyon',cat1Name:'Oturma Grupları',cat1Count:'Tekli · İkili · Üçlü Koltuk Setleri',cat2Name:'Şezlonglar',cat2Count:'Şezlong · Daybed',cat3Name:'Masalar',cat3Count:'Yemek · Sehpa · Modüler',cat4Name:'Sandalyeler',cat4Count:'Dış Mekan Sandalyesi',cat5Name:'Sehpalar & Banklar',cat5Count:'Yan Sehpa · Orta Sehpa · Bank',cat6Name:'Bar, Bistro & Barbekü',cat6Count:'Bar Masa · Bar Sandalye · Barbekü',ftTagline:'Zamansız dış mekânlar için tasarlandı.\nTürkiye — Dünya Geneli Projeler',ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.',ftMotto:'Tasarım · Kalite · Deneyim'},en:{navCollections:'Collections',navStory:'About Us',navProjects:'Projects',navEvents:'Events',navUretim:'Production',navSurdurulebilirlik:'Sustainability',navContact:'Contact',navSSS:'FAQ',colEyebrow:'All Products',colTitle:'Collection',cat1Name:'Seating Collections',cat1Count:'Single · Double · Triple Sofa Sets',cat2Name:'Sun Loungers',cat2Count:'Lounger · Daybed',cat3Name:'Tables',cat3Count:'Dining · Side · Modular',cat4Name:'Chairs',cat4Count:'Outdoor Chairs',cat5Name:'Side Tables & Benches',cat5Count:'Side Table · Coffee Table · Bench',cat6Name:'Bar, Bistro & Barbecue',cat6Count:'Bar Table · Bar Chair · Barbecue',ftTagline:'Designed for timeless outdoor spaces.\nTurkey — Global Projects',ftCopyright:'© 2026 EXIT Garden. All rights reserved.',ftMotto:'Design · Quality · Experience'}};
+const T={tr:{navCollections:'Koleksiyonlar',navStory:'Hakkımızda',navProjects:'Projeler',navEvents:'Etkinlikler',navUretim:'Üretim',navSurdurulebilirlik:'Sürdürülebilirlik',navContact:'İletişim',navSSS:'SSS',colEyebrow:'Tüm Ürünler',colTitle:'Koleksiyon',coEyebrow:'Katalogdan',coTitle:'Renk Seçenekleri',cat1Name:'Oturma Grupları',cat1Count:'Tekli · İkili · Üçlü Koltuk Setleri',cat2Name:'Şezlonglar',cat2Count:'Şezlong · Daybed',cat3Name:'Masalar',cat3Count:'Yemek · Sehpa · Modüler',cat4Name:'Sandalyeler',cat4Count:'Dış Mekan Sandalyesi',cat5Name:'Sehpalar & Banklar',cat5Count:'Yan Sehpa · Orta Sehpa · Bank',cat6Name:'Bar, Bistro & Barbekü',cat6Count:'Bar Masa · Bar Sandalye · Barbekü',ftTagline:'Zamansız dış mekânlar için tasarlandı.\nTürkiye — Dünya Geneli Projeler',ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.',ftMotto:'Tasarım · Kalite · Deneyim'},en:{navCollections:'Collections',navStory:'About Us',navProjects:'Projects',navEvents:'Events',navUretim:'Production',navSurdurulebilirlik:'Sustainability',navContact:'Contact',navSSS:'FAQ',colEyebrow:'All Products',colTitle:'Collection',coEyebrow:'From the Catalogue',coTitle:'Color Options for Products',cat1Name:'Seating Collections',cat1Count:'Single · Double · Triple Sofa Sets',cat2Name:'Sun Loungers',cat2Count:'Lounger · Daybed',cat3Name:'Tables',cat3Count:'Dining · Side · Modular',cat4Name:'Chairs',cat4Count:'Outdoor Chairs',cat5Name:'Side Tables & Benches',cat5Count:'Side Table · Coffee Table · Bench',cat6Name:'Bar, Bistro & Barbecue',cat6Count:'Bar Table · Bar Chair · Barbecue',ftTagline:'Designed for timeless outdoor spaces.\nTurkey — Global Projects',ftCopyright:'© 2026 EXIT Garden. All rights reserved.',ftMotto:'Design · Quality · Experience'}};
 function setLang(lang){document.documentElement.lang=lang==='tr'?'tr':'en';document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(T[lang][k]!==undefined)el.textContent=T[lang][k];});document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>s.classList.toggle('on',s.getAttribute('data-lang')===lang));localStorage.setItem('eg-lang',lang);}
 setLang(localStorage.getItem('eg-lang')||'tr');
 </script>
