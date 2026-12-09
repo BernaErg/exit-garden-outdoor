@@ -92,7 +92,13 @@
     .thumb{width:104px;height:64px}
     .product-desc{max-width:none}
     @media(max-width:900px){.page-wrap{padding-left:20px;padding-right:20px}.product-grid{grid-template-columns:1fr;gap:32px}.gallery{position:static}}
-</style>
+
+    /* hover-zoom */
+    .gallery-main{position:relative;cursor:zoom-in;overflow:hidden}
+    .gallery-main img{transition:opacity .3s,transform .15s ease-out;transform-origin:50% 50%}
+    .gallery-main.zoomed img{transform:scale(2.2)}
+    @media(hover:none){.gallery-main{cursor:default}.gallery-main.zoomed img{transform:none}}
+  </style>
 </head>
 <body>
 <nav id="mainNav">
@@ -134,7 +140,7 @@
     <div class="product-info">
       <div class="product-cat" data-t="productCat">Oturma Grupları</div>
       <h1 class="product-name" data-t="productName">Burçe Oturma Grubu</h1>
-      <p class="product-desc" data-t="productDesc">Burçe; midi koltuk, tekli koltuk ve orta sehpadan oluşan oturma grubudur. Puflar görsel amaçlıdır, sete dahil değildir.</p>
+      <p class="product-desc" data-t="productDesc">Burçe; midi koltuk, tekli koltuk ve orta sehpadan oluşan oturma grubudur.</p>
       <div class="specs">
         <div class="specs-title" data-t="specsTitle">Ürün Ölçüleri</div>
         <table class="specs-table"><tr><td class="spec-label" data-t="sl0">Midi Koltuk</td><td class="spec-val" data-t="sv0">170 × 80 × Y 85 cm</td></tr><tr><td class="spec-label" data-t="sl1">Tekli Koltuk</td><td class="spec-val" data-t="sv1">70 × 80 × Y 85 cm</td></tr><tr><td class="spec-label" data-t="sl2">Orta Sehpa</td><td class="spec-val" data-t="sv2">70 × 125 × Y 65 cm</td></tr><tr><td class="spec-label" data-t="sl3">Malzeme</td><td class="spec-val" data-t="sv3">Alüminyum iskelet</td></tr></table>
@@ -170,7 +176,7 @@ const T = {
   "breadProduct": "Burçe Oturma Grubu",
   "productCat": "Oturma Grupları",
   "productName": "Burçe Oturma Grubu",
-  "productDesc": "Burçe; midi koltuk, tekli koltuk ve orta sehpadan oluşan oturma grubudur. Puflar görsel amaçlıdır, sete dahil değildir.",
+  "productDesc": "Burçe; midi koltuk, tekli koltuk ve orta sehpadan oluşan oturma grubudur.",
   "specsTitle": "Ürün Ölçüleri",
   "contactBtn": "İletişime Geç →",
   "sl0": "Midi Koltuk",
@@ -199,7 +205,7 @@ const T = {
   "breadProduct": "Burçe Seating Collection",
   "productCat": "Seating Collections",
   "productName": "Burçe Seating Collection",
-  "productDesc": "Burçe is a seating collection with a midi sofa, armchair and coffee table. Ottomans are shown for illustrative purposes only and are not included.",
+  "productDesc": "Burçe is a seating collection with a midi sofa, armchair and coffee table.",
   "specsTitle": "Dimensions",
   "contactBtn": "Get in Touch →",
   "sl0": "Midi Sofa",
@@ -227,6 +233,15 @@ function switchImg(thumb,src){
   if(m){m.style.opacity='0';setTimeout(()=>{m.src=src;m.style.opacity='1';},150);}
 }
 setLang(localStorage.getItem('eg-lang')||'tr');
+
+/* hover-zoom */
+(function(){
+  const box=document.querySelector('.gallery-main'), img=document.getElementById('mainImg');
+  if(!box||!img) return;
+  box.addEventListener('mouseenter',()=>box.classList.add('zoomed'));
+  box.addEventListener('mousemove',e=>{const r=box.getBoundingClientRect();img.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%';});
+  box.addEventListener('mouseleave',()=>{box.classList.remove('zoomed');img.style.transformOrigin='50% 50%';});
+})();
 </script>
 </body>
 </html>

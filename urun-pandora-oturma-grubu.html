@@ -92,7 +92,13 @@
     .thumb{width:104px;height:64px}
     .product-desc{max-width:none}
     @media(max-width:900px){.page-wrap{padding-left:20px;padding-right:20px}.product-grid{grid-template-columns:1fr;gap:32px}.gallery{position:static}}
-</style>
+
+    /* hover-zoom */
+    .gallery-main{position:relative;cursor:zoom-in;overflow:hidden}
+    .gallery-main img{transition:opacity .3s,transform .15s ease-out;transform-origin:50% 50%}
+    .gallery-main.zoomed img{transform:scale(2.2)}
+    @media(hover:none){.gallery-main{cursor:default}.gallery-main.zoomed img{transform:none}}
+  </style>
 </head>
 <body>
 <nav id="mainNav">
@@ -134,7 +140,7 @@
     <div class="product-info">
       <div class="product-cat" data-t="productCat">Oturma Grupları</div>
       <h1 class="product-name" data-t="productName">Pandora Oturma Grubu</h1>
-      <p class="product-desc" data-t="productDesc">Tek sistem, sayısız kombinasyon, sınırsız tasarım özgürlüğü. Tekli ve çift modüllerle yaşam alanınızı yeniden kurgulayın. Puflar görsel amaçlıdır, sete dahil değildir.</p>
+      <p class="product-desc" data-t="productDesc">Tek sistem, sayısız kombinasyon, sınırsız tasarım özgürlüğü. Tekli ve çift modüllerle yaşam alanınızı yeniden kurgulayın.</p>
       <div class="specs">
         <div class="specs-title" data-t="specsTitle">Ürün Ölçüleri</div>
         <table class="specs-table"><tr><td class="spec-label" data-t="sl0">Çift Modül (İkili Koltuk)</td><td class="spec-val" data-t="sv0">118 × 70 × Y 80 cm</td></tr><tr><td class="spec-label" data-t="sl1">Tekli Modül (Koltuk)</td><td class="spec-val" data-t="sv1">58 × 70 × Y 80 cm</td></tr><tr><td class="spec-label" data-t="sl2">Köşe Koltuk</td><td class="spec-val" data-t="sv2">70 × 70 × Y 80 cm</td></tr><tr><td class="spec-label" data-t="sl3">Orta Sehpa 1</td><td class="spec-val" data-t="sv3">60 × 60 × Y 40 cm</td></tr><tr><td class="spec-label" data-t="sl4">Orta Sehpa 2</td><td class="spec-val" data-t="sv4">60 × 120 × Y 65 cm</td></tr><tr><td class="spec-label" data-t="sl5">Orta Sehpa 3</td><td class="spec-val" data-t="sv5">60 × 105 × Y 65 cm</td></tr><tr><td class="spec-label" data-t="sl6">Malzeme</td><td class="spec-val" data-t="sv6">Alüminyum iskelet</td></tr></table>
@@ -170,7 +176,7 @@ const T = {
   "breadProduct": "Pandora Oturma Grubu",
   "productCat": "Oturma Grupları",
   "productName": "Pandora Oturma Grubu",
-  "productDesc": "Tek sistem, sayısız kombinasyon, sınırsız tasarım özgürlüğü. Tekli ve çift modüllerle yaşam alanınızı yeniden kurgulayın. Puflar görsel amaçlıdır, sete dahil değildir.",
+  "productDesc": "Tek sistem, sayısız kombinasyon, sınırsız tasarım özgürlüğü. Tekli ve çift modüllerle yaşam alanınızı yeniden kurgulayın.",
   "specsTitle": "Ürün Ölçüleri",
   "contactBtn": "İletişime Geç →",
   "sl0": "Çift Modül (İkili Koltuk)",
@@ -205,7 +211,7 @@ const T = {
   "breadProduct": "Pandora Seating Collection",
   "productCat": "Seating Collections",
   "productName": "Pandora Seating Collection",
-  "productDesc": "One system, countless combinations, unlimited design freedom. Reimagine your living space with single and double modules. Ottomans are shown for illustrative purposes only and are not included.",
+  "productDesc": "One system, countless combinations, unlimited design freedom. Reimagine your living space with single and double modules.",
   "specsTitle": "Dimensions",
   "contactBtn": "Get in Touch →",
   "sl0": "Double Module (Two-Seater)",
@@ -239,6 +245,15 @@ function switchImg(thumb,src){
   if(m){m.style.opacity='0';setTimeout(()=>{m.src=src;m.style.opacity='1';},150);}
 }
 setLang(localStorage.getItem('eg-lang')||'tr');
+
+/* hover-zoom */
+(function(){
+  const box=document.querySelector('.gallery-main'), img=document.getElementById('mainImg');
+  if(!box||!img) return;
+  box.addEventListener('mouseenter',()=>box.classList.add('zoomed'));
+  box.addEventListener('mousemove',e=>{const r=box.getBoundingClientRect();img.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%';});
+  box.addEventListener('mouseleave',()=>{box.classList.remove('zoomed');img.style.transformOrigin='50% 50%';});
+})();
 </script>
 </body>
 </html>
