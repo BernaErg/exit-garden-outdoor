@@ -9,5 +9,5 @@ rm -f renk-secenekleri.jpg hero-enzo.mp4 hero-nirvana.mp4 hero-tenedos.mp4 athen
  enzo-oturma-grubu-yeni-1.png enzo-oturma-grubu-yeni-2.png enzo-oturma-new-1.png hector-takim-new-1.png hector-takim-new-2.png hector-takim.png \
  nero-1.png nero-2.png nero-3.png nero-4.png nirvana-1.png pandora-1.png pandora-2.png pandora-3.png pandora-4.png tenedos-1.png
 git add -A
-git commit -m "Admin katalog yukleme siteyi gunceller (TR/EN)"
+git commit -m "Mobil uyumluluk: hamburger menu ve duzenler"
 git push origin main

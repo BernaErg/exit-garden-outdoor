@@ -1,0 +1,111 @@
+/* mobile.css: tum sayfalarda ortak mobil/tablet duzeni */
+.nav-burger{display:none;background:none;border:0;padding:0;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;flex-shrink:0}
+.nav-burger span{display:block;width:22px;height:1.5px;background:#1C1612;transition:transform .25s,opacity .2s}
+nav.nav-open .nav-burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+nav.nav-open .nav-burger span:nth-child(2){opacity:0}
+nav.nav-open .nav-burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+@media (max-width:1024px){
+  html,body{overflow-x:hidden}
+  img,video{max-width:100%}
+  nav{flex-direction:row!important;justify-content:space-between!important;align-items:center!important;padding:8px 20px!important;gap:0!important}
+  nav .logo-img,nav .nav-logo{height:38px!important}
+  nav .nav-burger{display:flex}
+  nav .nav-right,nav > .nav-lang{position:static!important;transform:none!important;margin-left:auto!important;margin-right:10px!important}
+  nav .nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0!important;background:rgba(245,240,232,.99);padding:6px 24px 18px;border-bottom:1px solid #D9CFBC;max-height:calc(100vh - 64px);overflow-y:auto}
+  nav.nav-open .nav-links{display:flex!important}
+  nav .nav-links li{width:100%}
+  nav .nav-links a{display:block;padding:15px 0;font-size:12px!important;letter-spacing:.2em!important;border-bottom:1px solid rgba(28,22,18,.07);color:#1C1612!important}
+  nav .nav-links a::after{display:none}
+  nav .nav-divider{display:none}
+}
+
+/* ===== Tablet ve alti ===== */
+@media (max-width:1024px){
+  .annbar{display:none!important}
+  nav,nav.page-nav{top:0!important}
+  .hero{margin-top:var(--nav-h,58px)!important}
+  .intro-text{white-space:normal!important}
+
+  /* yan bosluklar */
+  .intro,.collections,.products,.story,.projects-body,.featured-body,.contact-strip,.page-header,.content,.closing,.quote-strip,.pillars-wrap,.hero-overlay,.page-hero-content,.color-opts,.intro-wrap,.cat-head{padding-left:32px!important;padding-right:32px!important}
+  .gallery-section:has(.photo-grid){padding-left:32px!important;padding-right:32px!important}
+  .pillars{padding-left:32px!important;padding-right:32px!important}
+  footer{padding:56px 32px 32px!important}
+
+  /* gridler */
+  .featured,.projects,.story,.catalog-split{grid-template-columns:1fr!important}
+  .featured{min-height:0!important}
+  .featured-media{min-height:340px}
+  .featured-body,.projects-body{padding-top:48px!important;padding-bottom:48px!important}
+  .projects-media{min-height:320px!important}
+  .projects-stats{flex-wrap:wrap;gap:28px!important}
+  .story{gap:48px!important;padding-top:64px!important;padding-bottom:64px!important}
+  .story-caption{right:0!important;bottom:-16px!important}
+  .pillars-grid{grid-template-columns:1fr!important;gap:40px!important}
+  .pillars{grid-template-columns:1fr!important}
+  .pillar{padding:36px 28px!important}
+  .products-grid,.lg-grid,.col-grid{grid-template-columns:1fr 1fr!important}
+  .products-head{flex-direction:column;align-items:flex-start!important;gap:16px}
+  .contact-strip{flex-direction:column;align-items:flex-start!important;gap:24px;padding-top:48px!important;padding-bottom:48px!important}
+  .ft-top,.footer-inner{grid-template-columns:1fr 1fr!important;gap:36px!important}
+  .ft-bottom,.footer-bottom{flex-direction:column;gap:8px;text-align:center}
+  .photo-grid{grid-template-columns:1fr!important}
+  .photo-slot{height:260px!important}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)!important}
+  .fair-item{grid-template-columns:1fr!important;gap:8px!important}
+  .visit-info-grid,.visit-fairs-grid{grid-template-columns:1fr!important;gap:32px!important}
+  .visit-hero{height:240px!important;margin-bottom:32px!important}
+
+  /* sayfa basliklari / hero */
+  .hero.page-top,.hero{height:auto}
+  .page-header{padding-top:100px!important;padding-bottom:40px!important}
+  .content{padding-top:56px!important;padding-bottom:56px!important}
+  .closing{padding-top:48px!important;padding-bottom:48px!important}
+  .products{padding-top:100px!important;padding-bottom:56px!important}
+  .page-hero{height:55vh!important;min-height:360px!important}
+  .page-hero-content{padding-bottom:40px!important}
+  .intro{padding-top:40px!important;padding-bottom:36px!important}
+  .intro-wrap{padding-top:48px!important;padding-bottom:32px!important}
+  .pillars-wrap{padding-top:48px!important}
+  .pillar-row{padding:32px 0!important}
+  .quote-strip{padding-top:44px!important;padding-bottom:44px!important}
+  .quote-strip blockquote{white-space:normal!important}
+  .factory-strip{height:260px!important}
+  .section-block{padding:36px 0!important}
+  .color-opts{padding-bottom:64px!important}
+
+  /* koleksiyon / kategori / urun */
+  .cat-grid{grid-template-columns:1fr!important;padding:0 20px 60px!important}
+  .cat-overlay{padding:28px 22px 22px!important}
+  .cat-name{font-size:26px!important}
+  .cat-head{padding-top:96px!important}
+  .p-grid{grid-template-columns:1fr 1fr!important;gap:16px!important;padding:0 24px!important}
+  .page-wrap{padding:92px 20px 48px!important}
+  .product-grid{grid-template-columns:1fr!important;gap:28px!important}
+  .gallery{position:static!important}
+  .thumb{width:68px!important;height:46px!important}
+  .product-desc{max-width:none!important}
+  .page-wrap ~ footer{margin-top:40px!important}
+  .gallery-main{max-width:100%}
+}
+
+/* ===== Telefon ===== */
+@media (max-width:600px){
+  .intro,.collections,.products,.story,.projects-body,.featured-body,.contact-strip,.page-header,.content,.closing,.quote-strip,.pillars-wrap,.hero-overlay,.page-hero-content,.color-opts,.intro-wrap,.cat-head,.pillars{padding-left:20px!important;padding-right:20px!important}
+  .gallery-section:has(.photo-grid){padding-left:20px!important;padding-right:20px!important}
+  footer{padding:48px 20px 28px!important}
+  .products-grid,.lg-grid,.col-grid,.ft-top,.footer-inner{grid-template-columns:1fr!important}
+  .p-grid{padding:0 16px!important;gap:12px!important}
+  .p-name{font-size:20px!important}
+  .gallery-grid{grid-template-columns:1fr 1fr!important}
+  .page-hero-title,.hero-title{font-size:clamp(32px,9vw,44px)!important}
+
+  /* anasayfa hero: videoyu fazla kirpmadan */
+  .hero{height:92vw!important;min-height:340px!important}
+  .hero-content{padding:0 20px 24px!important;max-width:100%!important}
+  .hero-cta{font-size:10px!important}
+  .hero-scroll{display:none!important}
+  .music-btn{left:16px!important}
+  .intro{padding-left:20px!important;padding-right:20px!important}
+}
