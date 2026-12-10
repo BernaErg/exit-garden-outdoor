@@ -86,7 +86,15 @@
     .fu { opacity:0; transform:translateY(32px); transition:opacity .8s ease,transform .8s ease; }
     .fu.vis { opacity:1; transform:translateY(0); }
     [data-t] { transition:opacity .18s ease; }
-  </style>
+  
+/* nav-std: tum sayfalarda ayni menu olcusu */
+nav{padding:8px 64px!important;gap:6px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+nav .logo-img,nav .nav-logo{height:52px!important;width:auto!important}
+nav .nav-links{gap:28px!important}
+nav .nav-links a{font-size:10px!important;letter-spacing:.22em!important;font-weight:500!important}
+nav .nav-lang{font-size:10px!important;letter-spacing:.15em!important}
+nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
+</style>
 </head>
 <body>
 <nav id="mainNav" class="page-nav">
