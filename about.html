@@ -31,7 +31,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 64px;display:fl
 .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,80px);font-weight:300;color:#fff;line-height:1.0}
 
 /* Intro quote */
-.intro-wrap{padding:80px 80px 64px;max-width:960px}
+.intro-wrap{padding:80px 80px 64px;max-width:none}
 .intro-lead p{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:20px}
 .intro-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.4vw,30px);font-weight:400;font-style:italic;color:var(--olive);line-height:1.4;padding-left:28px;border-left:2px solid var(--olive)}
 
@@ -129,7 +129,7 @@ function setLang(lang){
   document.documentElement.lang=lang==='tr'?'tr':'en';
   document.querySelectorAll('[data-t]').forEach(el=>{
     const k=el.getAttribute('data-t');
-    if(T[lang][k]!==undefined)el.textContent=T[lang][k];
+    if(T[lang][k]!==undefined)el.innerHTML=T[lang][k];
   });
   document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>s.classList.toggle('on',s.getAttribute('data-lang')===lang));
   localStorage.setItem('eg-lang',lang);

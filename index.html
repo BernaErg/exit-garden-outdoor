@@ -238,11 +238,14 @@
     @media (max-width: 860px) {
       .catalog-split { grid-template-columns: 1fr; }
     }
-    .katalog-teaser { position: relative; height: 100%; min-height: 0; overflow: hidden; }
+    .katalog-teaser { display: block; cursor: pointer; position: relative; height: 100%; min-height: 0; overflow: hidden; }
     .katalog-teaser img {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; filter: blur(6px) brightness(.55); transform: scale(1.1);
     }
+    .katalog-teaser:hover .katalog-teaser-link { border-bottom-color: #fff; }
+    .katalog-teaser img { transition: transform .8s ease; }
+    .katalog-teaser:hover img { transform: scale(1.04); }
     .katalog-teaser-overlay { position: absolute; inset: 0; background: rgba(20,16,12,.35); }
     .katalog-teaser-content {
       position: relative; z-index: 2; height: 100%;
@@ -257,7 +260,7 @@
     .katalog-teaser-desc { font-size: 12px; line-height: 1.8; color: rgba(255,255,255,.7); max-width: 360px; }
     .katalog-teaser-link {
       font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #fff;
-      border-bottom: 1px solid rgba(255,255,255,.45); padding-bottom: 6px; margin-top: 8px; cursor: default;
+      border-bottom: 1px solid rgba(255,255,255,.45); padding-bottom: 6px; margin-top: 8px; cursor: pointer;
     }
     .col-grid {
       display: grid;
@@ -673,16 +676,16 @@
 <section class="collections fu" id="collections">
   <div class="catalog-split">
     <div class="catalog-split-body">
-      <div class="katalog-teaser">
+      <a class="katalog-teaser js-katalog" href="katalog/EXIT-Garden-2027-Katalog-TR.pdf" target="_blank" rel="noopener">
         <img src="burce-oturma-grubu-2.png" alt="EXIT Garden Katalog">
         <div class="katalog-teaser-overlay"></div>
         <div class="katalog-teaser-content">
           <span class="sec-label" data-t="colLabel" style="color:rgba(255,255,255,.7);text-align:center;">Dış Mekan Koleksiyonu</span>
           <h2 class="katalog-teaser-title" data-t="colTitle">Katalog</h2>
           <p class="katalog-teaser-desc" data-t="colSubtle">Sergilenen her parça kendi atölyemizde üretilir, ölçü ve detaylar tercihinize göre şekillenir.</p>
-          <a class="katalog-teaser-link js-katalog" href="katalog/EXIT-Garden-2027-Katalog-TR.pdf" target="_blank" rel="noopener" data-t="colBtn">İnceleyin</a>
+          <span class="katalog-teaser-link" data-t="colBtn">İnceleyin</span>
         </div>
-      </div>
+      </a>
     </div>
     <div class="catalog-split-media">
       <img src="hero-perla-ikili.jpg" alt="EXIT Garden Katalog">
