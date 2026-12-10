@@ -148,7 +148,7 @@
     }
     .hero-slide.is-video.playing { opacity: 1; }
     .hero-vignette {
-      position: absolute; inset: 0;
+      position: absolute; inset: 0 0 auto 0; height: min(calc(100vh - var(--nav-h, 80px)), 100%);
       background: linear-gradient(to top,
         rgba(28,22,18,.70) 0%,
         rgba(28,22,18,.15) 45%,
@@ -157,7 +157,7 @@
     }
     .hero-content {
       position: absolute; z-index: 2;
-      left: 0; bottom: 0;
+      left: 0; top: min(calc(100vh - var(--nav-h, 80px)), 100%); transform: translateY(-100%);
       padding: 0 80px 56px; max-width: 760px;
     }
     .hero-eyebrow {
@@ -187,7 +187,7 @@
       padding-bottom: 8px; transition: border-color .2s, gap .3s;
     }
     .hero-cta:hover { border-color: #fff; gap: 26px; }
-    .music-btn { position: absolute; bottom: 30px; left: 44px; z-index: 4; width: 40px; height: 40px; border-radius: 50%;
+    .music-btn { position: absolute; top: calc(min(calc(100vh - var(--nav-h, 80px)), 100%) - 30px); transform: translateY(-100%); left: 44px; z-index: 4; width: 40px; height: 40px; border-radius: 50%;
       border: 1px solid rgba(255,255,255,.45); background: rgba(20,16,12,.25); color: #fff; cursor: pointer;
       display: flex; align-items: center; justify-content: center; transition: background .25s, border-color .25s; backdrop-filter: blur(4px); }
     .music-btn:hover { background: rgba(20,16,12,.5); border-color: #fff; }
@@ -195,9 +195,9 @@
     .music-btn .ico-on { display: none; }
     .music-btn.on .ico-on { display: block; }
     .music-btn.on .ico-off { display: none; }
-    @media (max-width: 700px) { .music-btn { left: 24px; bottom: 24px; } }
+    @media (max-width: 700px) { .music-btn { left: 24px; top: calc(min(calc(100vh - var(--nav-h, 80px)), 100%) - 24px); } }
     .hero-scroll {
-      position: absolute; bottom: 32px; right: 64px;
+      position: absolute; top: calc(min(calc(100vh - var(--nav-h, 80px)), 100%) - 32px); transform: translateY(-100%); right: 64px;
       z-index: 3; display: flex; flex-direction: column;
       align-items: center; gap: 10px;
       font-size: 9px; letter-spacing: .3em; text-transform: uppercase;

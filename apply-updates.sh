@@ -8,5 +8,5 @@ rm -f renk-secenekleri.jpg hero-enzo.mp4 hero-nirvana.mp4 hero-tenedos.mp4 athen
  enzo-oturma-grubu-yeni-1.png enzo-oturma-grubu-yeni-2.png enzo-oturma-new-1.png hector-takim-new-1.png hector-takim-new-2.png hector-takim.png \
  nero-1.png nero-2.png nero-3.png nero-4.png nirvana-1.png pandora-1.png pandora-2.png pandora-3.png pandora-4.png tenedos-1.png
 git add -A
-git commit -m "Hero banner 16:9 tam, kirpma yok"
+git commit -m "Hero yazi ve butonlar ilk ekranda"
 git push origin main
