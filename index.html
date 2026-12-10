@@ -148,7 +148,7 @@
     }
     .hero-slide.is-video.playing { opacity: 1; }
     .hero-vignette {
-      position: absolute; inset: 0 0 auto 0; height: min(calc(100vh - var(--nav-h, 80px)), 100%);
+      position: absolute; inset: 0;
       background: linear-gradient(to top,
         rgba(28,22,18,.70) 0%,
         rgba(28,22,18,.15) 45%,
@@ -157,7 +157,7 @@
     }
     .hero-content {
       position: absolute; z-index: 2;
-      left: 0; top: min(calc(100vh - var(--nav-h, 80px)), 100%); transform: translateY(-100%);
+      left: 0; top: min(calc(100vh - var(--nav-h, 80px)), 100%); transform: translateY(-100%); text-shadow: 0 1px 14px rgba(0,0,0,.35);
       padding: 0 80px 56px; max-width: 760px;
     }
     .hero-eyebrow {
