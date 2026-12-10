@@ -253,7 +253,15 @@ nav { flex: 1; padding: 16px 0; }
     <h2>Katalog Yükle</h2>
     <div class="form-group">
       <label class="form-label">Katalog Adı</label>
-      <input class="form-input" id="katalog-name" placeholder="örn. 2025 Koleksiyonu">
+      <input class="form-input" id="katalog-name" placeholder="örn. 2027 Koleksiyonu">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Dil</label>
+      <select class="form-input" id="katalog-lang">
+        <option value="tr">Türkçe (sitede TR modunda gösterilir)</option>
+        <option value="en">English (sitede EN modunda gösterilir)</option>
+      </select>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">Her dil için en son yüklenen katalog sitedeki "Katalog İndir" butonlarında otomatik olarak kullanılır. En fazla 50 MB.</div>
     </div>
     <div class="form-group">
       <label class="form-label">PDF Dosyası</label>
@@ -451,16 +459,23 @@ async function loadKatalog() {
   const { data, error } = await sb.from('catalogs').select('*').order('created_at', { ascending: false })
   if (error) { list.innerHTML = '<div class="loading">Hata: ' + error.message + '</div>'; return }
   if (!data.length) { list.innerHTML = '<div class="loading">Henüz katalog yok.</div>'; return }
-  list.innerHTML = data.map(c => '<div class="item-row">'
-    + '<div class="item-row-info"><div class="item-row-title">📄 ' + c.name + '</div>'
+  const seen = {}
+  list.innerHTML = data.map(c => {
+    const lg = c.lang || 'tr'
+    const active = !seen[lg]; seen[lg] = true
+    return '<div class="item-row">'
+    + '<div class="item-row-info"><div class="item-row-title">📄 ' + c.name + ' <span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)">[' + lg.toUpperCase() + ']</span>'
+    + (active ? ' <span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:var(--olive);color:#fff;padding:2px 8px">Sitede aktif</span>' : '') + '</div>'
     + '<div class="item-row-meta">' + new Date(c.created_at).toLocaleDateString('tr-TR') + '</div></div>'
     + '<div class="item-row-actions">'
     + '<a href="' + imgUrl(c.storage_path,'catalogs') + '" target="_blank" class="btn btn-ghost btn-sm">İndir</a>'
     + '<button class="btn btn-danger btn-sm" onclick="deleteKatalog(\'' + c.id + '\',\'' + c.storage_path + '\')">Sil</button>'
-    + '</div></div>').join('')
+    + '</div></div>'
+  }).join('')
 }
 document.getElementById('katalog-upload-btn').addEventListener('click', () => {
   document.getElementById('katalog-name').value = ''
+  document.getElementById('katalog-lang').value = 'tr'
   document.getElementById('katalog-file-name').textContent = ''
   document.getElementById('katalog-file').value = ''
   openModal('modal-katalog')
@@ -474,12 +489,15 @@ document.getElementById('katalog-save-btn').addEventListener('click', async () =
   const file = document.getElementById('katalog-file').files[0]
   if (!name) { toast('Katalog adı giriniz.', true); return }
   if (!file)  { toast('PDF dosyası seçiniz.', true); return }
+  if (file.size > 50 * 1024 * 1024) { toast('Dosya 50 MB sınırını aşıyor. PDF\'i küçültün.', true); return }
   const btn = document.getElementById('katalog-save-btn')
   btn.textContent = 'Yükleniyor...'
   const path = Date.now() + '-' + file.name.replace(/\s/g, '_')
   const { error: upErr } = await sb.storage.from('catalogs').upload(path, file)
   if (upErr) { toast('Yükleme hatası: ' + upErr.message, true); btn.textContent = 'Yükle'; return }
-  await sb.from('catalogs').insert({ name, storage_path: path })
+  const lang = document.getElementById('katalog-lang').value
+  const { error: insErr } = await sb.from('catalogs').insert({ name, storage_path: path, lang })
+  if (insErr) { toast('Kayıt hatası: ' + insErr.message, true); btn.textContent = 'Yükle'; return }
   btn.textContent = 'Yükle'
   closeModal('modal-katalog')
   toast('Katalog yüklendi.')

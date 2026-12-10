@@ -1049,10 +1049,31 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
   };
 
   /* ── LANG SWITCHER ───────────────────────────────────────── */
+  /* ── KATALOG: admin panelinden yüklenen son katalog (yoksa sitedeki PDF) ── */
+  var KATALOG_FALLBACK = { tr: 'katalog/EXIT-Garden-2027-Katalog-TR.pdf', en: 'katalog/EXIT-Garden-2027-Catalogue-EN.pdf' };
+  var KATALOG_URL = { tr: KATALOG_FALLBACK.tr, en: KATALOG_FALLBACK.en };
+  function applyKatalogLinks() {
+    var lang = document.documentElement.lang === 'en' ? 'en' : 'tr';
+    document.querySelectorAll('.js-katalog').forEach(function (a) { a.href = KATALOG_URL[lang]; });
+  }
+  (function () {
+    var SB = 'https://aatlnmineevzakxhpgkf.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhdGxubWluZWV2emFreGhwZ2tmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNTc3NDMsImV4cCI6MjExMDczMzc0M30.Iz8PyncVpCcN_qL2smJOdbkWdWRTm3pgkLrYjHXkZOQ';
+    fetch(SB + '/rest/v1/catalogs?select=lang,storage_path,created_at&order=created_at.desc', { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var seen = {};
+        rows.forEach(function (c) {
+          var lg = c.lang === 'en' ? 'en' : 'tr';
+          if (!seen[lg]) { seen[lg] = true; KATALOG_URL[lg] = SB + '/storage/v1/object/public/catalogs/' + c.storage_path; }
+        });
+        applyKatalogLinks();
+      }).catch(function () {});
+  })();
+
   function setLang(lang) {
     document.documentElement.lang = lang;
     document.title = T[lang].pageTitle;
-    document.querySelectorAll('.js-katalog').forEach(a => { a.href = lang === 'en' ? 'katalog/EXIT-Garden-2027-Catalogue-EN.pdf' : 'katalog/EXIT-Garden-2027-Katalog-TR.pdf'; });
+    if (typeof applyKatalogLinks === 'function') applyKatalogLinks();
 
     document.querySelectorAll('[data-t]').forEach(el => {
       const key = el.dataset.t;
