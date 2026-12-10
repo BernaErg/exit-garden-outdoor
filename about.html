@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>EXIT Garden — Hakkımızda</title>
+<title>EXIT Garden, Hakkımızda</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -31,8 +31,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 64px;display:fl
 .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,80px);font-weight:300;color:#fff;line-height:1.0}
 
 /* Intro quote */
-.intro-wrap{padding:80px 80px 64px;max-width:860px}
-.intro-lead{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:32px}
+.intro-wrap{padding:80px 80px 64px;max-width:none}
+@media(max-width:1100px){.intro-lead{white-space:normal!important}}
+.intro-lead{white-space:nowrap;font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:32px}
 .intro-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.4vw,30px);font-weight:400;font-style:italic;color:var(--olive);line-height:1.4;padding-left:28px;border-left:2px solid var(--olive)}
 
 /* Pillars */
@@ -80,29 +81,27 @@ footer{background:var(--dark);color:var(--cream);padding:72px 80px 36px}
 <div class="hero">
   <img src="uretim_tesisi.jpg" alt="EXIT Garden Üretim Tesisi">
   <div class="hero-overlay">
-    <span class="hero-eyebrow" data-t="eyebrow">Hakkımızda</span>
-    <h1 class="hero-title" data-t="heroTitle">Dış Mekânın<br>Lüks Dili</h1>
+    <h1 class="hero-title" data-t="heroTitle">Hakkımızda</h1>
   </div>
 </div>
 
 <div class="intro-wrap">
   <p class="intro-lead" data-t="introLead">Yaşam alanlarına katılan değer, insanların hayat kalitelerini ve mutluluklarını artırırsa anlam kazanır.</p>
-  <p class="intro-quote" data-t="introQuote">Şıklık, kalite ve konforla buluştuğunda gerçek değerini bulur.</p>
 </div>
 
 <div class="pillars">
   <div class="pillar">
-    <div class="pillar-icon" data-t="p1Tag">01 — Malzeme</div>
+    <div class="pillar-icon" data-t="p1Tag">Malzeme</div>
     <h2 data-t="p1Title">Hafif ve Dayanıklı</h2>
     <p data-t="p1Text">Alüminyum, diğer metallere kıyasla düşük özgül ağırlığı ve paslanmaz yapısıyla adeta dış mekan mobilyası için yaratılmış. Doğru kaynak uygulaması ve polisaj, nihai ürünün hem sağlam hem de kusursuz görüntüye sahip olması için olmazsa olmaz. Statik toz boya ile renklendirdiğimiz iskeletlerimizi uzun ömürlü Iroko ahşap ve dış mekan tekstilleriyle tamamlıyoruz.</p>
   </div>
   <div class="pillar">
-    <div class="pillar-icon" data-t="p2Tag">02 — Sürdürülebilirlik</div>
+    <div class="pillar-icon" data-t="p2Tag">Sürdürülebilirlik</div>
     <h2 data-t="p2Title">Çevre Dostu ve Rahat</h2>
-    <p data-t="p2Text">Tamamen geri dönüştürülebilir bir ürün düşünün — tüm parçalarıyla ayrıştırılıp doğaya ilave yük bindirmeden yeni bir form kazanabilen. Tüm üretim aşamalarına hakim bir fabrika olarak EXIT, bunu size sunuyor. Oturum alanlarında tercih edilen konfor öncelikli tekstil ve sünger yoğunluklarıyla her daim rahat bir ürün mümkün.</p>
+    <p data-t="p2Text">Tamamen geri dönüştürülebilir bir ürün düşünün, tüm parçalarıyla ayrıştırılıp doğaya ilave yük bindirmeden yeni bir form kazanabilen. Tüm üretim aşamalarına hakim bir fabrika olarak EXIT, bunu size sunuyor. Oturum alanlarında tercih edilen konfor öncelikli tekstil ve sünger yoğunluklarıyla her daim rahat bir ürün mümkün.</p>
   </div>
   <div class="pillar">
-    <div class="pillar-icon" data-t="p3Tag">03 — Tasarım</div>
+    <div class="pillar-icon" data-t="p3Tag">Tasarım</div>
     <h2 data-t="p3Title">Estetik ve Yenilikçi</h2>
     <p data-t="p3Text">Tüm dış mekan uygulamaları için ihtiyacı tam karşılayan estetik çözümler üretmek bizim işimiz. EXIT, ürünlerini satın alan herkesin tam tatmin hissiyle ödediğinin karşılığını almasını prensip edinmiştir. Bir ürün hem ekonomik hem şık hem de fonksiyonel olabilir mi? Siz isteyin, biz çözelim.</p>
   </div>
@@ -110,7 +109,7 @@ footer{background:var(--dark);color:var(--cream);padding:72px 80px 36px}
 
 <footer>
   <img src="exit-garden-logo.png" alt="EXIT Garden" class="ft-logo">
-  <p class="ft-tagline" data-t="ftTagline">Zamansız dış mekânlar için tasarlandı.<br>Türkiye — Dünya Geneli Projeler</p>
+  <p class="ft-tagline" data-t="ftTagline">Zamansız dış mekânlar için tasarlandı.<br>Türkiye ve Dünya Geneli Projeler</p>
   <div class="ft-bottom">
     <span data-t="ftCopyright">© 2026 EXIT Garden. Tüm hakları saklıdır.</span>
     <span data-t="ftMotto">Tasarım · Kalite · Deneyim</span>
@@ -119,12 +118,10 @@ footer{background:var(--dark);color:var(--cream);padding:72px 80px 36px}
 
 <script>
 const T={
-  tr:{navKoleksiyon:'Koleksiyonlar',navHakkimizda:'Hakkımızda',navProjeler:'Projeler',navEtkinlikler:'Etkinlikler',navUretim:'Üretim',navSurdurulebilirlik:'Sürdürülebilirlik',navIletisim:'İletişim',navSss:'SSS',eyebrow:'Hakkımızda',heroTitle:'Dış Mekânın
-Lüks Dili',introLead:'Yaşam alanlarına katılan değer, insanların hayat kalitelerini ve mutluluklarını artırırsa anlam kazanır.',introQuote:'Şıklık, kalite ve konforla buluştuğunda gerçek değerini bulur.',p1Tag:'01 — Malzeme',p1Title:'Hafif ve Dayanıklı',p1Text:'Alüminyum, diğer metallere kıyasla düşük özgül ağırlığı ve paslanmaz yapısıyla adeta dış mekan mobilyası için yaratılmış. Doğru kaynak uygulaması ve polisaj, nihai ürünün hem sağlam hem de kusursuz görüntüye sahip olması için olmazsa olmaz. Statik toz boya ile renklendirdiğimiz iskeletlerimizi uzun ömürlü Iroko ahşap ve dış mekan tekstilleriyle tamamlıyoruz.',p2Tag:'02 — Sürdürülebilirlik',p2Title:'Çevre Dostu ve Rahat',p2Text:'Tamamen geri dönüştürülebilir bir ürün düşünün — tüm parçalarıyla ayrıştırılıp doğaya ilave yük bindirmeden yeni bir form kazanabilen. Tüm üretim aşamalarına hakim bir fabrika olarak EXIT, bunu size sunuyor. Oturum alanlarında tercih edilen konfor öncelikli tekstil ve sünger yoğunluklarıyla her daim rahat bir ürün mümkün.',p3Tag:'03 — Tasarım',p3Title:'Estetik ve Yenilikçi',p3Text:'Tüm dış mekan uygulamaları için ihtiyacı tam karşılayan estetik çözümler üretmek bizim işimiz. EXIT, ürünlerini satın alan herkesin tam tatmin hissiyle ödediğinin karşılığını almasını prensip edinmiştir. Bir ürün hem ekonomik hem şık hem de fonksiyonel olabilir mi? Siz isteyin, biz çözelim.',factoryLabel:'Üretim Tesisi — Bursa, Türkiye',factoryCapacity:'8.000 m² · Yıllık 250.000 Adet',ftTagline:'Zamansız dış mekânlar için tasarlandı.
-Türkiye — Dünya Geneli Projeler',ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.',ftMotto:'Tasarım · Kalite · Deneyim'},
-  en:{navKoleksiyon:'Collections',navHakkimizda:'About Us',navProjeler:'Projects',navEtkinlikler:'Events',navUretim:'Production',navSurdurulebilirlik:'Sustainability',navIletisim:'Contact',navSss:'FAQ',eyebrow:'About Us',heroTitle:'The Language of
-Outdoor Luxury',introLead:'Value added to living spaces is meaningful only when it enhances people's quality of life and happiness.',introQuote:'Elegance finds its true value when it meets quality and comfort.',p1Tag:'01 — Material',p1Title:'Light and Durable',p1Text:'Aluminum, with its low specific gravity and rust-free structure compared to other metals, is virtually made for outdoor furniture. Proper welding and polishing are essential for the final product to be both sturdy and flawlessly beautiful. We complement our frames — coated with static powder paint for lasting color — with long-lasting Iroko wood and outdoor textiles.',p2Tag:'02 — Sustainability',p2Title:'Eco-Friendly and Comfortable',p2Text:'Imagine a fully recyclable product — one that can be disassembled and given a new form without burdening nature. As a factory that controls every stage of production, EXIT makes this possible. With comfort-first textile and foam densities, every product remains a pleasure to use.',p3Tag:'03 — Design',p3Title:'Aesthetic and Innovative',p3Text:'Creating solutions that fully meet the needs of all outdoor applications, beautifully, is our business. EXIT is committed to ensuring every customer feels fully satisfied and receives full value for their purchase. Can a product be economical, stylish, and functional all at once? Just ask — we'll make it happen.',factoryLabel:'Production Facility — Bursa, Turkey',factoryCapacity:'8,000 m² · 250,000 Units / Year',ftTagline:'Designed for timeless outdoor spaces.
-Turkey — Global Projects',ftCopyright:'© 2026 EXIT Garden. All rights reserved.',ftMotto:'Design · Quality · Experience'}
+  tr:{navKoleksiyon:'Koleksiyonlar',navHakkimizda:'Hakkımızda',navProjeler:'Projeler',navEtkinlikler:'Etkinlikler',navUretim:'Üretim',navSurdurulebilirlik:'Sürdürülebilirlik',navIletisim:'İletişim',navSss:'SSS',eyebrow:'Hakkımızda',heroTitle:'Hakkımızda',introLead:'Yaşam alanlarına katılan değer, insanların hayat kalitelerini ve mutluluklarını artırırsa anlam kazanır.',p1Tag:'Malzeme',p1Title:'Hafif ve Dayanıklı',p1Text:'Alüminyum, diğer metallere kıyasla düşük özgül ağırlığı ve paslanmaz yapısıyla adeta dış mekan mobilyası için yaratılmış. Doğru kaynak uygulaması ve polisaj, nihai ürünün hem sağlam hem de kusursuz görüntüye sahip olması için olmazsa olmaz. Statik toz boya ile renklendirdiğimiz iskeletlerimizi uzun ömürlü Iroko ahşap ve dış mekan tekstilleriyle tamamlıyoruz.',p2Tag:'Sürdürülebilirlik',p2Title:'Çevre Dostu ve Rahat',p2Text:'Tamamen geri dönüştürülebilir bir ürün düşünün, tüm parçalarıyla ayrıştırılıp doğaya ilave yük bindirmeden yeni bir form kazanabilen. Tüm üretim aşamalarına hakim bir fabrika olarak EXIT, bunu size sunuyor. Oturum alanlarında tercih edilen konfor öncelikli tekstil ve sünger yoğunluklarıyla her daim rahat bir ürün mümkün.',p3Tag:'Tasarım',p3Title:'Estetik ve Yenilikçi',p3Text:'Tüm dış mekan uygulamaları için ihtiyacı tam karşılayan estetik çözümler üretmek bizim işimiz. EXIT, ürünlerini satın alan herkesin tam tatmin hissiyle ödediğinin karşılığını almasını prensip edinmiştir. Bir ürün hem ekonomik hem şık hem de fonksiyonel olabilir mi? Siz isteyin, biz çözelim.',factoryLabel:'Üretim Tesisi, Bursa, Türkiye',factoryCapacity:'8.000 m² · Yıllık 250.000 Adet',ftTagline:'Zamansız dış mekânlar için tasarlandı.
+Türkiye ve Dünya Geneli Projeler',ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.',ftMotto:'Tasarım · Kalite · Deneyim'},
+  en:{navKoleksiyon:'Collections',navHakkimizda:'About Us',navProjeler:'Projects',navEtkinlikler:'Events',navUretim:'Production',navSurdurulebilirlik:'Sustainability',navIletisim:'Contact',navSss:'FAQ',eyebrow:'About Us',heroTitle:'About Us',introLead:'Value added to living spaces is meaningful only when it enhances people\'s quality of life and happiness.',p1Tag:'Material',p1Title:'Light and Durable',p1Text:'Aluminum, with its low specific gravity and rust-free structure compared to other metals, is virtually made for outdoor furniture. Proper welding and polishing are essential for the final product to be both sturdy and flawlessly beautiful. We complement our frames, coated with static powder paint for lasting color, with long-lasting Iroko wood and outdoor textiles.',p2Tag:'Sustainability',p2Title:'Eco-Friendly and Comfortable',p2Text:'Imagine a fully recyclable product, one that can be disassembled and given a new form without burdening nature. As a factory that controls every stage of production, EXIT makes this possible. With comfort-first textile and foam densities, every product remains a pleasure to use.',p3Tag:'Design',p3Title:'Aesthetic and Innovative',p3Text:'Creating solutions that fully meet the needs of all outdoor applications, beautifully, is our business. EXIT is committed to ensuring every customer feels fully satisfied and receives full value for their purchase. Can a product be economical, stylish, and functional all at once? Just ask, we'll make it happen.',factoryLabel:'Production Facility, Bursa, Turkey',factoryCapacity:'8,000 m² · 250,000 Units / Year',ftTagline:'Designed for timeless outdoor spaces.
+Turkey and Global Projects',ftCopyright:'© 2026 EXIT Garden. All rights reserved.',ftMotto:'Design · Quality · Experience'}
 };
 function setLang(lang){
   document.documentElement.lang=lang==='tr'?'tr':'en';

@@ -680,7 +680,7 @@
           <span class="sec-label" data-t="colLabel" style="color:rgba(255,255,255,.7);text-align:center;">Dış Mekan Koleksiyonu</span>
           <h2 class="katalog-teaser-title" data-t="colTitle">Katalog</h2>
           <p class="katalog-teaser-desc" data-t="colSubtle">Sergilenen her parça kendi atölyemizde üretilir, ölçü ve detaylar tercihinize göre şekillenir.</p>
-          <span class="katalog-teaser-link" data-t="colBtn">İnceleyin</span>
+          <a class="katalog-teaser-link js-katalog" href="katalog/EXIT-Garden-2027-Katalog-TR.pdf" target="_blank" rel="noopener" data-t="colBtn">İnceleyin</a>
         </div>
       </div>
     </div>
@@ -780,7 +780,7 @@
   <p class="contact-strip-text" data-t="contactQuote">"Dış mekanınızı tasarlamaya hazır mısınız?"</p>
   <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
     <a href="iletisim.html" class="btn btn-olive" data-t="contactBtn1">İletişime Geç →</a>
-    <a href="#" class="btn btn-outline" data-t="contactBtn2">Katalog İndir</a>
+    <a href="katalog/EXIT-Garden-2027-Katalog-TR.pdf" target="_blank" rel="noopener" class="btn btn-outline js-katalog" data-t="contactBtn2">Katalog İndir</a>
   </div>
 </div>
 
@@ -1034,6 +1034,7 @@
   function setLang(lang) {
     document.documentElement.lang = lang;
     document.title = T[lang].pageTitle;
+    document.querySelectorAll('.js-katalog').forEach(a => { a.href = lang === 'en' ? 'katalog/EXIT-Garden-2027-Catalogue-EN.pdf' : 'katalog/EXIT-Garden-2027-Katalog-TR.pdf'; });
 
     document.querySelectorAll('[data-t]').forEach(el => {
       const key = el.dataset.t;

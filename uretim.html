@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>EXIT Garden — Üretim</title>
+<title>EXIT Garden | Üretim</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 64px;display:fl
 
 /* Pillars */
 .pillars-wrap{padding:80px 80px 0}
-.pillar-row{display:grid;grid-template-columns:120px 1fr;gap:40px;padding:52px 0;border-bottom:1px solid var(--border)}
+.pillar-row{display:grid;grid-template-columns:1fr;gap:0;padding:52px 0;border-bottom:1px solid var(--border)}
 .pillar-row:first-child{padding-top:0}
 .pillar-num{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:var(--border);line-height:1;padding-top:4px}
 .pillar-body h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;margin-bottom:20px;color:var(--dark)}
@@ -95,7 +95,6 @@ footer{background:var(--dark);color:var(--cream);padding:72px 80px 36px}
 
 <div class="pillars-wrap">
   <div class="pillar-row">
-    <div class="pillar-num">01</div>
     <div class="pillar-body">
       <h2 data-t="p1Title">Malzeme ve Üretim Teknolojisinde Üstünlük</h2>
       <p data-t="p1a">Mobilyalarımızın ana gövdesi, hafif ama son derece dayanıklı alüminyumdan üretilmektedir. Alüminyum yüzeyleri toz boya ile kaplayarak, ürünlerin korozyona ve dış etkilere karşı dayanıklılığını artırıyor, ömrünü uzatıyoruz.</p>
@@ -104,7 +103,6 @@ footer{background:var(--dark);color:var(--cream);padding:72px 80px 36px}
     </div>
   </div>
   <div class="pillar-row">
-    <div class="pillar-num">02</div>
     <div class="pillar-body">
       <h2 data-t="p2Title">Tasarımdan Üretime Profesyonel Yaklaşım</h2>
       <p data-t="p2a">Üretim süreçlerimizde son teknoloji ekipmanlar ve uzman kadrolarla çalışıyoruz. Hassas CNC kesim, lazer kaynak ve polisaj gibi işlemler, ürünlerimizin hem sağlam hem de kusursuz bir görünüme sahip olmasını sağlar.</p>
@@ -112,7 +110,6 @@ footer{background:var(--dark);color:var(--cream);padding:72px 80px 36px}
     </div>
   </div>
   <div class="pillar-row" style="border-bottom:none">
-    <div class="pillar-num">03</div>
     <div class="pillar-body">
       <h2 data-t="p3Title">Dış Mekanda Yaşamı Güzelleştiriyoruz</h2>
       <p data-t="p3a">Modern ve zamansız tasarımlarımız, hem konforu hem de estetiği bir araya getiriyor. Bahçeler, teraslar, otel alanları ve kafe bahçeleri gibi dış mekanlara özel olarak tasarlanan mobilyalarımız, her ortamda uyum ve zarafet sağlar.</p>
@@ -125,7 +122,6 @@ footer{background:var(--dark);color:var(--cream);padding:72px 80px 36px}
 <div class="gallery-section">
   <div class="gallery-header">
     <h2 class="gallery-title" data-t="galleryTitle">Tesisimizden Kareler</h2>
-    <button class="gallery-manage-btn" onclick="window.location.href='../exit-garden-admin/index.html'" data-t="galleryManageBtn">Fotoğrafları Yönet</button>
   </div>
   <div class="photo-grid" id="photoGrid">
     <!-- slots rendered by JS -->
@@ -138,7 +134,7 @@ footer{background:var(--dark);color:var(--cream);padding:72px 80px 36px}
 
 <footer>
   <img src="exit-garden-logo.png" alt="EXIT Garden" class="ft-logo">
-  <p class="ft-tagline" data-t="ftTagline">Zamansız dış mekânlar için tasarlandı.<br>Türkiye — Dünya Geneli Projeler</p>
+  <p class="ft-tagline" data-t="ftTagline">Zamansız dış mekânlar için tasarlandı.<br>Türkiye ve Dünya Geneli Projeler</p>
   <div class="ft-bottom">
     <span data-t="ftCopyright">© 2026 EXIT Garden. Tüm hakları saklıdır.</span>
     <span data-t="ftMotto">Tasarım · Kalite · Deneyim</span>
@@ -148,8 +144,8 @@ footer{background:var(--dark);color:var(--cream);padding:72px 80px 36px}
 <script>
 // ---- TRANSLATIONS ----
 const T={
-  tr:{navKoleksiyon:'Koleksiyonlar',navHakkimizda:'Hakkımızda',navProjeler:'Projeler',navEtkinlikler:'Etkinlikler',navUretim:'Üretim',navSurdurulebilirlik:'Sürdürülebilirlik',navIletisim:'İletişim',navSss:'SSS',eyebrow:'Üretim',heroTitle:'Dış Mekan Mobilya\nÜretimi',p1Title:'Malzeme ve Üretim Teknolojisinde Üstünlük',p1a:'Mobilyalarımızın ana gövdesi, hafif ama son derece dayanıklı alüminyumdan üretilmektedir. Alüminyum yüzeyleri toz boya ile kaplayarak, ürünlerin korozyona ve dış etkilere karşı dayanıklılığını artırıyor, ömrünü uzatıyoruz.',p1b:'Fileli mobilyalarımızda, uluslararası standartlara uygun, dış mekan kullanımı için sertifikalandırılmış file malzemeler kullanıyoruz. Bu fileler, UV ışınlarına, neme ve aşınmaya karşı dayanıklılığıyla uzun ömürlü bir performans sunar.',p1c:'Ahşap detaylarda ise dış mekan koşullarına özel olarak seçilen iroko ağacını tercih ediyoruz. Doğal yapısıyla estetik bir dokunuş sunan iroko, dayanıklılığı sayesinde yıllarca sorunsuz bir kullanım sağlar.',p2Title:'Tasarımdan Üretime Profesyonel Yaklaşım',p2a:'Üretim süreçlerimizde son teknoloji ekipmanlar ve uzman kadrolarla çalışıyoruz. Hassas CNC kesim, lazer kaynak ve polisaj gibi işlemler, ürünlerimizin hem sağlam hem de kusursuz bir görünüme sahip olmasını sağlar.',p2b:'Her aşamada uyguladığımız sıkı kalite kontrol, kullanıcı memnuniyetini en üst düzeyde tutar.',p3Title:'Dış Mekanda Yaşamı Güzelleştiriyoruz',p3a:'Modern ve zamansız tasarımlarımız, hem konforu hem de estetiği bir araya getiriyor. Bahçeler, teraslar, otel alanları ve kafe bahçeleri gibi dış mekanlara özel olarak tasarlanan mobilyalarımız, her ortamda uyum ve zarafet sağlar.',p3b:'EXIT Garden; dayanıklılığın, tasarımın ve işlevselliğin mükemmel uyumunu sunan dış mekan mobilyalarıyla yaşam alanlarınıza değer katmaya devam ediyor.',galleryTitle:'Tesisimizden Kareler',galleryManageBtn:'Fotoğrafları Yönet',placeholder:'Fotoğraf Eklenecek',quoteText:'"Kaliteli ve şık bir dış mekan deneyimi için ürünlerimizi tercih edebilirsiniz."',ftTagline:'Zamansız dış mekânlar için tasarlandı.\nTürkiye — Dünya Geneli Projeler',ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.',ftMotto:'Tasarım · Kalite · Deneyim'},
-  en:{navKoleksiyon:'Collections',navHakkimizda:'About Us',navProjeler:'Projects',navEtkinlikler:'Events',navUretim:'Production',navSurdurulebilirlik:'Sustainability',navIletisim:'Contact',navSss:'FAQ',eyebrow:'Production',heroTitle:'Outdoor Furniture\nManufacturing',p1Title:'Excellence in Material & Production Technology',p1a:'The main frame of our furniture is made of lightweight yet extremely durable aluminum. By coating aluminum surfaces with powder paint, we enhance resistance to corrosion and outdoor conditions, extending the life of our products.',p1b:'For our woven furniture, we use internationally certified outdoor-grade mesh materials. These meshes offer long-lasting performance with high resistance to UV rays, moisture and abrasion.',p1c:'For wood details, we prefer iroko wood, specially selected for outdoor conditions. With its natural aesthetic and durability, iroko provides years of flawless use.',p2Title:'Professional Approach from Design to Production',p2a:'We work with state-of-the-art equipment and expert teams in our production processes. Precision CNC cutting, laser welding and polishing ensure our products are both solid and flawlessly finished.',p2b:'Strict quality control applied at every stage keeps user satisfaction at the highest level.',p3Title:'Beautifying Life in the Outdoors',p3a:'Our modern and timeless designs bring together comfort and aesthetics. Our furniture, specially designed for outdoor spaces such as gardens, terraces, hotel areas and cafe gardens, provides harmony and elegance in every setting.',p3b:'EXIT Garden continues to add value to your living spaces with outdoor furniture that perfectly combines durability, design and functionality.',galleryTitle:'From Our Facility',galleryManageBtn:'Manage Photos',placeholder:'Photo to be Added',quoteText:'"You can choose our products for a quality and stylish outdoor experience."',ftTagline:'Designed for timeless outdoor spaces.\nTurkey — Global Projects',ftCopyright:'© 2026 EXIT Garden. All rights reserved.',ftMotto:'Design · Quality · Experience'}
+  tr:{navKoleksiyon:'Koleksiyonlar',navHakkimizda:'Hakkımızda',navProjeler:'Projeler',navEtkinlikler:'Etkinlikler',navUretim:'Üretim',navSurdurulebilirlik:'Sürdürülebilirlik',navIletisim:'İletişim',navSss:'SSS',eyebrow:'Üretim',heroTitle:'Dış Mekan Mobilya\nÜretimi',p1Title:'Malzeme ve Üretim Teknolojisinde Üstünlük',p1a:'Mobilyalarımızın ana gövdesi, hafif ama son derece dayanıklı alüminyumdan üretilmektedir. Alüminyum yüzeyleri toz boya ile kaplayarak, ürünlerin korozyona ve dış etkilere karşı dayanıklılığını artırıyor, ömrünü uzatıyoruz.',p1b:'Fileli mobilyalarımızda, uluslararası standartlara uygun, dış mekan kullanımı için sertifikalandırılmış file malzemeler kullanıyoruz. Bu fileler, UV ışınlarına, neme ve aşınmaya karşı dayanıklılığıyla uzun ömürlü bir performans sunar.',p1c:'Ahşap detaylarda ise dış mekan koşullarına özel olarak seçilen iroko ağacını tercih ediyoruz. Doğal yapısıyla estetik bir dokunuş sunan iroko, dayanıklılığı sayesinde yıllarca sorunsuz bir kullanım sağlar.',p2Title:'Tasarımdan Üretime Profesyonel Yaklaşım',p2a:'Üretim süreçlerimizde son teknoloji ekipmanlar ve uzman kadrolarla çalışıyoruz. Hassas CNC kesim, lazer kaynak ve polisaj gibi işlemler, ürünlerimizin hem sağlam hem de kusursuz bir görünüme sahip olmasını sağlar.',p2b:'Her aşamada uyguladığımız sıkı kalite kontrol, kullanıcı memnuniyetini en üst düzeyde tutar.',p3Title:'Dış Mekanda Yaşamı Güzelleştiriyoruz',p3a:'Modern ve zamansız tasarımlarımız, hem konforu hem de estetiği bir araya getiriyor. Bahçeler, teraslar, otel alanları ve kafe bahçeleri gibi dış mekanlara özel olarak tasarlanan mobilyalarımız, her ortamda uyum ve zarafet sağlar.',p3b:'EXIT Garden; dayanıklılığın, tasarımın ve işlevselliğin mükemmel uyumunu sunan dış mekan mobilyalarıyla yaşam alanlarınıza değer katmaya devam ediyor.',galleryTitle:'Tesisimizden Kareler',galleryManageBtn:'Fotoğrafları Yönet',placeholder:'Fotoğraf Eklenecek',quoteText:'"Kaliteli ve şık bir dış mekan deneyimi için ürünlerimizi tercih edebilirsiniz."',ftTagline:'Zamansız dış mekânlar için tasarlandı.\nTürkiye ve Dünya Geneli Projeler',ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.',ftMotto:'Tasarım · Kalite · Deneyim'},
+  en:{navKoleksiyon:'Collections',navHakkimizda:'About Us',navProjeler:'Projects',navEtkinlikler:'Events',navUretim:'Production',navSurdurulebilirlik:'Sustainability',navIletisim:'Contact',navSss:'FAQ',eyebrow:'Production',heroTitle:'Outdoor Furniture\nManufacturing',p1Title:'Excellence in Material & Production Technology',p1a:'The main frame of our furniture is made of lightweight yet extremely durable aluminum. By coating aluminum surfaces with powder paint, we enhance resistance to corrosion and outdoor conditions, extending the life of our products.',p1b:'For our woven furniture, we use internationally certified outdoor-grade mesh materials. These meshes offer long-lasting performance with high resistance to UV rays, moisture and abrasion.',p1c:'For wood details, we prefer iroko wood, specially selected for outdoor conditions. With its natural aesthetic and durability, iroko provides years of flawless use.',p2Title:'Professional Approach from Design to Production',p2a:'We work with state-of-the-art equipment and expert teams in our production processes. Precision CNC cutting, laser welding and polishing ensure our products are both solid and flawlessly finished.',p2b:'Strict quality control applied at every stage keeps user satisfaction at the highest level.',p3Title:'Beautifying Life in the Outdoors',p3a:'Our modern and timeless designs bring together comfort and aesthetics. Our furniture, specially designed for outdoor spaces such as gardens, terraces, hotel areas and cafe gardens, provides harmony and elegance in every setting.',p3b:'EXIT Garden continues to add value to your living spaces with outdoor furniture that perfectly combines durability, design and functionality.',galleryTitle:'From Our Facility',galleryManageBtn:'Manage Photos',placeholder:'Photo to be Added',quoteText:'"You can choose our products for a quality and stylish outdoor experience."',ftTagline:'Designed for timeless outdoor spaces.\nTurkey and Global Projects',ftCopyright:'© 2026 EXIT Garden. All rights reserved.',ftMotto:'Design · Quality · Experience'}
 };
 function setLang(lang){
   document.documentElement.lang=lang==='tr'?'tr':'en';
