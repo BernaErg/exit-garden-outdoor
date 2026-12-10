@@ -2,6 +2,11 @@
 cd "$(dirname "$0")"
 rm -f .git/index.lock
 for f in *_v2.html; do [ -e "$f" ] && mv -f "$f" "${f/_v2/}"; done
+# eski oturma grubu gorselleri
+rm -f athena-oturma-grubu-1.png athena-oturma-grubu-2.png athena-oturma-grubu-3.png athena-takim-new-1.png athena-takim-new-2.png \
+ burce-oturma-grubu-yeni-1.png burce-oturma-grubu-yeni-2.png burce-oturma-new-1.png burce-oturma-new-2.png comfi-1.png \
+ enzo-oturma-grubu-yeni-1.png enzo-oturma-grubu-yeni-2.png enzo-oturma-new-1.png hector-takim-new-1.png hector-takim-new-2.png hector-takim.png \
+ nero-1.png nero-2.png nero-3.png nero-4.png nirvana-1.png pandora-1.png pandora-2.png pandora-3.png pandora-4.png tenedos-1.png
 git add -A
-git commit -m "Logo menu ustte, Uretim basligi, Hakkimizda metni"
+git commit -m "Oturma gruplari: yeni gorseller, kapak Tenedos 1"
 git push origin main
