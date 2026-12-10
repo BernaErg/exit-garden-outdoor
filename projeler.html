@@ -440,11 +440,13 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
     </div>
     <div class="footer-col">
       <h4 data-t="ftCol1">Koleksiyonlar</h4>
-      <ul>
-        <li><a href="koleksiyon.html" data-t="ftAll">Tüm Koleksiyonlar</a></li>
-        <li><a href="koleksiyon.html" data-t="ftSeating">Oturma Grupları</a></li>
-        <li><a href="koleksiyon.html" data-t="ftDining">Yemek Setleri</a></li>
-        <li><a href="koleksiyon.html" data-t="ftLounger">Şezlonglar</a></li>
+      <ul class="ft-links">
+        <li><a href="kategori-oturma-grubu.html" data-t="ftLink1a">Oturma Grupları</a></li>
+        <li><a href="kategori-sezlonglar.html" data-t="ftLink1b">Şezlonglar</a></li>
+        <li><a href="kategori-masalar.html" data-t="ftLink1c">Masalar</a></li>
+        <li><a href="kategori-sandalyeler.html" data-t="ftLink1d">Sandalyeler</a></li>
+        <li><a href="kategori-sehpalar.html" data-t="ftLink1e">Sehpalar &amp; Banklar</a></li>
+        <li><a href="kategori-bar-barbeku.html" data-t="ftLink1f">Bar, Bistro &amp; Barbekü</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -473,8 +475,8 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
 
 <script>
   const T = {
-    tr: { capArin:'Arin Hotel Bodrum, Türkiye', capVoya:'Voya Beach Resort Burgas, Bulgaristan', navCollections:'Koleksiyonlar', navStory:'Hakkımızda', navProjects:'Projeler', navEvents:'Etkinlikler', navUretim:'Üretim', navSurdurulebilirlik:'Sürdürülebilirlik', navContact:'İletişim', navSSS:'SSS', pageTitle:'EXIT Garden — Projeler', ftTagline:'Dış mekân yaşamını sanata dönüştüren mobilya koleksiyonları. Türkiye\'nin lider açık hava yaşamı markası.', ftCol1:'Koleksiyonlar', ftAll:'Tüm Koleksiyonlar', ftSeating:'Oturma Grupları', ftDining:'Yemek Setleri', ftLounger:'Şezlonglar', ftCol2:'Marka', ftAbout:'Hikayemiz', ftProjects:'Projeler', ftProd:'Üretim', ftSust:'Sürdürülebilirlik', ftCol3:'İletişim', ftContact:'Bize Ulaşın', ftFaq:'SSS', ftCopyright:'© 2024 BG International — EXIT Garden. Tüm hakları saklıdır.', ftMotto:'Türkiye\'nin Lider Açık Hava Mobilyası Markası', heroLabel:'Referanslarımız', heroTitle:'Projeler &amp; <em>Referanslar</em>', heroSub:'Yurt içi ve yurt dışındaki lüks oteller, resort\'lar ve kurumsal mekânlar için hayata geçirdiğimiz açık hava yaşam alanları.' },
-    en: { capArin:'Arin Hotel Bodrum, Turkey', capVoya:'Voya Beach Resort Burgas, Bulgaria', navCollections:'Collections', navStory:'About Us', navProjects:'Projects', navEvents:'Events', navUretim:'Production', navSurdurulebilirlik:'Sustainability', navContact:'Contact', navSSS:'FAQ', pageTitle:'EXIT Garden — Projects', ftTagline:'Furniture collections that turn outdoor living into art. Turkey\'s leading outdoor living brand.', ftCol1:'Collections', ftAll:'All Collections', ftSeating:'Seating Groups', ftDining:'Dining Sets', ftLounger:'Sun Loungers', ftCol2:'Brand', ftAbout:'About Us', ftProjects:'Projects', ftProd:'Production', ftSust:'Sustainability', ftCol3:'Contact', ftContact:'Get in Touch', ftFaq:'FAQ', ftCopyright:'© 2024 BG International — EXIT Garden. All rights reserved.', ftMotto:'Turkey\'s Leading Outdoor Furniture Brand', heroLabel:'Our References', heroTitle:'Projects &amp; <em>References</em>', heroSub:'Outdoor living spaces we have brought to life for luxury hotels, resorts and corporate venues at home and abroad.' }
+    tr: { ftLink1a:'Oturma Grupları',ftLink1b:'Şezlonglar',ftLink1c:'Masalar',ftLink1d:'Sandalyeler',ftLink1e:'Sehpalar &amp; Banklar',ftLink1f:'Bar, Bistro &amp; Barbekü', capArin:'Arin Hotel Bodrum, Türkiye', capVoya:'Voya Beach Resort Burgas, Bulgaristan', navCollections:'Koleksiyonlar', navStory:'Hakkımızda', navProjects:'Projeler', navEvents:'Etkinlikler', navUretim:'Üretim', navSurdurulebilirlik:'Sürdürülebilirlik', navContact:'İletişim', navSSS:'SSS', pageTitle:'EXIT Garden — Projeler', ftTagline:'Dış mekân yaşamını sanata dönüştüren mobilya koleksiyonları. Türkiye\'nin lider açık hava yaşamı markası.', ftCol1:'Koleksiyonlar', ftAll:'Tüm Koleksiyonlar', ftSeating:'Oturma Grupları', ftDining:'Yemek Setleri', ftLounger:'Şezlonglar', ftCol2:'Marka', ftAbout:'Hikayemiz', ftProjects:'Projeler', ftProd:'Üretim', ftSust:'Sürdürülebilirlik', ftCol3:'İletişim', ftContact:'Bize Ulaşın', ftFaq:'SSS', ftCopyright:'© 2024 BG International — EXIT Garden. Tüm hakları saklıdır.', ftMotto:'Türkiye\'nin Lider Açık Hava Mobilyası Markası', heroLabel:'Referanslarımız', heroTitle:'Projeler &amp; <em>Referanslar</em>', heroSub:'Yurt içi ve yurt dışındaki lüks oteller, resort\'lar ve kurumsal mekânlar için hayata geçirdiğimiz açık hava yaşam alanları.' },
+    en: { ftLink1a:'Seating Groups',ftLink1b:'Sun Loungers',ftLink1c:'Tables',ftLink1d:'Chairs',ftLink1e:'Side Tables &amp; Benches',ftLink1f:'Bar, Bistro &amp; Barbecue', capArin:'Arin Hotel Bodrum, Turkey', capVoya:'Voya Beach Resort Burgas, Bulgaria', navCollections:'Collections', navStory:'About Us', navProjects:'Projects', navEvents:'Events', navUretim:'Production', navSurdurulebilirlik:'Sustainability', navContact:'Contact', navSSS:'FAQ', pageTitle:'EXIT Garden — Projects', ftTagline:'Furniture collections that turn outdoor living into art. Turkey\'s leading outdoor living brand.', ftCol1:'Collections', ftAll:'All Collections', ftSeating:'Seating Groups', ftDining:'Dining Sets', ftLounger:'Sun Loungers', ftCol2:'Brand', ftAbout:'About Us', ftProjects:'Projects', ftProd:'Production', ftSust:'Sustainability', ftCol3:'Contact', ftContact:'Get in Touch', ftFaq:'FAQ', ftCopyright:'© 2024 BG International — EXIT Garden. All rights reserved.', ftMotto:'Turkey\'s Leading Outdoor Furniture Brand', heroLabel:'Our References', heroTitle:'Projects &amp; <em>References</em>', heroSub:'Outdoor living spaces we have brought to life for luxury hotels, resorts and corporate venues at home and abroad.' }
   };
   function setLang(lang) {
     document.documentElement.lang = lang;
