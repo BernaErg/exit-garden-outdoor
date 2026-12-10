@@ -64,7 +64,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-logo { height:68px; width:auto; display:block; }
+    .nav-logo { height:52px; width:auto; display:block; }
     .logo-wordmark { display:flex; flex-direction:column; align-items:center; text-decoration:none; gap:3px; }
     .logo-exit { font-family:'Philosopher',serif; font-size:24px; font-weight:400; letter-spacing:.18em; text-transform:uppercase; color:var(--dark); line-height:1; transition:color .2s; }
     .logo-sub { font-family:'Philosopher',serif; font-size:9px; font-weight:400; letter-spacing:.40em; text-transform:uppercase; color:var(--olive); line-height:1; transition:color .2s; }
@@ -114,7 +114,8 @@
 
     /* ═══ HERO ═══ */
     .hero {
-      height: 56.25vw; min-height: 580px; max-height: 100vh;
+      margin-top: var(--nav-h, 80px);
+      height: min(56.25vw, calc(100vh - var(--nav-h, 80px))); min-height: 480px;
       position: relative; display: flex; align-items: flex-end;
       overflow: hidden; background: var(--dark);
     }
@@ -1210,6 +1211,12 @@
         fadeTo(0, function () { au.pause(); });
       }
     });
+  })();
+  /* ── NAV yüksekliği: hero menünün altından başlasın ──────── */
+  (function () {
+    var nav = document.getElementById('mainNav');
+    function setH() { if (nav) document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px'); }
+    setH(); window.addEventListener('load', setH); window.addEventListener('resize', setH);
   })();
 </script>
 </body>
