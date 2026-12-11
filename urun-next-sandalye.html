@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-t-title="pageTitle">EXIT Garden — Next Sandalye</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --olive:#626148;--olive-dark:#4a4a35;--cream:#F5F0E8;
+      --cream-mid:#EDE5D6;--dark:#1C1612;--muted:#8A7E70;--border:#D9CFBC;
+    }
+    body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--dark);font-size:13px;line-height:1.75}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+
+    /* ── NAV ── */
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 64px;
+      display:flex;align-items:center;justify-content:space-between;
+      background:rgba(245,240,232,.97);border-bottom:1px solid var(--border);}
+    .logo-img{height:52px;width:auto;object-fit:contain}
+    .nav-links{display:flex;gap:32px;list-style:none}
+    .nav-links a{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+      color:var(--dark);position:relative;transition:color .2s}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+      background:var(--olive);transform:scaleX(0);transition:transform .3s ease}
+    .nav-links a:hover{color:var(--olive)}
+    .nav-links a:hover::after{transform:scaleX(1)}
+    .nav-lang{font-size:10px;letter-spacing:.15em;display:flex;gap:6px;color:var(--muted)}
+    .nav-lang span{cursor:pointer;transition:color .2s}
+    .nav-lang span.on{color:var(--dark);border-bottom:1px solid var(--dark);padding-bottom:1px}
+
+    /* ── PAGE ── */
+    .page-wrap{max-width:1240px;margin:0 auto;padding:120px 40px 80px}
+    .breadcrumb{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:40px}
+    .breadcrumb a{transition:color .2s}.breadcrumb a:hover{color:var(--olive)}
+    .breadcrumb span{margin:0 10px;opacity:.4}
+
+    /* ── PRODUCT LAYOUT ── */
+    .product-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+
+    /* Gallery */
+    .gallery{position:sticky;top:100px}
+    .gallery-main{aspect-ratio:1/1;overflow:hidden;background:var(--cream-mid)}
+    .gallery-main img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+    .gallery-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .thumb{width:72px;height:72px;cursor:pointer;background-size:cover;background-position:center;
+      opacity:.55;transition:opacity .2s;border:2px solid transparent}
+    .thumb.active{opacity:1;border-color:var(--olive)}
+
+    /* Info */
+    .product-cat{font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+      color:var(--olive);margin-bottom:16px}
+    .product-name{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,4vw,60px);
+      font-weight:300;line-height:1.05;margin-bottom:24px}
+    .product-desc{font-size:13px;color:var(--muted);line-height:1.85;max-width:420px;margin-bottom:40px}
+
+    /* Specs */
+    .specs{margin-bottom:40px}
+    .specs-title{font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+      color:var(--muted);margin-bottom:16px}
+    .specs-table{width:100%;border-collapse:collapse}
+    .specs-table tr{border-bottom:1px solid var(--border)}
+    .specs-table tr:first-child{border-top:1px solid var(--border)}
+    .spec-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);padding:12px 0;width:50%}
+    .spec-val{font-size:13px;padding:12px 0;font-weight:500}
+
+    /* CTA */
+    .btn-contact{display:inline-flex;align-items:center;gap:12px;
+      background:var(--olive);color:#fff;padding:14px 36px;
+      font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+      transition:background .25s}
+    .btn-contact:hover{background:var(--olive-dark)}
+
+    /* ── FOOTER ── */
+    footer{background:var(--dark);color:var(--cream);padding:64px 80px 32px;margin-top:120px}
+    .ft-logo{height:48px;width:auto;margin-bottom:20px}
+    .ft-tagline{font-size:12px;line-height:1.9;opacity:.6;margin-bottom:32px;max-width:280px}
+    .ft-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);
+      display:flex;justify-content:space-between;font-size:11px;opacity:.45;letter-spacing:.08em}
+
+    
+  
+    /* yatay galeri */
+    .page-wrap{max-width:1440px;padding-left:48px;padding-right:48px}
+    .product-grid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:56px}
+    .gallery-main{aspect-ratio:16/9;background:var(--cream-mid)}
+    .gallery-main img{object-fit:contain}
+    .gallery-thumbs{gap:10px}
+    .thumb{width:104px;height:64px}
+    .product-desc{max-width:none}
+    @media(max-width:900px){.page-wrap{padding-left:20px;padding-right:20px}.product-grid{grid-template-columns:1fr;gap:32px}.gallery{position:static}}
+  
+    /* hover-zoom */
+    .gallery-main{position:relative;cursor:zoom-in;overflow:hidden}
+    .gallery-main img{transition:opacity .3s,transform .15s ease-out;transform-origin:50% 50%}
+    .gallery-main.zoomed img{transform:scale(2.2)}
+    @media(hover:none){.gallery-main{cursor:default}.gallery-main.zoomed img{transform:none}}
+  
+/* nav: logo ustte, menu altta */
+nav{flex-direction:column!important;justify-content:center!important;gap:6px!important;padding:10px 64px!important}
+nav .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
+.hero{margin-top:96px!important}
+
+/* nav-std: tum sayfalarda ayni menu olcusu */
+nav{padding:8px 64px!important;gap:6px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+nav .logo-img,nav .nav-logo{height:52px!important;width:auto!important}
+nav .nav-links{gap:28px!important}
+nav .nav-links a{font-size:10px!important;letter-spacing:.22em!important;font-weight:500!important}
+nav .nav-lang{font-size:10px!important;letter-spacing:.15em!important}
+nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
+</style>
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="index.html">
+    <img src="exit-garden-logo.png" alt="EXIT Garden" class="logo-img">
+  </a>
+  <ul class="nav-links">
+    <li><a href="koleksiyon.html" data-t="navCollections">Koleksiyonlar</a></li>
+<li><a href="about.html" data-t="navStory">Hakkımızda</a></li>
+<li><a href="projeler.html" data-t="navProjects">Projeler</a></li>
+<li><a href="etkinlikler-fuarlar.html" data-t="navEvents">Etkinlikler</a></li>
+<li><a href="uretim.html" data-t="navUretim">Üretim</a></li>
+<li><a href="surdurulebilirlik.html" data-t="navSurdurulebilirlik">Sürdürülebilirlik</a></li>
+<li><a href="iletisim.html" data-t="navContact">İletişim</a></li>
+<li><a href="sss.html" data-t="navSSS">SSS</a></li>
+  </ul>
+  <div class="nav-lang">
+    <span class="on" data-lang="tr" onclick="setLang('tr')">TR</span>
+    <span style="opacity:.3">/</span>
+    <span data-lang="en" onclick="setLang('en')">EN</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="breadcrumb">
+    <a href="koleksiyon.html" data-t="navCollections">Koleksiyonlar</a>
+    <span>›</span>
+    <a href="kategori-sandalyeler.html" data-t="breadCat">Sandalyeler</a>
+    <span>›</span>
+    <span data-t="breadProduct">Next Sandalye</span>
+  </div>
+
+  <div class="product-grid">
+    <!-- Gallery -->
+    
+<div class="gallery">
+  <div class="gallery-main">
+    <img id="mainImg" src="sd-next-1.jpg" alt="Next Sandalye">
+  </div>
+  <div class="gallery-thumbs"><div class="thumb active" onclick="switchImg(this,'sd-next-1.jpg')" style="background-image:url('sd-next-1.jpg')"></div>
+<div class="thumb" onclick="switchImg(this,'sd-next-2.jpg')" style="background-image:url('sd-next-2.jpg')"></div>
+<div class="thumb" onclick="switchImg(this,'sd-next-3.jpg')" style="background-image:url('sd-next-3.jpg')"></div>
+<div class="thumb" onclick="switchImg(this,'sd-next-4.jpg')" style="background-image:url('sd-next-4.jpg')"></div>
+<div class="thumb" onclick="switchImg(this,'sd-next-5.jpg')" style="background-image:url('sd-next-5.jpg')"></div>
+</div>
+</div>
+
+    <!-- Info -->
+    <div class="product-info">
+      <div class="product-cat" data-t="productCat">Sandalyeler</div>
+      <h1 class="product-name" data-t="productName">Next Sandalye</h1>
+      <p class="product-desc" data-t="productDesc">Next Sandalye, dayanıklı alüminyum profil iskeleti ve doğal iroko kolçaklı tasarımıyla dış mekân kullanımı için tasarlanmıştır. İstiflenebilir yapısı depolamada yer tasarrufu sağlar.</p>
+      
+<div class="specs">
+  <div class="specs-title" data-t="specsTitle">Ürün Ölçüleri</div>
+  <table class="specs-table">
+    <tr><td class="spec-label" data-t="sl0">En × Derinlik × Yükseklik</td><td class="spec-val" data-t="sv0">57 × 72 × Y 86 cm</td></tr><tr><td class="spec-label" data-t="sl1">Paketli Ağırlık</td><td class="spec-val" data-t="sv1">34,80 kg (8 adet/koli)</td></tr><tr><td class="spec-label" data-t="sl2">Kolçak</td><td class="spec-val" data-t="sv2">Doğal iroko ahşap</td></tr><tr><td class="spec-label" data-t="sl3">Oturum & Sırt</td><td class="spec-val" data-t="sv3">Dış mekâna uygun Textilene file kumaş</td></tr><tr><td class="spec-label" data-t="sl4">İstiflenebilir</td><td class="spec-val" data-t="sv4">Evet</td></tr><tr><td class="spec-label" data-t="sl5">İskelet</td><td class="spec-val" data-t="sv5">Dayanıklı alüminyum profil</td></tr>
+  </table>
+</div>
+      <a href="iletisim.html" class="btn-contact" data-t="contactBtn">İletişime Geç &nbsp;→</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <img src="exit-garden-logo.png" alt="EXIT Garden" class="ft-logo">
+  <p class="ft-tagline" data-t="ftTagline">Zamansız dış mekânlar için tasarlandı.<br>Türkiye ve Dünya Geneli Projeler</p>
+  <div class="ft-bottom">
+    <span data-t="ftCopyright">© 2026 EXIT Garden. Tüm hakları saklıdır.</span>
+    <span data-t="ftMotto">Tasarım · Kalite · Deneyim</span>
+  </div>
+</footer>
+
+<script>
+const T = {
+  tr: {
+    pageTitle: 'EXIT Garden — Next Sandalye',
+    navCollections:'Koleksiyonlar', navStory:'Hakkımızda', navProjects:'Projeler',
+    navEvents:'Etkinlikler', navUretim:'Üretim', navSurdurulebilirlik:'Sürdürülebilirlik',
+    navContact:'İletişim', navSSS:'SSS',
+    breadCat:'Sandalyeler', breadProduct:'Next Sandalye',
+    productCat:'Sandalyeler', productName:'Next Sandalye',
+    productDesc:'Next Sandalye, dayanıklı alüminyum profil iskeleti ve doğal iroko kolçaklı tasarımıyla dış mekân kullanımı için tasarlanmıştır. İstiflenebilir yapısı depolamada yer tasarrufu sağlar.',
+    sl0:'En × Derinlik × Yükseklik', sv0:'57 × 72 × Y 86 cm',
+    sl1:'Paketli Ağırlık', sv1:'34,80 kg (8 adet/koli)',
+    sl2:'Kolçak', sv2:'Doğal iroko ahşap',
+    sl3:'Oturum & Sırt', sv3:'Dış mekâna uygun Textilene file kumaş',
+    sl4:'İstiflenebilir', sv4:'Evet',
+    sl5:'İskelet', sv5:'Dayanıklı alüminyum profil',
+    specsTitle:'Ürün Ölçüleri',
+    contactBtn:'İletişime Geç →',
+    ftTagline:'Zamansız dış mekânlar için tasarlandı.\nTürkiye ve Dünya Geneli Projeler',
+    ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.',
+    ftMotto:'Tasarım · Kalite · Deneyim',
+  },
+  en: {
+    pageTitle: 'EXIT Garden — Next Chair',
+    navCollections:'Collections', navStory:'About Us', navProjects:'Projects',
+    navEvents:'Events', navUretim:'Production', navSurdurulebilirlik:'Sustainability',
+    navContact:'Contact', navSSS:'FAQ',
+    breadCat:'Chairs', breadProduct:'Next Chair',
+    productCat:'Chairs', productName:'Next Chair',
+    productDesc:'The Next Chair is designed for outdoor use with a durable aluminium profile frame and natural iroko armrests. Its stackable design saves storage space.',
+    sl0:'Width × Depth × Height', sv0:'57 × 72 × Y 86 cm',
+    sl1:'Packed Weight', sv1:'34,80 kg (8 pcs/carton)',
+    sl2:'Armrest', sv2:'Natural iroko wood',
+    sl3:'Seat & Back', sv3:'Outdoor Textilene mesh fabric',
+    sl4:'Stackable', sv4:'Yes',
+    sl5:'Frame', sv5:'Durable aluminium profile',
+    specsTitle:'Dimensions',
+    contactBtn:'Get in Touch →',
+    ftTagline:'Designed for timeless outdoor spaces.\nTurkey and Global Projects',
+    ftCopyright:'© 2026 EXIT Garden. All rights reserved.',
+    ftMotto:'Design · Quality · Experience',
+  }
+};
+
+function setLang(lang) {
+  document.documentElement.lang = lang === 'tr' ? 'tr' : 'en';
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.getAttribute('data-t');
+    if (T[lang][key] !== undefined) el.textContent = T[lang][key];
+  });
+  document.querySelectorAll('.nav-lang span[data-lang]').forEach(s => {
+    s.classList.toggle('on', s.getAttribute('data-lang') === lang);
+  });
+  const pt = T[lang]['pageTitle'];
+  if (pt) document.title = pt;
+  localStorage.setItem('eg-lang', lang);
+}
+
+function switchImg(thumb, src) {
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+  const main = document.getElementById('mainImg');
+  if (main) { main.style.opacity = '0'; setTimeout(() => { main.src = src; main.style.opacity = '1'; }, 150); }
+}
+
+const savedLang = localStorage.getItem('eg-lang') || 'tr';
+setLang(savedLang);
+
+/* hover-zoom */
+(function(){
+  const box=document.querySelector('.gallery-main'), img=document.getElementById('mainImg');
+  if(!box||!img) return;
+  box.addEventListener('mouseenter',()=>box.classList.add('zoomed'));
+  box.addEventListener('mousemove',e=>{const r=box.getBoundingClientRect();img.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%';});
+  box.addEventListener('mouseleave',()=>{box.classList.remove('zoomed');img.style.transformOrigin='50% 50%';});
+})();
+</script>
+</body>
+</html>

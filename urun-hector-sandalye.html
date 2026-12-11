@@ -152,10 +152,12 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
     
 <div class="gallery">
   <div class="gallery-main">
-    <img id="mainImg" src="hector-sandalye-1.png" alt="">
+    <img id="mainImg" src="sd-hector-1.jpg" alt="Hector Sandalye">
   </div>
-  <div class="gallery-thumbs"><div class="thumb" class="active" onclick="switchImg(this,'hector-sandalye-1.png')" style="background-image:url('hector-sandalye-1.png')"></div>
-<div class="thumb" class="" onclick="switchImg(this,'hector-sandalye-2.png')" style="background-image:url('hector-sandalye-2.png')"></div>
+  <div class="gallery-thumbs"><div class="thumb active" onclick="switchImg(this,'sd-hector-1.jpg')" style="background-image:url('sd-hector-1.jpg')"></div>
+<div class="thumb" onclick="switchImg(this,'sd-hector-2.jpg')" style="background-image:url('sd-hector-2.jpg')"></div>
+<div class="thumb" onclick="switchImg(this,'sd-hector-3.jpg')" style="background-image:url('sd-hector-3.jpg')"></div>
+<div class="thumb" onclick="switchImg(this,'sd-hector-4.jpg')" style="background-image:url('sd-hector-4.jpg')"></div>
 </div>
 </div>
 
@@ -163,12 +165,12 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
     <div class="product-info">
       <div class="product-cat" data-t="productCat">Sandalyeler</div>
       <h1 class="product-name" data-t="productName">Hector Sandalye</h1>
-      <p class="product-desc" data-t="productDesc">Hector Sandalye, dayanıklı alüminyum iskeleti ve su itici kumaş döşemesiyle dış mekan kullanımına özel tasarlanmıştır. Yığılabilir tasarımı ile depolama kolaylığı sağlar.</p>
+      <p class="product-desc" data-t="productDesc">Hector Sandalye, dayanıklı alüminyum profil iskeleti ile dış mekân kullanımı için tasarlanmıştır.</p>
       
 <div class="specs">
   <div class="specs-title" data-t="specsTitle">Ürün Ölçüleri</div>
   <table class="specs-table">
-    <tr><td class="spec-label">En × Boy × Yükseklik</td><td class="spec-val">67 × 68 × Y 84 cm</td></tr><tr><td class="spec-label">Ağırlık</td><td class="spec-val">32 kg (4 adet/koli)</td></tr><tr><td class="spec-label">İstiflenebilir</td><td class="spec-val">Hayır</td></tr><tr><td class="spec-label">Malzeme</td><td class="spec-val">Alüminyum iskelet, dış mekan kumaşı</td></tr>
+    <tr><td class="spec-label" data-t="sl0">En × Derinlik × Yükseklik</td><td class="spec-val" data-t="sv0">67 × 68 × Y 84 cm</td></tr><tr><td class="spec-label" data-t="sl1">Paketli Ağırlık</td><td class="spec-val" data-t="sv1">32 kg (4 adet/koli)</td></tr><tr><td class="spec-label" data-t="sl2">Oturum & Sırt</td><td class="spec-val" data-t="sv2">Dış mekâna uygun su itici kumaş</td></tr><tr><td class="spec-label" data-t="sl3">İstiflenebilir</td><td class="spec-val" data-t="sv3">Hayır</td></tr><tr><td class="spec-label" data-t="sl4">İskelet</td><td class="spec-val" data-t="sv4">Dayanıklı alüminyum profil</td></tr>
   </table>
 </div>
       <a href="iletisim.html" class="btn-contact" data-t="contactBtn">İletişime Geç &nbsp;→</a>
@@ -194,7 +196,12 @@ const T = {
     navContact:'İletişim', navSSS:'SSS',
     breadCat:'Sandalyeler', breadProduct:'Hector Sandalye',
     productCat:'Sandalyeler', productName:'Hector Sandalye',
-    productDesc:'Hector Sandalye, dayanıklı alüminyum iskeleti ve su itici kumaş döşemesiyle dış mekan kullanımına özel tasarlanmıştır. Yığılabilir tasarımı ile depolama kolaylığı sağlar.',
+    productDesc:'Hector Sandalye, dayanıklı alüminyum profil iskeleti ile dış mekân kullanımı için tasarlanmıştır.',
+    sl0:'En × Derinlik × Yükseklik', sv0:'67 × 68 × Y 84 cm',
+    sl1:'Paketli Ağırlık', sv1:'32 kg (4 adet/koli)',
+    sl2:'Oturum & Sırt', sv2:'Dış mekâna uygun su itici kumaş',
+    sl3:'İstiflenebilir', sv3:'Hayır',
+    sl4:'İskelet', sv4:'Dayanıklı alüminyum profil',
     specsTitle:'Ürün Ölçüleri',
     contactBtn:'İletişime Geç →',
     ftTagline:'Zamansız dış mekânlar için tasarlandı.\nTürkiye ve Dünya Geneli Projeler',
@@ -208,7 +215,12 @@ const T = {
     navContact:'Contact', navSSS:'FAQ',
     breadCat:'Chairs', breadProduct:'Hector Chair',
     productCat:'Chairs', productName:'Hector Chair',
-    productDesc:'The Hector Chair is specially designed for outdoor use with its durable aluminium frame and water-repellent fabric upholstery. Its stackable design offers easy storage.',
+    productDesc:'The Hector Chair is designed for outdoor use with a durable aluminium profile frame.',
+    sl0:'Width × Depth × Height', sv0:'67 × 68 × Y 84 cm',
+    sl1:'Packed Weight', sv1:'32 kg (4 pcs/carton)',
+    sl2:'Seat & Back', sv2:'Water-repellent outdoor fabric',
+    sl3:'Stackable', sv3:'No',
+    sl4:'Frame', sv4:'Durable aluminium profile',
     specsTitle:'Dimensions',
     contactBtn:'Get in Touch →',
     ftTagline:'Designed for timeless outdoor spaces.\nTurkey and Global Projects',
