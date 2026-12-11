@@ -95,7 +95,7 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
     <div class="cat-overlay"><div><div class="cat-name" data-t="cat2Name">Şezlonglar</div><div class="cat-count" data-t="cat2Count">Şezlong · Daybed</div></div><div class="cat-arrow">&#8594;</div></div>
   </a>
   <a href="kategori-masalar.html" class="cat-card cat-card-3">
-    <div class="cat-img-wrap"><img class="cat-img" src="enzo-masa-new-1.png" alt="Masalar"></div>
+    <div class="cat-img-wrap"><img class="cat-img" src="mz-enzo-1.jpg" alt="Masalar"></div>
     <div class="cat-overlay"><div><div class="cat-name" data-t="cat3Name">Masalar</div><div class="cat-count" data-t="cat3Count">Yemek Masası</div></div><div class="cat-arrow">&#8594;</div></div>
   </a>
   <a href="kategori-sandalyeler.html" class="cat-card cat-card-4">
@@ -113,7 +113,7 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
 </div>
 <section class="color-opts" id="renk-secenekleri">
   <h2 data-t="coTitle">Renk Seçenekleri</h2>
-  <img id="colorImg" src="renk-secenekleri-tr.jpg" alt="Renk Seçenekleri" loading="lazy">
+  <img id="colorImg" src="renk-secenekleri-tr-2.jpg" alt="Renk Seçenekleri" loading="lazy">
 </section>
 <footer>
   <img src="exit-garden-logo.png" alt="EXIT Garden" class="ft-logo">
@@ -125,7 +125,7 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
 </footer>
 <script>
 const T={tr:{navCollections:'Koleksiyonlar',navStory:'Hakkımızda',navProjects:'Projeler',navEvents:'Etkinlikler',navUretim:'Üretim',navSurdurulebilirlik:'Sürdürülebilirlik',navContact:'İletişim',navSSS:'SSS',colEyebrow:'Tüm Ürünler',colTitle:'Koleksiyon',coEyebrow:'Katalogdan',coTitle:'Renk Seçenekleri',cat1Name:'Oturma Grupları',cat1Count:'Setler',cat2Name:'Şezlonglar',cat2Count:'Şezlong · Daybed',cat3Name:'Masalar',cat3Count:'Yemek Masası',cat4Name:'Sandalyeler',cat4Count:'Dış Mekan Sandalyesi',cat5Name:'Sehpalar & Banklar',cat5Count:'Yan Sehpa · Orta Sehpa · Bank',cat6Name:'Bar, Bistro & Barbekü',cat6Count:'Bar Masa · Bar Sandalye · Barbekü',ftTagline:'Zamansız dış mekânlar için tasarlandı.\nTürkiye ve Dünya Geneli Projeler',ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.',ftMotto:'Tasarım · Kalite · Deneyim'},en:{navCollections:'Collections',navStory:'About Us',navProjects:'Projects',navEvents:'Events',navUretim:'Production',navSurdurulebilirlik:'Sustainability',navContact:'Contact',navSSS:'FAQ',colEyebrow:'All Products',colTitle:'Collection',coEyebrow:'From the Catalogue',coTitle:'Color Options for Products',cat1Name:'Seating Collections',cat1Count:'Sets',cat2Name:'Sun Loungers',cat2Count:'Lounger · Daybed',cat3Name:'Tables',cat3Count:'Dining Table',cat4Name:'Chairs',cat4Count:'Outdoor Chairs',cat5Name:'Side Tables & Benches',cat5Count:'Side Table · Coffee Table · Bench',cat6Name:'Bar, Bistro & Barbecue',cat6Count:'Bar Table · Bar Chair · Barbecue',ftTagline:'Designed for timeless outdoor spaces.\nTurkey and Global Projects',ftCopyright:'© 2026 EXIT Garden. All rights reserved.',ftMotto:'Design · Quality · Experience'}};
-function setLang(lang){document.documentElement.lang=lang==='tr'?'tr':'en';var ci=document.getElementById('colorImg');if(ci){ci.src=lang==='tr'?'renk-secenekleri-tr.jpg':'renk-secenekleri-en.jpg';ci.alt=lang==='tr'?'Renk Seçenekleri':'Color Options';}document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(T[lang][k]!==undefined)el.textContent=T[lang][k];});document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>s.classList.toggle('on',s.getAttribute('data-lang')===lang));localStorage.setItem('eg-lang',lang);}
+function setLang(lang){document.documentElement.lang=lang==='tr'?'tr':'en';var ci=document.getElementById('colorImg');if(ci){ci.src=lang==='tr'?'renk-secenekleri-tr-2.jpg':'renk-secenekleri-en.jpg';ci.alt=lang==='tr'?'Renk Seçenekleri':'Color Options';}document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(T[lang][k]!==undefined)el.textContent=T[lang][k];});document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>s.classList.toggle('on',s.getAttribute('data-lang')===lang));localStorage.setItem('eg-lang',lang);}
 setLang(localStorage.getItem('eg-lang')||'tr');
 </script>
 </body>
