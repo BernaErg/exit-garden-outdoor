@@ -14,3 +14,23 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* galeri: gorsel 16:9 degilse yan bosluklari bulanik buyutulmus arka planla doldur */
+(function () {
+  function blurFill() {
+    var box = document.querySelector('.gallery-main');
+    var img = document.getElementById('mainImg');
+    if (!box || !img || box.querySelector('.gm-blur')) return;
+    var st = document.createElement('style');
+    st.textContent = '.gallery-main{background:#EDE5D6;position:relative;overflow:hidden}' +
+      '.gm-blur{position:absolute;top:-40px;right:-40px;bottom:-40px;left:-40px;background-size:cover;background-position:center;filter:blur(28px);z-index:0;pointer-events:none}' +
+      '.gallery-main img{position:relative;z-index:1}';
+    document.head.appendChild(st);
+    var d = document.createElement('div'); d.className = 'gm-blur';
+    box.insertBefore(d, box.firstChild);
+    function set() { d.style.backgroundImage = 'url("' + img.getAttribute('src') + '")'; }
+    set();
+    new MutationObserver(set).observe(img, { attributes: true, attributeFilter: ['src'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', blurFill); else blurFill();
+})();
