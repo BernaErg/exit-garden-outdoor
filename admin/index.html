@@ -228,6 +228,14 @@ nav { flex: 1; padding: 16px 0; }
           <button class="btn btn-primary" id="add-fair-btn" style="margin-left:auto">+ Fuar Ekle</button>
         </div>
         <div id="fairs-list"></div>
+
+        <div style="margin-top:48px;padding-top:28px;border-top:1px solid var(--border)">
+          <div class="section-title" style="font-size:16px">Fuar Fotoğrafları</div>
+          <div class="section-desc">Etkinlik ve Fuarlar sayfasındaki fotoğraf galerisi. İstediğiniz kadar fotoğraf ekleyebilir, × ile silebilirsiniz.</div>
+          <button class="btn btn-primary" id="fair-photo-add">+ Fotoğraf Ekle</button>
+          <input type="file" id="fair-photo-file" accept="image/*" multiple style="display:none">
+          <div id="fair-photos-list" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:18px"></div>
+        </div>
       </section>
 
       <section id="sec-projeler" class="section">
@@ -447,7 +455,7 @@ document.querySelectorAll('.nav-item').forEach(item => {
     const sec = item.dataset.section
     document.getElementById('sec-' + sec).classList.add('active')
     if (sec === 'urunler')  loadCollections()
-    if (sec === 'fuarlar')  loadFairs()
+    if (sec === 'fuarlar')  { loadFairs(); loadFairPhotos() }
     if (sec === 'projeler') loadProjects()
   })
 })
@@ -756,6 +764,50 @@ async function deleteFair(id) {
   await sb.from('fairs').delete().eq('id', id)
   toast('Fuar silindi.')
   loadFairs()
+}
+
+// FUAR FOTOĞRAFLARI
+async function loadFairPhotos() {
+  const box = document.getElementById('fair-photos-list')
+  box.innerHTML = '<div class="loading">Yükleniyor...</div>'
+  const { data, error } = await sb.from('fair_photos').select('*').order('display_order', { ascending: true })
+  if (error) { box.innerHTML = '<div class="loading">Fotoğraflar yüklenemedi (fair_photos tablosu oluşturulmamış olabilir).</div>'; return }
+  if (!data || !data.length) { box.innerHTML = '<div class="loading">Henüz fotoğraf yok. Sitede galeri gizli kalır.</div>'; return }
+  box.innerHTML = data.map(p => {
+    const src = p.storage_path ? imgUrl(p.storage_path, 'fair-photos') : '../' + p.url
+    return '<div class="img-wrapper"><img class="img-thumb" style="width:120px;height:90px" src="' + src + '">'
+      + '<button class="img-delete" onclick="deleteFairPhoto(\'' + p.id + '\',\'' + (p.storage_path || '') + '\')">×</button></div>'
+  }).join('')
+}
+document.getElementById('fair-photo-add').addEventListener('click', () => {
+  const fi = document.getElementById('fair-photo-file'); fi.value = ''; fi.click()
+})
+document.getElementById('fair-photo-file').addEventListener('change', async (e) => {
+  const files = Array.from(e.target.files || [])
+  if (!files.length) return
+  toast('Yükleniyor…')
+  const { data: last } = await sb.from('fair_photos').select('display_order').order('display_order', { ascending: false }).limit(1)
+  let order = last && last.length ? (last[0].display_order || 0) : 0
+  let ok = 0
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i]
+    const ext = (f.name.split('.').pop() || 'jpg').toLowerCase()
+    const path = 'fuar-' + Date.now() + '-' + i + '.' + ext
+    const { error: upErr } = await sb.storage.from('fair-photos').upload(path, f)
+    if (upErr) { toast('Hata: ' + upErr.message, true); continue }
+    const { error: insErr } = await sb.from('fair_photos').insert({ storage_path: path, display_order: ++order })
+    if (insErr) { toast('Hata: ' + insErr.message, true); continue }
+    ok++
+  }
+  if (ok) toast(ok + ' fotoğraf eklendi ✓')
+  loadFairPhotos()
+})
+async function deleteFairPhoto(id, path) {
+  if (!confirm('Bu fotoğrafı silmek istediğinizden emin misiniz?')) return
+  if (path) await sb.storage.from('fair-photos').remove([path])
+  await sb.from('fair_photos').delete().eq('id', id)
+  toast('Fotoğraf silindi.')
+  loadFairPhotos()
 }
 
 // PROJELER
