@@ -152,16 +152,16 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
     
 <div class="gallery">
   <div class="gallery-main">
-    <img id="mainImg" src="houston-sezlong.png" alt="">
+    <img id="mainImg" src="sz-houston-3.jpg" alt="">
   </div>
   <div class="gallery-thumbs">
-<div class="thumb active" onclick="switchImg(this,'houston-sezlong.png')" style="background-image:url('houston-sezlong.png')"></div>
+<div class="thumb active" onclick="switchImg(this,'sz-houston-3.jpg')" style="background-image:url('sz-houston-3.jpg')"></div>
+<div class="thumb" onclick="switchImg(this,'sz-houston-4.jpg')" style="background-image:url('sz-houston-4.jpg')"></div>
+<div class="thumb" onclick="switchImg(this,'houston-sezlong.png')" style="background-image:url('houston-sezlong.png')"></div>
 <div class="thumb" onclick="switchImg(this,'sz-houston-1.jpg')" style="background-image:url('sz-houston-1.jpg')"></div>
 <div class="thumb" onclick="switchImg(this,'sz-houston-2.jpg')" style="background-image:url('sz-houston-2.jpg')"></div>
-<div class="thumb" onclick="switchImg(this,'sz-houston-3.jpg')" style="background-image:url('sz-houston-3.jpg')"></div>
-<div class="thumb" onclick="switchImg(this,'sz-houston-4.jpg')" style="background-image:url('sz-houston-4.jpg')"></div>
 <div class="thumb" onclick="switchImg(this,'sz-houston-5.jpg')" style="background-image:url('sz-houston-5.jpg')"></div>
-  </div>
+</div>
 </div>
 
     <!-- Info -->
@@ -173,7 +173,7 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
 <div class="specs">
   <div class="specs-title" data-t="specsTitle">Ürün Ölçüleri</div>
   <table class="specs-table">
-    <tr><td class="spec-label">Kollu Model</td><td class="spec-val">69 × 198 × Y 47 cm</td></tr><tr><td class="spec-label">Kolsuz Model</td><td class="spec-val">69 × 198 × Y 30 cm</td></tr><tr><td class="spec-label">Malzeme</td><td class="spec-val">Alüminyum iskelet</td></tr><tr><td class="spec-label">Not</td><td class="spec-val">Opsiyonel tekerlekli model mevcuttur</td></tr>
+    <tr><td class="spec-label" data-t="sl0">Kollu Model</td><td class="spec-val" data-t="sv0">69 × 198 × Y 47 cm</td></tr><tr><td class="spec-label" data-t="sl1">Kolsuz Model</td><td class="spec-val" data-t="sv1">69 × 198 × Y 30 cm</td></tr><tr><td class="spec-label" data-t="sl2">Malzeme</td><td class="spec-val" data-t="sv2">Alüminyum iskelet</td></tr><tr><td class="spec-label" data-t="sl3">Not</td><td class="spec-val" data-t="sv3">Opsiyonel tekerlekli model mevcuttur</td></tr>
   </table>
 </div>
       <a href="iletisim.html" class="btn-contact" data-t="contactBtn">İletişime Geç &nbsp;→</a>
@@ -200,6 +200,10 @@ const T = {
     breadCat:'Şezlonglar', breadProduct:'Houston Şezlong',
     productCat:'Şezlonglar', productName:'Houston Şezlong',
     productDesc:'Houston Şezlong, kollu ve kolsuz iki farklı model seçeneğiyle havuz kenarı ve açık alanlara uygun ergonomik tasarımı ile öne çıkar. Opsiyonel tekerlekli model seçeneği mevcuttur.',
+    sl0:'Kollu Model', sv0:'69 × 198 × Y 47 cm',
+    sl1:'Kolsuz Model', sv1:'69 × 198 × Y 30 cm',
+    sl2:'Malzeme', sv2:'Alüminyum iskelet',
+    sl3:'Not', sv3:'Opsiyonel tekerlekli model mevcuttur',
     specsTitle:'Ürün Ölçüleri',
     contactBtn:'İletişime Geç →',
     ftTagline:'Zamansız dış mekânlar için tasarlandı.\nTürkiye ve Dünya Geneli Projeler',
@@ -214,6 +218,10 @@ const T = {
     breadCat:'Sun Loungers', breadProduct:'Houston Sun Lounger',
     productCat:'Sun Loungers', productName:'Houston Sun Lounger',
     productDesc:'The Houston Sun Lounger stands out with its ergonomic design suited for poolside and open areas, available in two models — with and without armrests. Optional wheeled model available.',
+    sl0:'Model with Armrests', sv0:'69 × 198 × H 47 cm',
+    sl1:'Armless Model', sv1:'69 × 198 × H 30 cm',
+    sl2:'Material', sv2:'Aluminium frame',
+    sl3:'Note', sv3:'Optional wheeled model available',
     specsTitle:'Dimensions',
     contactBtn:'Get in Touch →',
     ftTagline:'Designed for timeless outdoor spaces.\nTurkey and Global Projects',

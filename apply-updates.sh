@@ -10,5 +10,5 @@ rm -f sd-hector-c2.jpg sd-hector-c3.jpg sd-enzo-1.jpg sd-enzo-2.jpg sd-enzo-3.jp
  enzo-oturma-grubu-yeni-1.png enzo-oturma-grubu-yeni-2.png enzo-oturma-new-1.png hector-takim-new-1.png hector-takim-new-2.png hector-takim.png \
  nero-1.png nero-2.png nero-3.png nero-4.png nirvana-1.png pandora-1.png pandora-2.png pandora-3.png pandora-4.png tenedos-1.png
 git add -A
-git commit -m "Athena ilk foto silindi, Burce Oturma Grubu foto sirasi, Hector Set 9. foto silindi"
+git commit -m "Urun sayfalarinda olcu satirlari Ingilizce, Houston galeri sirasi, Armada/Athena/Burce/Hector Set foto duzenlemeleri"
 git push origin main
