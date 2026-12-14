@@ -83,7 +83,6 @@
           '<li><a href="mailto:export@bngint.com">export@bngint.com</a></li>' +
           '<li><a href="tel:02244110724">0 224 411 07 24</a></li>' +
           '<li><a href="https://wa.me/905547784570" target="_blank" rel="noopener">WhatsApp: +90 554 778 45 70</a></li>' +
-          '<li><a href="' + PRE + 'iletisim.html">' + t.contact + '</a></li>' +
           '<li class="eg-f-addr">' + t.addr + '</li></ul></div>' +
       '</div>' +
       '<div class="eg-f-bottom"><span>' + t.copy + '</span><span>' + t.motto + '</span></div>';

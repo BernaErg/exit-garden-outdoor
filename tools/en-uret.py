@@ -124,9 +124,9 @@ def en_footer(fd):
             '<p class="eg-f-tag">%s</p>%s</div>'
             '<div><div class="eg-f-title">%s</div><ul class="eg-f-links">%s</ul></div>'
             '<div><div class="eg-f-title">%s</div><ul class="eg-f-links">%s</ul></div>'
-            '<div><div class="eg-f-title">%s</div><ul class="eg-f-links"><li><a href="mailto:info@exitgarden.com.tr">info@exitgarden.com.tr</a></li><li><a href="mailto:info@bngint.com">info@bngint.com</a></li><li><a href="mailto:export@bngint.com">export@bngint.com</a></li><li><a href="tel:02244110724">0 224 411 07 24</a></li><li><a href="https://wa.me/905547784570" target="_blank" rel="noopener">WhatsApp: +90 554 778 45 70</a></li><li><a href="en/iletisim.html">%s</a></li><li class="eg-f-addr">%s</li></ul></div></div>'
+            '<div><div class="eg-f-title">%s</div><ul class="eg-f-links"><li><a href="mailto:info@exitgarden.com.tr">info@exitgarden.com.tr</a></li><li><a href="mailto:info@bngint.com">info@bngint.com</a></li><li><a href="mailto:export@bngint.com">export@bngint.com</a></li><li><a href="tel:02244110724">0 224 411 07 24</a></li><li><a href="https://wa.me/905547784570" target="_blank" rel="noopener">WhatsApp: +90 554 778 45 70</a></li><li class="eg-f-addr">%s</li></ul></div></div>'
             '<div class="eg-f-bottom"><span>%s</span><span>%s</span></div></footer>') % (
-            t['tag'], soc, t['c1'], lst(fd['col_url'], t['col']), t['c2'], lst(fd['co_url'], t['co']), t['c3'], t['contact'], t['addr'], t['copy'], t['motto'])
+            t['tag'], soc, t['c1'], lst(fd['col_url'], t['col']), t['c2'], lst(fd['co_url'], t['co']), t['c3'], t['addr'], t['copy'], t['motto'])
 
 # ---------------------------------------------------------------- Ingilizce meta aciklamalar
 DESC_EN = {
@@ -237,9 +237,10 @@ def sitemap(pages):
 def main():
     fd = footer_data(); pages = list_pages(); report = {}
     for f in pages:
-        s = read_src(f)
+        s = read_src(f); orig = s
+        s = re.sub(r'<li><a href="iletisim\.html">İletişim Formu</a></li>', '', s)  # footer'daki "Iletisim Formu" kaldirildi (sayfada form yok)
         s_tr = patch_tr(f, s)
-        if s_tr != s: write_tr(f, s_tr)
+        if s_tr != orig: write_tr(f, s_tr)
         en_html, miss, n = make_en(f, s_tr, fd)
         write_en(f, en_html)
         report[f] = (n, sorted(miss))
