@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
+  <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EXIT Garden — Yönetim Paneli</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -408,6 +409,9 @@ function toast(msg, isError = false) {
 }
 function closeModal(id) { document.getElementById(id).classList.remove('open') }
 function openModal(id)  { document.getElementById(id).classList.add('open') }
+/* HTML kacis yardimcilari: veritabanindan gelen metinler innerHTML'e yazilirken kullanilir */
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
+const escJs = v => esc(String(v == null ? '' : v).replace(/\\/g,'\\\\').replace(/'/g,"\\'"))
 function imgUrl(path, bucket) {
   return path ? SUPABASE_URL + '/storage/v1/object/public/' + bucket + '/' + path : ''
 }
@@ -465,14 +469,14 @@ async function loadKatalog() {
   const list = document.getElementById('katalog-list')
   list.innerHTML = '<div class="loading">Yükleniyor...</div>'
   const { data, error } = await sb.from('catalogs').select('*').order('created_at', { ascending: false })
-  if (error) { list.innerHTML = '<div class="loading">Hata: ' + error.message + '</div>'; return }
+  if (error) { list.innerHTML = '<div class="loading">Hata: ' + esc(error.message) + '</div>'; return }
   if (!data.length) { list.innerHTML = '<div class="loading">Henüz katalog yok.</div>'; return }
   const seen = {}
   list.innerHTML = data.map(c => {
     const lg = c.lang || 'tr'
     const active = !seen[lg]; seen[lg] = true
     return '<div class="item-row">'
-    + '<div class="item-row-info"><div class="item-row-title">📄 ' + c.name + ' <span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)">[' + lg.toUpperCase() + ']</span>'
+    + '<div class="item-row-info"><div class="item-row-title">📄 ' + esc(c.name) + ' <span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)">[' + esc(lg.toUpperCase()) + ']</span>'
     + (active ? ' <span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:var(--olive);color:#fff;padding:2px 8px">Sitede aktif</span>' : '') + '</div>'
     + '<div class="item-row-meta">' + new Date(c.created_at).toLocaleDateString('tr-TR') + '</div></div>'
     + '<div class="item-row-actions">'
@@ -528,10 +532,10 @@ async function loadCollections() {
   const { data } = await sb.from('collections').select('*').order('display_order')
   if (!data || !data.length) { list.innerHTML = '<div class="loading">Henüz koleksiyon yok.</div>'; return }
   list.innerHTML = data.map(c =>
-    '<div class="col-item ' + (c.id === selectedColId ? 'selected' : '') + '" data-id="' + c.id + '" data-name="' + c.name + '">'
-    + '<span>' + c.name + '</span>'
+    '<div class="col-item ' + (c.id === selectedColId ? 'selected' : '') + '" data-id="' + c.id + '" data-name="' + esc(c.name) + '">'
+    + '<span>' + esc(c.name) + '</span>'
     + '<div style="display:flex;gap:4px">'
-    + '<button class="btn btn-ghost btn-sm" style="padding:4px 8px" onclick="editCol(event,\'' + c.id + '\',\'' + c.name + '\')">✎</button>'
+    + '<button class="btn btn-ghost btn-sm" style="padding:4px 8px" onclick="editCol(event,\'' + esc(c.id) + '\',\'' + escJs(c.name) + '\')">✎</button>'
     + '<button class="btn btn-danger btn-sm" style="padding:4px 8px" onclick="deleteCol(event,\'' + c.id + '\')">✕</button>'
     + '</div></div>'
   ).join('')
@@ -562,9 +566,9 @@ async function loadProducts(colId, colName) {
       ? '<img src="' + imgUrl(imgs[0].storage_path,'product-images') + '" style="width:48px;height:48px;object-fit:cover;border-radius:3px;margin-right:12px;border:1px solid var(--border)">'
       : ''
     return '<div class="item-row">' + thumb
-      + '<div class="item-row-info"><div class="item-row-title">' + p.name + '</div>'
+      + '<div class="item-row-info"><div class="item-row-title">' + esc(p.name) + '</div>'
       + '<div class="item-row-meta">' + imgs.length + ' görsel'
-      + (p.description ? ' · ' + p.description.substring(0,60) + (p.description.length > 60 ? '…' : '') : '')
+      + (p.description ? ' · ' + esc(p.description.substring(0,60)) + (p.description.length > 60 ? '…' : '') : '')
       + '</div></div>'
       + '<div class="item-row-actions">'
       + '<button class="btn btn-ghost btn-sm" onclick="editProduct(\'' + p.id + '\',\'' + colId + '\')">Düzenle</button>'
@@ -713,11 +717,11 @@ async function loadFairs() {
   if (!data || !data.length) { list.innerHTML = '<div class="loading">Henüz fuar yok.</div>'; return }
   list.innerHTML = data.map(f =>
     '<div class="item-row"><div class="item-row-info">'
-    + '<div class="item-row-title">' + f.name + '</div>'
+    + '<div class="item-row-title">' + esc(f.name) + '</div>'
     + '<div class="item-row-meta">'
     + (f.fair_date ? new Date(f.fair_date + 'T00:00:00').toLocaleDateString('tr-TR') : '')
-    + (f.city ? ' — ' + f.city : '')
-    + (f.country ? ' / ' + f.country : '')
+    + (f.city ? ' — ' + esc(f.city) : '')
+    + (f.country ? ' / ' + esc(f.country) : '')
     + '</div></div><div class="item-row-actions">'
     + '<button class="btn btn-ghost btn-sm" onclick="editFair(\'' + f.id + '\')">Düzenle</button>'
     + '<button class="btn btn-danger btn-sm" onclick="deleteFair(\'' + f.id + '\')">Sil</button>'
@@ -824,7 +828,7 @@ async function loadProjects() {
       '<img src="' + imgUrl(i.storage_path,'project-images') + '" style="width:52px;height:52px;object-fit:cover;border-radius:3px;border:1px solid var(--border)">'
     ).join('')
     return '<div class="item-row"><div style="display:flex;gap:8px;margin-right:12px">' + thumbs + '</div>'
-      + '<div class="item-row-info"><div class="item-row-title">' + p.title + '</div>'
+      + '<div class="item-row-info"><div class="item-row-title">' + esc(p.title) + '</div>'
       + '<div class="item-row-meta">' + imgs.length + ' görsel</div></div>'
       + '<div class="item-row-actions">'
       + '<button class="btn btn-ghost btn-sm" onclick="editProject(\'' + p.id + '\')">Düzenle</button>'
@@ -927,7 +931,7 @@ async function loadTesisPhotos() {
   const grid = document.getElementById('tesis-grid')
   grid.innerHTML = '<p style="color:var(--text-muted);font-size:13px;padding:20px">Yükleniyor…</p>'
   const { data, error } = await sb.from('facility_photos').select('*').order('slot_order',{ascending:true})
-  if (error) { grid.innerHTML = '<p style="color:#e74c3c;padding:20px">Hata: '+error.message+'</p>'; return }
+  if (error) { grid.innerHTML = '<p style="color:#e74c3c;padding:20px">Hata: '+esc(error.message)+'</p>'; return }
   const slots = [null,null,null,null]
   if (data) data.forEach(r => { if(r.slot_order>=1&&r.slot_order<=4) slots[r.slot_order-1]=r })
   grid.innerHTML = ''

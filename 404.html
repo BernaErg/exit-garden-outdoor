@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>EXIT Garden — 404</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5F0E8;color:#1C1612;font-family:Montserrat,Arial,sans-serif;text-align:center;padding:24px}
+    h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(40px,6vw,72px);margin:0 0 12px}
+    p{color:#8A7E70;font-size:14px;line-height:1.8;margin:0 0 28px}
+    a{display:inline-block;padding:14px 32px;background:#626148;color:#F5F0E8;text-decoration:none;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="t">Sayfa bulunamadı</h1>
+    <p id="d">Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.</p>
+    <a id="b" href="/">Ana Sayfa</a>
+  </main>
+  <script>
+    try{ if(localStorage.getItem('eg-lang')==='en'){document.documentElement.lang='en';
+      document.getElementById('t').textContent='Page not found';
+      document.getElementById('d').textContent='The page you are looking for may have moved or never existed.';
+      document.getElementById('b').textContent='Home';} }catch(e){}
+  </script>
+</body>
+</html>

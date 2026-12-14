@@ -114,6 +114,13 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
 </style>
 <link rel="stylesheet" href="mobile.css">
 <script src="mobile.js" defer></script>
+
+  <meta name="description" content="Reina Sandalye, dayanıklı alüminyum profil iskeleti ve alüminyum kolçaklı tasarımıyla dış mekân kullanımı için tasarlanmıştır. İstiflenebilir yapısı depolamada yer tasarrufu sağlar.">
+  <link rel="canonical" href="https://www.exitgarden.com/urun-reina-sandalye.html">
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="EXIT Garden"><meta property="og:title" content="EXIT Garden — Reina Sandalye">
+  <meta property="og:description" content="Reina Sandalye, dayanıklı alüminyum profil iskeleti ve alüminyum kolçaklı tasarımıyla dış mekân kullanımı için tasarlanmıştır. İstiflenebilir yapısı depolamada yer tasarrufu sağlar."><meta property="og:url" content="https://www.exitgarden.com/urun-reina-sandalye.html"><meta property="og:image" content="https://www.exitgarden.com/sd-reina-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -177,14 +184,7 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
   </div>
 </div>
 
-<footer>
-  <img src="exit-garden-logo.png" alt="EXIT Garden" class="ft-logo">
-  <p class="ft-tagline" data-t="ftTagline">Zamansız dış mekânlar için tasarlandı.<br>Türkiye ve Dünya Geneli Projeler</p>
-  <div class="ft-bottom">
-    <span data-t="ftCopyright">© 2026 EXIT Garden. Tüm hakları saklıdır.</span>
-    <span data-t="ftMotto">Tasarım · Kalite · Deneyim</span>
-  </div>
-</footer>
+<footer class="eg-footer"><div class="eg-f-top"><div><img class="eg-f-logo" src="exit-garden-logo.png" alt="EXIT Garden" onerror="this.style.display='none'"><p class="eg-f-tag">Zamansız dış mekânlar için tasarlandı.<br>Türkiye ve Dünya Geneli Projeler<br>www.exitgarden.com</p></div><div><div class="eg-f-title">Koleksiyonlar</div><ul class="eg-f-links"><li><a href="kategori-oturma-grubu.html">Oturma Grupları</a></li><li><a href="kategori-sezlonglar.html">Şezlonglar</a></li><li><a href="kategori-masalar.html">Masalar</a></li><li><a href="kategori-sandalyeler.html">Sandalyeler</a></li><li><a href="kategori-sehpalar.html">Sehpalar &amp; Banklar</a></li><li><a href="kategori-bar-barbeku.html">Bar, Bistro &amp; Barbekü</a></li></ul></div><div><div class="eg-f-title">Şirket</div><ul class="eg-f-links"><li><a href="about.html">Hakkımızda</a></li><li><a href="projeler.html">Projeler</a></li><li><a href="etkinlikler-fuarlar.html">Etkinlik ve Fuarlar</a></li><li><a href="uretim.html">Üretim</a></li><li><a href="surdurulebilirlik.html">Sürdürülebilirlik</a></li><li><a href="bakim-kilavuzu.html">Bakım ve Kullanım</a></li><li><a href="sss.html">SSS</a></li></ul></div><div><div class="eg-f-title">İletişim</div><ul class="eg-f-links"><li><a href="mailto:info@exitgarden.com.tr">info@exitgarden.com.tr</a></li><li><a href="mailto:info@bngint.com">info@bngint.com</a></li><li><a href="mailto:export@bngint.com">export@bngint.com</a></li><li><a href="tel:02244110724">0 224 411 07 24</a></li><li><a href="https://wa.me/905547784570" target="_blank" rel="noopener">WhatsApp: +90 554 778 45 70</a></li><li><a href="iletisim.html">İletişim Formu</a></li><li class="eg-f-addr">Üçevler Mh. 82. Sk. No:1<br>Nilüfer / Bursa, Türkiye</li></ul></div></div><div class="eg-f-bottom"><span>© 2026 EXIT Garden. Tüm hakları saklıdır.</span><span>Tasarım · Kalite · Deneyim</span></div></footer>
 
 <script>
 const T = {
@@ -241,7 +241,7 @@ function setLang(lang) {
   });
   const pt = T[lang]['pageTitle'];
   if (pt) document.title = pt;
-  localStorage.setItem('eg-lang', lang);
+  try{localStorage.setItem('eg-lang',lang)}catch(e){};
 }
 
 function switchImg(thumb, src) {
@@ -251,7 +251,7 @@ function switchImg(thumb, src) {
   if (main) { main.style.opacity = '0'; setTimeout(() => { main.src = src; main.style.opacity = '1'; }, 150); }
 }
 
-const savedLang = localStorage.getItem('eg-lang') || 'tr';
+const savedLang = (function(){try{return localStorage.getItem('eg-lang')}catch(e){return null}})() || 'tr';
 setLang(savedLang);
 
 /* hover-zoom */
