@@ -12,6 +12,12 @@
   force = true
 
 [[redirects]]
+  from = "/yayinla.sh"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/apply-updates.sh"
   to = "/404.html"
   status = 404
