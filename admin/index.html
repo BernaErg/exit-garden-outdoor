@@ -456,6 +456,24 @@ function openModal(id)  { document.getElementById(id).classList.add('open') }
 /* HTML kacis yardimcilari: veritabanindan gelen metinler innerHTML'e yazilirken kullanilir */
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
 const escJs = v => esc(String(v == null ? '' : v).replace(/\\/g,'\\\\').replace(/'/g,"\\'"))
+/* Yuklenen fotograflari otomatik kucult: en fazla 1800 px, JPEG %85 (PDF ve zaten kucuk dosyalara dokunmaz) */
+async function shrinkImage(file, maxW = 1800, quality = 0.85) {
+  try {
+    if (!file || !file.type || !file.type.startsWith('image/') || file.type === 'image/gif' || file.type === 'image/svg+xml') return file
+    const bmp = await createImageBitmap(file)
+    const scale = Math.min(1, maxW / bmp.width)
+    if (scale === 1 && file.size < 600 * 1024 && file.type === 'image/jpeg') return file
+    const c = document.createElement('canvas')
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale)
+    const ctx = c.getContext('2d')
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height)
+    ctx.drawImage(bmp, 0, 0, c.width, c.height)
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', quality))
+    if (!blob || blob.size >= file.size && file.type === 'image/jpeg') return file
+    const base = file.name.replace(/\.[^.]+$/, '') || 'foto'
+    return new File([blob], base + '.jpg', { type: 'image/jpeg' })
+  } catch (e) { return file }
+}
 function imgUrl(path, bucket) {
   return path ? SUPABASE_URL + '/storage/v1/object/public/' + bucket + '/' + path : ''
 }
@@ -722,7 +740,7 @@ document.getElementById('product-save-btn').addEventListener('click', async () =
     productId = np.id
   }
   for (let i = 0; i < pendingProductImgs.length; i++) {
-    const { file } = pendingProductImgs[i]
+    const file = await shrinkImage(pendingProductImgs[i].file)
     const path = productId + '/' + Date.now() + '-' + file.name.replace(/\s/g, '_')
     const { error } = await sb.storage.from('product-images').upload(path, file)
     if (!error) await sb.from('product_images').insert({ product_id: productId, storage_path: path, display_order: i })
@@ -910,7 +928,7 @@ document.getElementById('fair-photo-file').addEventListener('change', async (e) 
   let order = last && last.length ? (last[0].display_order || 0) : 0
   let ok = 0
   for (let i = 0; i < files.length; i++) {
-    const f = files[i]
+    const f = await shrinkImage(files[i])
     const ext = (f.name.split('.').pop() || 'jpg').toLowerCase()
     const path = 'fuar-' + Date.now() + '-' + i + '.' + ext
     const { error: upErr } = await sb.storage.from('fair-photos').upload(path, f)
@@ -1017,7 +1035,7 @@ document.getElementById('project-save-btn').addEventListener('click', async () =
     projectId = np.id
   }
   for (let i = 0; i < pendingProjectImgs.length; i++) {
-    const { file } = pendingProjectImgs[i]
+    const file = await shrinkImage(pendingProjectImgs[i].file)
     const path = projectId + '/' + Date.now() + '-' + file.name.replace(/\s/g, '_')
     const { error } = await sb.storage.from('project-images').upload(path, file)
     if (!error) await sb.from('project_images').insert({ project_id: projectId, storage_path: path, display_order: i })
@@ -1084,6 +1102,7 @@ function pickTesisImage(slotNum) {
 
 async function uploadTesisPhoto(slotNum,file) {
   toast('Yükleniyor…')
+  file = await shrinkImage(file)
   const ext=file.name.split('.').pop()
   const path=`tesis-${slotNum}-${Date.now()}.${ext}`
   const {data:existing}=await sb.from('facility_photos').select('storage_path').eq('slot_order',slotNum).maybeSingle()
