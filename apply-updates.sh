@@ -15,5 +15,5 @@ rm -f .DS_Store 'C Sehpa_ Ireca Renkler.png' Concept_Masa.png 'ENZO- Oturma Grub
 # push sirasinda olusan eski kopya dosyalar (ornek: "urun-x 2.html")
 rm -f *\ [0-9].html
 git add -A
-git commit -m "Burce Bar Masa, Lara 90x90 agirlik, sosyal medya linkleri, fuar EN alanlari, SSS yonetimi (panel), eski kopya dosya temizligi"
+git commit -m "Footer yerlesimi (genislige gore sutunlar), Burce Bar Masa, Lara 90x90 agirlik, sosyal medya linkleri, fuar EN alanlari, SSS yonetimi, eski kopya dosya temizligi"
 git push origin main

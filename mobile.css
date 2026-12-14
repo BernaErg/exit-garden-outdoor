@@ -147,3 +147,16 @@ footer.eg-footer a{text-decoration:none;color:inherit}
   footer.eg-footer .eg-f-links{gap:8px}
   footer.eg-footer .eg-f-links a{font-size:12px}
 }
+
+/* footer yerlesimi: hicbir sayfa kuraliyla ezilmesin diye !important (genislige gore 4 / 2 / 2+tam sutun) */
+footer.eg-footer .eg-f-top{display:grid!important;gap:56px!important}
+@media (min-width:1025px){
+  footer.eg-footer .eg-f-top{grid-template-columns:1.6fr 1fr 1fr 1.2fr!important}
+}
+@media (min-width:601px) and (max-width:1024px){
+  footer.eg-footer .eg-f-top{grid-template-columns:1fr 1fr!important;gap:36px!important}
+}
+@media (max-width:600px){
+  footer.eg-footer .eg-f-top{grid-template-columns:1fr 1fr!important;gap:28px 20px!important}
+}
+
