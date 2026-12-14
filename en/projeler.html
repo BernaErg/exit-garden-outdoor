@@ -502,6 +502,16 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
     item.addEventListener('click', function(){ openLb(i); });
   });
 
+  /* panelden eklenen projeler icin: yeni ogeleri lightbox'a bagla */
+  window.egGalleryRefresh = function(){
+    var all = document.querySelectorAll('.gallery-item');
+    for (var k = items.length; k < all.length; k++) {
+      (function(it, idx){ it.addEventListener('click', function(){ openLb(idx); }); })(all[k], k);
+    }
+    items = all;
+    srcs = Array.from(all).map(function(it){ return it.querySelector('img').src; });
+  };
+
   document.getElementById('lb-close').addEventListener('click', function(e){ e.stopPropagation(); closeLb(); });
   document.getElementById('lb-prev').addEventListener('click', function(e){ e.stopPropagation(); prevImg(); });
   document.getElementById('lb-next').addEventListener('click', function(e){ e.stopPropagation(); nextImg(); });
@@ -523,5 +533,6 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
   document.querySelectorAll('.fu').forEach(function(el){ observer.observe(el); });
   setLang((function(){try{return localStorage.getItem('eg-lang')}catch(e){return null}})()||'tr');
 </script>
+<script src="panel-icerik.js" defer data-page="projeler"></script>
 </body>
 </html>

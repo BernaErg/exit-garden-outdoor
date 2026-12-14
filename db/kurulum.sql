@@ -1,6 +1,6 @@
 -- EXIT Garden: Supabase kurulum betigi (tek seferlik, tekrar calistirilabilir).
 -- Supabase > SQL Editor'e yapistirip Run: yeni bir Supabase projesine gecildiginde 1 kez calistirin.
--- Not: ana tablolar (collections, products, product_images, projects, project_images) onceden mevcut olmalidir.
+-- Bu betik koleksiyon/urun/proje tablolarini da (yoksa) olusturur.
 
 -- 1) facility_photos tablosu + bucket
 create table if not exists public.facility_photos (
@@ -130,3 +130,87 @@ select v.a, v.b, v.c, v.d, v.o from (values
   ('Türkiye dışına teslimat yapıyor musunuz?','Evet, 28''den fazla ülkeye teslimat gerçekleştiriyoruz. Uluslararası lojistik süreçleri hakkında detaylı bilgi için bizimle iletişime geçebilirsiniz.','Do you ship internationally?','Yes, we deliver to over 28 countries. Please contact us for full details on international logistics.',3)
 ) as v(a,b,c,d,o)
 where not exists (select 1 from public.faqs);
+
+-- ===== Koleksiyonlar, urunler, projeler (panelden yonetilir, sitede gosterilir) =====
+create table if not exists public.collections (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text,
+  display_order int not null default 0,
+  created_at timestamptz default now()
+);
+alter table public.collections add column if not exists name_en text;
+alter table public.collections add column if not exists category text;  -- sitedeki kategori sayfasi anahtari; 'ozel' = yeni koleksiyon (ayri sayfa)
+alter table public.collections add column if not exists display_order int not null default 0;
+
+create table if not exists public.products (
+  id uuid primary key default gen_random_uuid(),
+  collection_id uuid references public.collections(id) on delete cascade,
+  name text not null,
+  description text,
+  display_order int not null default 0,
+  created_at timestamptz default now()
+);
+alter table public.products add column if not exists name_en text;
+alter table public.products add column if not exists description_en text;
+alter table public.products add column if not exists specs_tr text;  -- her satir: Etiket: Deger
+alter table public.products add column if not exists specs_en text;
+alter table public.products add column if not exists display_order int not null default 0;
+
+create table if not exists public.product_images (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid references public.products(id) on delete cascade,
+  storage_path text not null,
+  display_order int not null default 0
+);
+
+create table if not exists public.projects (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  display_order int not null default 0,
+  created_at timestamptz default now()
+);
+alter table public.projects add column if not exists title_en text;
+alter table public.projects add column if not exists display_order int not null default 0;
+
+create table if not exists public.project_images (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid references public.projects(id) on delete cascade,
+  storage_path text not null,
+  display_order int not null default 0
+);
+
+do $$
+declare t text;
+begin
+  foreach t in array array['collections','products','product_images','projects','project_images'] loop
+    execute format('alter table public.%I enable row level security', t);
+    execute format('drop policy if exists "Public read" on public.%I', t);
+    execute format('drop policy if exists "Auth write" on public.%I', t);
+    execute format('create policy "Public read" on public.%I for select using (true)', t);
+    execute format('create policy "Auth write" on public.%I for all to authenticated using (true) with check (true)', t);
+  end loop;
+end $$;
+
+insert into storage.buckets (id, name, public) values ('product-images','product-images',true) on conflict (id) do update set public = true;
+insert into storage.buckets (id, name, public) values ('project-images','project-images',true) on conflict (id) do update set public = true;
+drop policy if exists "product-images public read" on storage.objects;
+drop policy if exists "product-images auth write" on storage.objects;
+drop policy if exists "project-images public read" on storage.objects;
+drop policy if exists "project-images auth write" on storage.objects;
+create policy "product-images public read" on storage.objects for select using (bucket_id = 'product-images');
+create policy "product-images auth write" on storage.objects for all to authenticated using (bucket_id = 'product-images') with check (bucket_id = 'product-images');
+create policy "project-images public read" on storage.objects for select using (bucket_id = 'project-images');
+create policy "project-images auth write" on storage.objects for all to authenticated using (bucket_id = 'project-images') with check (bucket_id = 'project-images');
+
+-- sitedeki 6 hazir kategori, panelde koleksiyon olarak gorunur (yoksa eklenir)
+insert into public.collections (name, name_en, slug, category, display_order)
+select v.n, v.e, v.s, v.c, v.o from (values
+  ('Oturma Grupları','Seating Groups','oturma-gruplari','oturma-grubu',1),
+  ('Şezlonglar','Sun Loungers','sezlonglar','sezlonglar',2),
+  ('Masalar','Tables','masalar','masalar',3),
+  ('Sandalyeler','Chairs','sandalyeler','sandalyeler',4),
+  ('Sehpalar & Banklar','Side Tables & Benches','sehpalar-banklar','sehpalar',5),
+  ('Bar, Bistro & Barbekü','Bar, Bistro & Barbecue','bar-bistro-barbeku','bar-barbeku',6)
+) as v(n,e,s,c,o)
+where not exists (select 1 from public.collections x where x.category = v.c);

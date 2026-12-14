@@ -137,5 +137,6 @@ const T={tr:{navCollections:'Koleksiyonlar',navStory:'Hakkımızda',navProjects:
 function setLang(lang){document.documentElement.lang=lang==='tr'?'tr':'en';var ci=document.getElementById('colorImg');if(ci){ci.src=lang==='tr'?'renk-secenekleri-tr-2.jpg':'renk-secenekleri-en.jpg';ci.alt=lang==='tr'?'Renk Seçenekleri':'Color Options';}document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(T[lang][k]!==undefined)el.textContent=T[lang][k];});document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>s.classList.toggle('on',s.getAttribute('data-lang')===lang));try{localStorage.setItem('eg-lang',lang)}catch(e){};}
 setLang((function(){try{return localStorage.getItem('eg-lang')}catch(e){return null}})()||'tr');
 </script>
+<script src="panel-icerik.js" defer data-page="koleksiyon"></script>
 </body>
 </html>

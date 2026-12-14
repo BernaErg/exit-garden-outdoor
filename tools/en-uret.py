@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://www.exitgarden.com'
 SANDBOX = '--sandbox' in sys.argv
 SKIP = {'404.html', 'panel.html', 'hero-animasyon.html', 'koleksiyon_test123.html'}
+NOSITEMAP = {'urun.html', 'koleksiyon-detay.html'}  # panelden beslenen dinamik sayfalar: sitemap'e girmez (noindex)
 MARK = '<!-- i18n-alt -->'
 
 def p(*a): return os.path.join(ROOT, *a)
@@ -25,7 +26,12 @@ def list_pages():
     for f in sorted(os.listdir(ROOT)):
         if not f.endswith('.html') or f.endswith('_v2.html') or f in SKIP or re.search(r' \d\.html$', f): continue
         out.append(f)
-    return out
+    # sandbox: henuz yalnizca *_v2.html olarak bekleyen yeni sayfalar
+    for f in sorted(os.listdir(ROOT)):
+        if f.endswith('_v2.html') and SANDBOX:
+            b = f[:-8] + '.html'
+            if b not in out and b not in SKIP and not os.path.exists(p(b)): out.append(b)
+    return sorted(out)
 
 def read_src(f):
     v = p(f[:-5] + '_v2.html')
@@ -237,7 +243,7 @@ def main():
         en_html, miss, n = make_en(f, s_tr, fd)
         write_en(f, en_html)
         report[f] = (n, sorted(miss))
-    sm = sitemap(pages)
+    sm = sitemap([f for f in pages if f not in NOSITEMAP])
     try: open(p('sitemap.xml'), 'w', encoding='utf-8').write(sm)
     except OSError: open(p('sitemap_v2.xml'), 'w', encoding='utf-8').write(sm)
     tot = sum(v[0] for v in report.values())

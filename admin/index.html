@@ -187,7 +187,7 @@ nav { flex: 1; padding: 16px 0; }
       </div>
       <nav>
         <div class="nav-item active" data-section="katalog"><span class="nav-icon">📄</span> Katalog</div>
-        <div class="nav-item" data-section="urunler"><span class="nav-icon">🪑</span> Koleksiyonlar</div>
+        <div class="nav-item" data-section="urunler"><span class="nav-icon">🪑</span> Kategoriler &amp; Ürünler</div>
         <div class="nav-item" data-section="fuarlar"><span class="nav-icon">🏛</span> Fuarlar</div>
         <div class="nav-item" data-section="sss"><span class="nav-icon">❓</span> SSS</div>
         <div class="nav-item" data-section="projeler"><span class="nav-icon">🏗</span> Projeler</div>
@@ -207,17 +207,17 @@ nav { flex: 1; padding: 16px 0; }
       </section>
 
       <section id="sec-urunler" class="section">
-        <div class="section-title">Koleksiyonlar &amp; Ürünler</div>
-        <div class="section-desc">Koleksiyon ve ürün ekleyin, düzenleyin, silin.</div>
+        <div class="section-title">Kategoriler &amp; Ürünler</div>
+        <div class="section-desc">Koleksiyon sayfasındaki kategorilere ürün ekleyin veya yeni kategori açın; ürün metni ve ölçüleri de buradan girilir.</div>
         <div class="cols-layout">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-              <strong style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)">Koleksiyonlar</strong>
+              <strong style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)">Kategoriler</strong>
               <button class="btn btn-primary btn-sm" id="add-col-btn">+ Ekle</button>
             </div>
             <div id="cols-list"></div>
           </div>
-          <div id="products-panel"><div class="loading">Bir koleksiyon seçin</div></div>
+          <div id="products-panel"><div class="loading">Soldan bir kategori seçin</div></div>
         </div>
       </section>
 
@@ -298,11 +298,28 @@ nav { flex: 1; padding: 16px 0; }
 <!-- Koleksiyon modal -->
 <div class="modal-overlay" id="modal-col">
   <div class="modal">
-    <h2 id="modal-col-title">Koleksiyon Ekle</h2>
+    <h2 id="modal-col-title">Kategori Ekle</h2>
     <input type="hidden" id="col-id">
     <div class="form-group">
-      <label class="form-label">Koleksiyon Adı</label>
+      <label class="form-label">Kategori Adı</label>
       <input class="form-input" id="col-name" placeholder="örn. Sandalyeler">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Kategori Adı (İngilizce)</label>
+      <input class="form-input" id="col-name-en" placeholder="e.g. Chairs">
+    </div>
+    <div class="form-group" id="col-cat-group" style="display:none">
+      <label class="form-label">Sitedeki yeri</label>
+      <select class="form-input" id="col-cat">
+        <option value="ozel">Yeni koleksiyon (Koleksiyonlar sayfasında ayrı kart)</option>
+        <option value="oturma-grubu">Oturma Grupları sayfasına ekle</option>
+        <option value="sezlonglar">Şezlonglar sayfasına ekle</option>
+        <option value="masalar">Masalar sayfasına ekle</option>
+        <option value="sandalyeler">Sandalyeler sayfasına ekle</option>
+        <option value="sehpalar">Sehpalar &amp; Banklar sayfasına ekle</option>
+        <option value="bar-barbeku">Bar, Bistro &amp; Barbekü sayfasına ekle</option>
+      </select>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:6px">Sitedeki hazır bir kategoriyi seçerseniz bu koleksiyondaki ürünler o kategori sayfasında mevcut ürünlerin yanında görünür.</div>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-col')">İptal</button>
@@ -324,6 +341,22 @@ nav { flex: 1; padding: 16px 0; }
     <div class="form-group">
       <label class="form-label">Açıklama</label>
       <textarea class="form-textarea" id="product-desc" placeholder="Ürün açıklaması..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Ürün Adı (İngilizce)</label>
+      <input class="form-input" id="product-name-en" placeholder="e.g. Nirvana Chair">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Açıklama (İngilizce)</label>
+      <textarea class="form-textarea" id="product-desc-en" placeholder="Product description..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Teknik özellikler (Türkçe) — her satıra bir özellik, "Etiket: Değer"</label>
+      <textarea class="form-textarea" id="product-specs-tr" placeholder="Ölçü: 51×77×Y87 cm&#10;Ağırlık: 22,10 kg&#10;Malzeme: Alüminyum"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Teknik özellikler (İngilizce)</label>
+      <textarea class="form-textarea" id="product-specs-en" placeholder="Dimensions: 51×77×H87 cm&#10;Weight: 22.10 kg&#10;Material: Aluminium"></textarea>
     </div>
     <div class="form-group">
       <label class="form-label">Görseller</label>
@@ -415,6 +448,10 @@ nav { flex: 1; padding: 16px 0; }
     <div class="form-group">
       <label class="form-label">Proje Başlığı</label>
       <input class="form-input" id="project-title" placeholder="örn. Resort Otel Terası">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Proje Başlığı (İngilizce)</label>
+      <input class="form-input" id="project-title-en" placeholder="e.g. Resort Hotel Terrace">
     </div>
     <div class="form-group">
       <label class="form-label">Görseller (en fazla 3)</label>
@@ -593,13 +630,13 @@ async function loadCollections() {
   const list = document.getElementById('cols-list')
   list.innerHTML = '<div class="loading">Yükleniyor...</div>'
   const { data } = await sb.from('collections').select('*').order('display_order')
-  if (!data || !data.length) { list.innerHTML = '<div class="loading">Henüz koleksiyon yok.</div>'; return }
+  if (!data || !data.length) { list.innerHTML = '<div class="loading">Henüz kategori yok.</div>'; return }
   list.innerHTML = data.map(c =>
     '<div class="col-item ' + (c.id === selectedColId ? 'selected' : '') + '" data-id="' + c.id + '" data-name="' + esc(c.name) + '">'
     + '<span>' + esc(c.name) + '</span>'
     + '<div style="display:flex;gap:4px">'
-    + '<button class="btn btn-ghost btn-sm" style="padding:4px 8px" onclick="editCol(event,\'' + esc(c.id) + '\',\'' + escJs(c.name) + '\')">✎</button>'
-    + '<button class="btn btn-danger btn-sm" style="padding:4px 8px" onclick="deleteCol(event,\'' + c.id + '\')">✕</button>'
+    + '<button class="btn btn-ghost btn-sm" style="padding:4px 8px" onclick="editCol(event,\'' + esc(c.id) + '\')">✎</button>'
+    + (c.category && c.category !== 'ozel' ? '' : '<button class="btn btn-danger btn-sm" style="padding:4px 8px" onclick="deleteCol(event,\'' + c.id + '\')">✕</button>')
     + '</div></div>'
   ).join('')
   document.querySelectorAll('.col-item').forEach(item => {
@@ -641,37 +678,56 @@ async function loadProducts(colId, colName) {
 }
 
 document.getElementById('add-col-btn').addEventListener('click', () => {
-  document.getElementById('modal-col-title').textContent = 'Koleksiyon Ekle'
+  document.getElementById('modal-col-title').textContent = 'Kategori Ekle'
   document.getElementById('col-id').value = ''
   document.getElementById('col-name').value = ''
+  document.getElementById('col-name-en').value = ''
+  document.getElementById('col-cat').value = 'ozel'
+  document.getElementById('col-cat-group').style.display = 'none'
   openModal('modal-col')
 })
-function editCol(e, id, name) {
+async function editCol(e, id) {
   e.stopPropagation()
-  document.getElementById('modal-col-title').textContent = 'Koleksiyon Düzenle'
+  const { data: c } = await sb.from('collections').select('*').eq('id', id).single()
+  if (!c) { toast('Kategori okunamadı.', true); return }
+  document.getElementById('modal-col-title').textContent = 'Kategori Düzenle'
   document.getElementById('col-id').value = id
-  document.getElementById('col-name').value = name
+  document.getElementById('col-name').value = c.name || ''
+  document.getElementById('col-name-en').value = c.name_en || ''
+  document.getElementById('col-cat').value = c.category || 'ozel'
+  // hazır kategorilerde yer değiştirilemez
+  document.getElementById('col-cat-group').style.display = 'none'
   openModal('modal-col')
 }
 document.getElementById('col-save-btn').addEventListener('click', async () => {
   const id   = document.getElementById('col-id').value
   const name = document.getElementById('col-name').value.trim()
-  if (!name) { toast('Koleksiyon adı gerekli.', true); return }
-  if (id) { await sb.from('collections').update({ name }).eq('id', id) }
-  else    { await sb.from('collections').insert({ name, slug: slugify(name) }) }
+  if (!name) { toast('Kategori adı gerekli.', true); return }
+  const name_en = document.getElementById('col-name-en').value.trim() || null
+  const category = document.getElementById('col-cat').value || 'ozel'
+  let err
+  if (id) {
+    const grp = true
+    const upd = grp ? { name, name_en } : { name, name_en, category }
+    err = (await sb.from('collections').update(upd).eq('id', id)).error
+  } else {
+    err = (await sb.from('collections').insert({ name, name_en, category, slug: slugify(name) })).error
+  }
+  if (err) { toast('Kaydedilemedi: ' + err.message, true); return }
   closeModal('modal-col')
-  toast(id ? 'Koleksiyon güncellendi.' : 'Koleksiyon eklendi.')
+  toast(id ? 'Kategori güncellendi.' : 'Kategori eklendi.')
   loadCollections()
 })
 async function deleteCol(e, id) {
   e.stopPropagation()
-  if (!confirm('Bu koleksiyonu ve tüm ürünlerini silmek istediğinizden emin misiniz?')) return
-  await sb.from('collections').delete().eq('id', id)
+  if (!confirm('Bu kategoriyi ve tüm ürünlerini silmek istediğinizden emin misiniz?')) return
+  const { error: de } = await sb.from('collections').delete().eq('id', id)
+  if (de) { toast('Silinemedi: ' + de.message, true); return }
   if (selectedColId === id) {
     selectedColId = null; selectedColName = null
-    document.getElementById('products-panel').innerHTML = '<div class="loading">Bir koleksiyon seçin</div>'
+    document.getElementById('products-panel').innerHTML = '<div class="loading">Soldan bir kategori seçin</div>'
   }
-  toast('Koleksiyon silindi.')
+  toast('Kategori silindi.')
   loadCollections()
 }
 
@@ -683,6 +739,7 @@ function openAddProduct(colId) {
   document.getElementById('product-col-id').value = colId
   document.getElementById('product-name').value = ''
   document.getElementById('product-desc').value = ''
+  ;['product-name-en','product-desc-en','product-specs-tr','product-specs-en'].forEach(k => document.getElementById(k).value = '')
   pendingProductImgs = []; existingProductImgs = []; deleteProductImgs = []
   renderProductImgs()
   openModal('modal-product')
@@ -695,6 +752,10 @@ async function editProduct(productId, colId) {
   const { data: p } = await sb.from('products').select('*, product_images(*)').eq('id', productId).single()
   document.getElementById('product-name').value = p.name
   document.getElementById('product-desc').value = p.description || ''
+  document.getElementById('product-name-en').value = p.name_en || ''
+  document.getElementById('product-desc-en').value = p.description_en || ''
+  document.getElementById('product-specs-tr').value = p.specs_tr || ''
+  document.getElementById('product-specs-en').value = p.specs_en || ''
   existingProductImgs = p.product_images || []
   renderProductImgs()
   openModal('modal-product')
@@ -725,25 +786,35 @@ document.getElementById('product-save-btn').addEventListener('click', async () =
   const colId = document.getElementById('product-col-id').value
   const name  = document.getElementById('product-name').value.trim()
   const desc  = document.getElementById('product-desc').value.trim()
+  const fields = {
+    name, description: desc,
+    name_en: document.getElementById('product-name-en').value.trim() || null,
+    description_en: document.getElementById('product-desc-en').value.trim() || null,
+    specs_tr: document.getElementById('product-specs-tr').value.trim() || null,
+    specs_en: document.getElementById('product-specs-en').value.trim() || null
+  }
   if (!name) { toast('Ürün adı gerekli.', true); return }
   const btn = document.getElementById('product-save-btn')
   btn.textContent = 'Kaydediliyor...'
   let productId = id
   if (id) {
-    await sb.from('products').update({ name, description: desc }).eq('id', id)
+    const { error: ue } = await sb.from('products').update(fields).eq('id', id)
+    if (ue) { btn.textContent = 'Kaydet'; toast('Kaydedilemedi: ' + ue.message, true); return }
     if (deleteProductImgs.length) {
       await sb.storage.from('product-images').remove(deleteProductImgs.map(i => i.path))
       await sb.from('product_images').delete().in('id', deleteProductImgs.map(i => i.id))
     }
   } else {
-    const { data: np } = await sb.from('products').insert({ collection_id: colId, name, description: desc }).select().single()
+    const { data: np, error: ie } = await sb.from('products').insert(Object.assign({ collection_id: colId }, fields)).select().single()
+    if (ie || !np) { btn.textContent = 'Kaydet'; toast('Kaydedilemedi: ' + (ie ? ie.message : 'bilinmeyen hata'), true); return }
     productId = np.id
   }
   for (let i = 0; i < pendingProductImgs.length; i++) {
     const file = await shrinkImage(pendingProductImgs[i].file)
     const path = productId + '/' + Date.now() + '-' + file.name.replace(/\s/g, '_')
     const { error } = await sb.storage.from('product-images').upload(path, file)
-    if (!error) await sb.from('product_images').insert({ product_id: productId, storage_path: path, display_order: i })
+    if (error) { toast('Görsel yüklenemedi: ' + error.message, true); continue }
+    await sb.from('product_images').insert({ product_id: productId, storage_path: path, display_order: i })
   }
   btn.textContent = 'Kaydet'
   closeModal('modal-product')
@@ -974,6 +1045,7 @@ document.getElementById('add-project-btn').addEventListener('click', () => {
   document.getElementById('modal-project-title').textContent = 'Proje Ekle'
   document.getElementById('project-id').value = ''
   document.getElementById('project-title').value = ''
+  document.getElementById('project-title-en').value = ''
   pendingProjectImgs = []; existingProjectImgs = []; deleteProjectImgs = []
   renderProjectImgs()
   openModal('modal-project')
@@ -983,6 +1055,7 @@ async function editProject(id) {
   document.getElementById('modal-project-title').textContent = 'Proje Düzenle'
   document.getElementById('project-id').value = p.id
   document.getElementById('project-title').value = p.title
+  document.getElementById('project-title-en').value = p.title_en || ''
   pendingProjectImgs = []; deleteProjectImgs = []
   existingProjectImgs = p.project_images || []
   renderProjectImgs()
@@ -1020,25 +1093,29 @@ document.getElementById('project-img-file').addEventListener('change', e => {
 document.getElementById('project-save-btn').addEventListener('click', async () => {
   const id    = document.getElementById('project-id').value
   const title = document.getElementById('project-title').value.trim()
+  const title_en = document.getElementById('project-title-en').value.trim() || null
   if (!title) { toast('Proje başlığı gerekli.', true); return }
   const btn = document.getElementById('project-save-btn')
   btn.textContent = 'Kaydediliyor...'
   let projectId = id
   if (id) {
-    await sb.from('projects').update({ title }).eq('id', id)
+    const { error: ue } = await sb.from('projects').update({ title, title_en }).eq('id', id)
+    if (ue) { btn.textContent = 'Kaydet'; toast('Kaydedilemedi: ' + ue.message, true); return }
     if (deleteProjectImgs.length) {
       await sb.storage.from('project-images').remove(deleteProjectImgs.map(i => i.path))
       await sb.from('project_images').delete().in('id', deleteProjectImgs.map(i => i.id))
     }
   } else {
-    const { data: np } = await sb.from('projects').insert({ title }).select().single()
+    const { data: np, error: ie } = await sb.from('projects').insert({ title, title_en }).select().single()
+    if (ie || !np) { btn.textContent = 'Kaydet'; toast('Kaydedilemedi: ' + (ie ? ie.message : 'bilinmeyen hata'), true); return }
     projectId = np.id
   }
   for (let i = 0; i < pendingProjectImgs.length; i++) {
     const file = await shrinkImage(pendingProjectImgs[i].file)
     const path = projectId + '/' + Date.now() + '-' + file.name.replace(/\s/g, '_')
     const { error } = await sb.storage.from('project-images').upload(path, file)
-    if (!error) await sb.from('project_images').insert({ project_id: projectId, storage_path: path, display_order: i })
+    if (error) { toast('Görsel yüklenemedi: ' + error.message, true); continue }
+    await sb.from('project_images').insert({ project_id: projectId, storage_path: path, display_order: i })
   }
   btn.textContent = 'Kaydet'
   closeModal('modal-project')
