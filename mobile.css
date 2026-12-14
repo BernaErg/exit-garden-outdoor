@@ -82,8 +82,6 @@ nav.nav-open .nav-burger span:nth-child(3){transform:translateY(-6.5px) rotate(-
   .cat-head{padding-top:96px!important}
   .p-grid{grid-template-columns:1fr 1fr!important;gap:16px!important;padding:0 24px!important}
   .page-wrap{padding:92px 20px 48px!important}
-  .product-grid{grid-template-columns:1fr!important;gap:28px!important}
-  .gallery{position:static!important}
   .thumb{width:68px!important;height:46px!important}
   .product-desc{max-width:none!important}
   .page-wrap ~ footer{margin-top:40px!important}
@@ -109,3 +107,11 @@ nav.nav-open .nav-burger span:nth-child(3){transform:translateY(-6.5px) rotate(-
   .music-btn{left:16px!important}
   .intro{padding-left:20px!important;padding-right:20px!important}
 }
+
+/* urun sayfasi: 2 sutun 900px'e kadar (tablet/laptop'ta bilgi galerinin yaninda kalir) */
+@media (max-width:900px){
+  .product-grid{grid-template-columns:1fr!important;gap:28px!important}
+  .gallery{position:static!important}
+}
+/* SSS ana menuden kaldirildi */
+nav .nav-links li:has(> a[href="sss.html"]){display:none!important}
