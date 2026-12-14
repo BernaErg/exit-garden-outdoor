@@ -21,5 +21,5 @@ for f in en/*_v2.html; do [ -e "$f" ] && mv -f "$f" "${f/_v2/}"; done
 [ -e sitemap_v2.xml ] && mv -f sitemap_v2.xml sitemap.xml
 if command -v python3 >/dev/null 2>&1; then python3 tools/en-uret.py; else echo "UYARI: python3 bulunamadi, Ingilizce sayfalar yeniden uretilmedi"; fi
 git add -A
-git commit -m "Yayin betigi yayinla.sh (devir icin), kategori kapak fotografi, panel duzeltmeleri"
+git commit -m "Panel: proje gorsel siniri 10, kategori kapak fotografi, urun etiketi, olcu satirlari, yayinla.sh"
 git push origin main

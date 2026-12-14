@@ -249,7 +249,7 @@ nav { flex: 1; padding: 16px 0; }
 
       <section id="sec-projeler" class="section">
         <div class="section-title">Projeler</div>
-        <div class="section-desc">Her projede başlık ve en fazla 3 görsel.</div>
+        <div class="section-desc">Her projede başlık ve en fazla 10 görsel.</div>
         <button class="btn btn-primary" id="add-project-btn" style="margin-bottom:24px">+ Proje Ekle</button>
         <div id="projects-list"></div>
       </section>
@@ -463,7 +463,7 @@ nav { flex: 1; padding: 16px 0; }
       <input class="form-input" id="project-title-en" placeholder="e.g. Resort Hotel Terrace">
     </div>
     <div class="form-group">
-      <label class="form-label">Görseller (en fazla 3)</label>
+      <label class="form-label">Görseller (en fazla 10)</label>
       <div class="img-grid" id="project-imgs-preview"></div>
       <div class="upload-box" style="margin-top:10px" id="project-img-upload-box" onclick="document.getElementById('project-img-file').click()">
         Görsel ekle (JPG/PNG/WEBP)
@@ -1111,8 +1111,8 @@ function renderProjectImgs() {
     ).join('')
   const box = document.getElementById('project-img-upload-box')
   const msg = document.getElementById('project-img-count-msg')
-  if (total >= 3) { box.style.display = 'none'; msg.textContent = 'Maksimum 3 görsel eklendi.' }
-  else { box.style.display = 'block'; msg.textContent = total + '/3 görsel' }
+  if (total >= 10) { box.style.display = 'none'; msg.textContent = 'Maksimum 10 görsel eklendi.' }
+  else { box.style.display = 'block'; msg.textContent = total + '/10 görsel' }
 }
 function removeExistingProjectImg(id, path) {
   existingProjectImgs = existingProjectImgs.filter(i => i.id !== id)
@@ -1121,7 +1121,7 @@ function removeExistingProjectImg(id, path) {
 }
 function removePendingProjectImg(idx) { pendingProjectImgs.splice(idx, 1); renderProjectImgs() }
 document.getElementById('project-img-file').addEventListener('change', e => {
-  const remaining = 3 - existingProjectImgs.length - pendingProjectImgs.length
+  const remaining = 10 - existingProjectImgs.length - pendingProjectImgs.length
   Array.from(e.target.files).slice(0, remaining).forEach(f =>
     pendingProjectImgs.push({ file: f, previewUrl: URL.createObjectURL(f) })
   )
