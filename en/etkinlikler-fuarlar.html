@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/">
+  <script>try{localStorage.setItem('eg-lang','en')}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXIT Garden — Events &amp; Fairs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --olive:#626148; --olive-dark:#4a4a35; --khaki:#ADA796; --cream:#F5F0E8; --cream-mid:#EDE5D6; --white:#FDFAF6; --dark:#1C1612; --border:#D9CFBC; --muted:#8A7E70; }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Montserrat',sans-serif; background:var(--cream); color:var(--dark); overflow-x:hidden; font-size:13px; line-height:1.75; }
+    img { display:block; max-width:100%; } a { text-decoration:none; color:inherit; }
+    .annbar { background:var(--olive); color:rgba(255,255,255,.88); text-align:center; padding:9px 20px; font-size:10px; letter-spacing:.32em; text-transform:uppercase; }
+    nav { position:fixed; top:0; left:0; right:0; z-index:200; padding:4px 64px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; transition:background .4s,padding .3s,top .4s; }
+    nav.scrolled { top:0; background:rgba(253,250,246,.97); padding:4px 64px; border-bottom:1px solid var(--border); }
+    nav.page-nav { top:0; background:rgba(253,250,246,.97); padding:4px 64px; border-bottom:1px solid var(--border); }
+    .nav-logo { height:68px; width:auto; display:block; }
+    .logo-wordmark { display:flex; flex-direction:column; align-items:center; text-decoration:none; gap:3px; }
+
+    .nav-divider { display:flex; align-items:center; gap:7px; width:100px; margin:0 auto 2px; }
+    .nav-divider::before, .nav-divider::after { content:''; flex:1; height:0.5px; background:var(--olive); opacity:.45; }
+    .nav-gem { width:4px; height:4px; border:0.5px solid var(--olive); transform:rotate(45deg); opacity:.6; flex-shrink:0; }
+
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--dark); position:relative; transition:color .2s; }
+    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--olive); transform:scaleX(0); transition:transform .3s ease; }
+    .nav-links a:hover,.nav-links a.active { color:var(--olive); }
+    .nav-links a:hover::after,.nav-links a.active::after { transform:scaleX(1); }
+    .nav-right { position:absolute; top:50%; right:64px; transform:translateY(-50%); display:flex; align-items:center; gap:24px; }
+    .nav-lang { font-size:10px; letter-spacing:.15em; display:flex; gap:6px; color:var(--muted); }
+    .nav-lang span { cursor:pointer; transition:color .2s; }
+    .nav-lang span.on { color:var(--dark); border-bottom:1px solid var(--dark); padding-bottom:1px; }
+    .nav-icon { cursor:pointer; opacity:.65; transition:opacity .2s; }
+    .sec-title { font-family:'Cormorant Garamond',serif; font-size:clamp(34px,3.8vw,54px); font-weight:300; line-height:1.1; color:var(--dark); }
+    .products { background:var(--cream); padding:140px 80px 96px; }
+    .products-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:52px; }
+    .back-link { font-size:10px; letter-spacing:.22em; color:var(--muted); text-transform:uppercase; display:inline-flex; align-items:center; gap:8px; transition:color .2s; }
+    .back-link:hover { color:var(--olive); }
+    .visit-hero { width:100%; height:380px; overflow:hidden; margin-bottom:64px; }
+    .visit-hero img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* Fairs list */
+    .fairs-list { display:flex; flex-direction:column; border-top:1px solid var(--border); margin-bottom:80px; }
+    .fair-item { display:grid; grid-template-columns:140px 1fr; gap:32px; padding:32px 0; border-bottom:1px solid var(--border); align-items:start; }
+    .fair-date { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+    .fair-name { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:300; margin-bottom:8px; }
+    .fair-desc { font-size:13px; line-height:1.8; color:var(--dark); max-width:560px; }
+
+    /* Photo gallery */
+    .gallery-section { margin-top:0; }
+    .gallery-label { font-size:10px; letter-spacing:.35em; text-transform:uppercase; color:var(--muted); margin-bottom:32px; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+    .gallery-item { position:relative; overflow:hidden; aspect-ratio:4/3; cursor:pointer; background:var(--border); }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s ease; }
+    .gallery-item:hover img { transform:scale(1.04); }
+    .gallery-overlay { position:absolute; inset:0; background:rgba(28,22,18,0); transition:background .4s; display:flex; align-items:center; justify-content:center; }
+    .gallery-item:hover .gallery-overlay { background:rgba(28,22,18,.3); }
+    .gallery-overlay-icon { opacity:0; transition:opacity .3s; color:#fff; }
+    .gallery-item:hover .gallery-overlay-icon { opacity:1; }
+
+    /* Lightbox */
+    .lightbox { display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.92); align-items:center; justify-content:center; }
+    .lightbox.open { display:flex; }
+    .lightbox-img { max-width:88vw; max-height:88vh; object-fit:contain; display:block; }
+    .lightbox-close { position:absolute; top:24px; right:32px; color:#fff; font-size:28px; cursor:pointer; opacity:.7; transition:opacity .2s; background:none; border:none; font-family:inherit; line-height:1; }
+    .lightbox-close:hover { opacity:1; }
+    .lightbox-prev, .lightbox-next { position:absolute; top:50%; transform:translateY(-50%); background:none; border:none; color:#fff; font-size:36px; cursor:pointer; opacity:.5; transition:opacity .2s; padding:16px; line-height:1; }
+    .lightbox-prev:hover, .lightbox-next:hover { opacity:1; }
+    .lightbox-prev { left:16px; }
+    .lightbox-next { right:16px; }
+
+    @media (max-width:680px) { .fair-item { grid-template-columns:1fr; } .gallery-grid { grid-template-columns:repeat(2,1fr); } }
+
+    footer { background:var(--olive-dark); color:var(--cream); padding:88px 80px 40px; }
+    .ft-top { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:56px; padding-bottom:64px; border-bottom:1px solid rgba(255,255,255,.09); margin-bottom:36px; }
+    .ft-logo { height:60px; width:auto; filter:brightness(0) invert(1); margin-bottom:24px; }
+    .ft-tagline { font-size:12px; line-height:1.85; color:rgba(245,240,232,.4); margin-bottom:28px; }
+    .ft-social { display:flex; gap:14px; }
+    .ft-social a { width:34px; height:34px; border:1px solid rgba(255,255,255,.18); border-radius:50%; display:flex; align-items:center; justify-content:center; color:rgba(245,240,232,.5); transition:border-color .2s,color .2s; }
+    .ft-col-title { font-size:9px; letter-spacing:.35em; text-transform:uppercase; color:var(--khaki); margin-bottom:24px; }
+    .ft-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .ft-links a { font-size:12px; color:rgba(245,240,232,.48); transition:color .2s; }
+    .ft-links a:hover { color:var(--cream); }
+    .ft-bottom { display:flex; justify-content:space-between; align-items:center; font-size:10px; color:rgba(245,240,232,.25); }
+    .fu { opacity:0; transform:translateY(32px); transition:opacity .8s ease,transform .8s ease; }
+    .fu.vis { opacity:1; transform:translateY(0); }
+    [data-t] { transition:opacity .18s ease; }
+  
+/* nav-std: tum sayfalarda ayni menu olcusu */
+nav{padding:8px 64px!important;gap:6px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+nav .logo-img,nav .nav-logo{height:52px!important;width:auto!important}
+nav .nav-links{gap:28px!important}
+nav .nav-links a{font-size:10px!important;letter-spacing:.22em!important;font-weight:500!important}
+nav .nav-lang{font-size:10px!important;letter-spacing:.15em!important}
+nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
+</style>
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+
+  <meta name="description" content="Fairs and events EXIT Garden takes part in: upcoming fair calendar and fair photos.">
+  <link rel="canonical" href="https://www.exitgarden.com/en/etkinlikler-fuarlar.html">
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="EXIT Garden"><meta property="og:title" content="EXIT Garden — Events &amp; Fairs">
+  <meta property="og:description" content="Fairs and events EXIT Garden takes part in: upcoming fair calendar and fair photos."><meta property="og:url" content="https://www.exitgarden.com/en/etkinlikler-fuarlar.html"><meta property="og:locale" content="en_GB"><meta property="og:image" content="https://www.exitgarden.com/og-default.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  
+
+
+  <link rel="alternate" hreflang="tr" href="https://www.exitgarden.com/etkinlikler-fuarlar.html">
+  <link rel="alternate" hreflang="en" href="https://www.exitgarden.com/en/etkinlikler-fuarlar.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.exitgarden.com/etkinlikler-fuarlar.html">
+  <!-- i18n-alt -->
+</head>
+<body>
+<nav id="mainNav" class="page-nav">
+  <a href="en/index.html" class="logo-wordmark">
+    <img src="exit-garden-logo.png" alt="EXIT Garden" class="nav-logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="en/koleksiyon.html" data-t="navCollections">Collections</a></li>
+    <li><a href="en/about.html" data-t="navStory">About Us</a></li>
+    <li><a href="en/projeler.html" data-t="navProjects">Projects</a></li>
+    <li><a href="en/etkinlikler-fuarlar.html" data-t="navEvents">Events</a></li>
+    <li><a href="en/uretim.html" data-t="navUretim">Production</a></li>
+    <li><a href="en/surdurulebilirlik.html" data-t="navSurdurulebilirlik">Sustainability</a></li>
+    <li><a href="en/iletisim.html" data-t="navContact">Contact</a></li>
+    <li><a href="en/sss.html" data-t="navSSS">FAQ</a></li>
+  </ul>
+  <div class="nav-right"><div class="nav-lang"><span data-lang="tr" onclick="setLang('tr')">TR</span><span style="opacity:.3;cursor:default;">/</span><span class="on" data-lang="en" onclick="setLang('en')">EN</span></div><svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M12 12 L16 16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+</nav>
+
+<section class="products fu">
+  <div class="products-head">
+    <h1 class="sec-title" data-t="fairsTitle">Events &amp; Fairs</h1>
+    <a href="en/index.html" class="back-link" data-t="backLink">← Home</a>
+  </div>
+  <div class="visit-hero">
+    <img src="fuar-gorsel-o.jpg" alt="EXIT Garden Etkinlik ve Fuarlar" onerror="this.parentElement.style.display='none'" loading="lazy">
+  </div>
+
+  <!-- Yaklasan Fuarlar (admin panelden) -->
+  <div id="fairsUpcoming" style="display:none;margin-bottom:64px;">
+    <p class="gallery-label" data-t="upcomingLabel">Upcoming Fairs</p>
+    <div class="fairs-list" id="fairsList"></div>
+  </div>
+
+  <div id="fairsPast" style="display:none;margin-bottom:64px;">
+    <p class="gallery-label" data-t="pastLabel">Past Fairs</p>
+    <div class="fairs-list" id="fairsPastList"></div>
+  </div>
+
+  <!-- Fuar Fotoğraf Galerisi -->
+  <div class="gallery-section fu" id="fuarGaleri">
+    <p class="gallery-label" data-t="galleryLabel">Photos</p>
+    <div class="gallery-grid" id="galleryGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+      <div class="gallery-item" onclick="openGalleryLb(0)"><img src="fuar-foto-1-o.jpg" alt="Fuar 1" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;"></div>
+      <div class="gallery-item" onclick="openGalleryLb(1)"><img src="fuar-foto-2-o.jpg" alt="Fuar 2" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;"></div>
+      <div class="gallery-item" onclick="openGalleryLb(2)"><img src="fuar-foto-3-o.jpg" alt="Fuar 3" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;"></div>
+      <div class="gallery-item" onclick="openGalleryLb(3)"><img src="fuar-foto-4-o.jpg" alt="Fuar 4" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;"></div>
+      <div class="gallery-item" onclick="openGalleryLb(4)"><img src="fuar-foto-5-o.jpg" alt="Fuar 5" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;"></div>
+      <div class="gallery-item" onclick="openGalleryLb(5)"><img src="fuar-foto-6-o.jpg" alt="Fuar 6" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;"></div>
+      <div class="gallery-item" onclick="openGalleryLb(6)"><img src="fuar-foto-7-o.jpg" alt="Fuar 7" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;"></div>
+      <div class="gallery-item" onclick="openGalleryLb(7)"><img src="fuar-foto-8-o.jpg" alt="Fuar 8" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Lightbox -->
+<div id="galleryLb" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);flex-direction:column;align-items:center;justify-content:center;" onclick="closeGalleryLb()">
+  <button onclick="galleryPrev(event)" style="position:absolute;left:0;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.4);border:none;color:#fff;font-size:32px;padding:16px 12px;cursor:pointer;line-height:1;">‹</button>
+  <img alt="Etkinlik ve Fuarlar" id="galleryLbImg" src="" style="max-width:92vw;max-height:88vh;object-fit:contain;" onclick="event.stopPropagation()" loading="lazy">
+  <div style="position:absolute;bottom:16px;color:rgba(255,255,255,.5);font-size:11px;letter-spacing:.18em;" id="galleryLbCounter">1 / 8</div>
+  <button onclick="galleryNext(event)" style="position:absolute;right:0;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.4);border:none;color:#fff;font-size:32px;padding:16px 12px;cursor:pointer;line-height:1;">›</button>
+  <button onclick="closeGalleryLb()" style="position:absolute;top:16px;right:16px;background:rgba(0,0,0,.4);border:none;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:20px;line-height:1;">×</button>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <button class="lightbox-prev" onclick="event.stopPropagation();moveLightbox(-1)">‹</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="Etkinlik ve Fuarlar" loading="lazy">
+  <button class="lightbox-next" onclick="event.stopPropagation();moveLightbox(1)">›</button>
+</div>
+
+
+<footer class="eg-footer"><div class="eg-f-top"><div><img class="eg-f-logo" src="exit-garden-logo.png" alt="EXIT Garden" onerror="this.style.display='none'"><p class="eg-f-tag">Crafted for timeless outdoor spaces.<br>Turkey and Worldwide Projects<br>www.exitgarden.com</p><div class="eg-f-social"><a href="https://www.instagram.com/exitgardenfurniture/" title="Instagram" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/showcase/exit.garden/" title="LinkedIn" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7 10v7M7 7v.5M11 17v-4c0-1.5 1-3 3-3s3 1 3 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div></div><div><div class="eg-f-title">Collections</div><ul class="eg-f-links"><li><a href="en/kategori-oturma-grubu.html">Seating Groups</a></li><li><a href="en/kategori-sezlonglar.html">Sun Loungers</a></li><li><a href="en/kategori-masalar.html">Tables</a></li><li><a href="en/kategori-sandalyeler.html">Chairs</a></li><li><a href="en/kategori-sehpalar.html">Side Tables &amp; Benches</a></li><li><a href="en/kategori-bar-barbeku.html">Bar, Bistro &amp; Barbecue</a></li></ul></div><div><div class="eg-f-title">Company</div><ul class="eg-f-links"><li><a href="en/about.html">About Us</a></li><li><a href="en/projeler.html">Projects</a></li><li><a href="en/etkinlikler-fuarlar.html">Events &amp; Fairs</a></li><li><a href="en/uretim.html">Production</a></li><li><a href="en/surdurulebilirlik.html">Sustainability</a></li><li><a href="en/bakim-kilavuzu.html">Care &amp; Use</a></li><li><a href="en/sss.html">FAQ</a></li></ul></div><div><div class="eg-f-title">Contact</div><ul class="eg-f-links"><li><a href="mailto:info@exitgarden.com.tr">info@exitgarden.com.tr</a></li><li><a href="mailto:info@bngint.com">info@bngint.com</a></li><li><a href="mailto:export@bngint.com">export@bngint.com</a></li><li><a href="tel:02244110724">0 224 411 07 24</a></li><li><a href="https://wa.me/905547784570" target="_blank" rel="noopener">WhatsApp: +90 554 778 45 70</a></li><li><a href="en/iletisim.html">Contact Form</a></li><li class="eg-f-addr">Üçevler Mh. 82. Sk. No:1<br>Nilüfer / Bursa, Turkey</li></ul></div></div><div class="eg-f-bottom"><span>© 2026 EXIT Garden. All rights reserved.</span><span>Design · Quality · Experience</span></div></footer>
+<script>
+  const T = {
+    tr: { upcomingLabel:'Yaklaşan Fuarlar', pastLabel:'Geçmiş Fuarlar', ftLink1a:'Oturma Grupları',ftLink1b:'Şezlonglar',ftLink1c:'Masalar',ftLink1d:'Sandalyeler',ftLink1e:'Sehpalar &amp; Banklar',ftLink1f:'Bar, Bistro &amp; Barbekü', pageTitle:'EXIT Garden — Etkinlik ve Fuarlar', annbar:'2026 Koleksiyonu &nbsp;·&nbsp; Dünya Geneli Teslimat', navCollections:'Koleksiyonlar', navStory:'Hakkımızda', navProjects:'Projeler', navUretim:'Üretim', navSurdurulebilirlik:'Sürdürülebilirlik', navContact:'İletişim', navSSS:'SSS', navEvents:'Etkinlikler', fairsTitle:'Etkinlik ve Fuarlar', backLink:'← Ana Sayfa', galleryLabel:'Fotoğraflar', fair1Desc:'Avrupa\'nın önde gelen yaşam tarzı ve dekorasyon fuarında koleksiyonumuzu uluslararası alıcılarla buluşturduk.', fair2Desc:'Dünyanın en büyük mobilya fuarında yeni sezon ürünlerimizi sergiledik.', fair3Name:'EXIT Garden Showroom Açılış Etkinliği', fair3Desc:'İnegöl showroom\'umuzun açılışında iş ortaklarımızı ve bayilerimizi ağırladık.', ftTagline:'Zamansız dış mekânlar için tasarlandı.<br>Türkiye ve Dünya Geneli Projeler<br>www.exitgarden.com', ftCol1:'Koleksiyonlar', ftCol2:'Şirket', ftLink2a:'Hakkımızda', ftLink2b:'Projeler', ftLink2c:'Malzemeler', ftLink2d:'B2B &amp; Otelcilik', ftLink2e:'Showroom', ftCol3:'İletişim', ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.', ftMotto:'Tasarım · Kalite · Deneyim' },
+    en: { upcomingLabel:'Upcoming Fairs', pastLabel:'Past Fairs', ftLink1a:'Seating Groups',ftLink1b:'Sun Loungers',ftLink1c:'Tables',ftLink1d:'Chairs',ftLink1e:'Side Tables &amp; Benches',ftLink1f:'Bar, Bistro &amp; Barbecue', pageTitle:'EXIT Garden — Events & Fairs', annbar:'New 2026 Collection &nbsp;·&nbsp; Worldwide Delivery', navCollections:'Collections', navStory:'About Us', navProjects:'Projects', navUretim:'Production', navSurdurulebilirlik:'Sustainability', navContact:'Contact', navSSS:'FAQ', navEvents:'Events', fairsTitle:'Events &amp; Fairs', backLink:'← Home', galleryLabel:'Photos', fair1Desc:'We brought our collection to international buyers at Europe\'s leading lifestyle and design fair.', fair2Desc:'We showcased our new season pieces at the world\'s largest furniture fair.', fair3Name:'EXIT Garden Showroom Opening Event', fair3Desc:'We hosted our partners and dealers at the opening of our İnegöl showroom.', ftTagline:'Crafted for timeless outdoor spaces.<br>Turkey and Worldwide Projects<br>www.exitgarden.com', ftCol1:'Collections', ftCol2:'Company', ftLink2a:'About Us', ftLink2b:'Projects', ftLink2c:'Materials', ftLink2d:'B2B &amp; Hospitality', ftLink2e:'Showroom', ftCol3:'Contact', ftCopyright:'© 2026 EXIT Garden. All rights reserved.', ftMotto:'Design · Quality · Experience' }
+  };
+  function setLang(lang) { document.documentElement.lang=lang; document.title=T[lang].pageTitle; document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(T[lang][k]!==undefined)el.innerHTML=T[lang][k];}); document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>s.classList.toggle('on',s.dataset.lang===lang)); try{localStorage.setItem('eg-lang',lang)}catch(e){}; }
+  const nav=document.getElementById('mainNav'); window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10),{passive:true});
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:0.1}); document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+
+  // Hide gallery items whose images fail to load; hide section if all fail
+  const galSection = document.getElementById('fuarGaleri');
+  const galItems = galSection.querySelectorAll('.gallery-item');
+  let loadedCount = 0;
+  galItems.forEach(item => {
+    const img = item.querySelector('img');
+    img.addEventListener('load', () => { loadedCount++; });
+    img.addEventListener('error', () => { item.style.display='none'; });
+  });
+
+  // Lightbox
+  const imgs = Array.from(galSection.querySelectorAll('.gallery-item img'));
+  let curIdx = 0;
+  function openLightbox(i) {
+    const visibleImgs = imgs.filter(im => im.parentElement.style.display !== 'none' && im.complete && im.naturalWidth > 0);
+    if (!visibleImgs.length) return;
+    curIdx = i < visibleImgs.length ? i : 0;
+    document.getElementById('lightboxImg').src = visibleImgs[curIdx].src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    window._lbImgs = visibleImgs;
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
+  function moveLightbox(dir) { const a=window._lbImgs||[]; if(!a.length)return; curIdx=(curIdx+dir+a.length)%a.length; document.getElementById('lightboxImg').src=a[curIdx].src; }
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')moveLightbox(-1);if(e.key==='ArrowRight')moveLightbox(1);});
+
+  setLang((function(){try{return localStorage.getItem('eg-lang')}catch(e){return null}})()||'tr');
+
+  // Gallery lightbox
+  const _galleryPhotos = ['fuar-foto-1-o.jpg','fuar-foto-2-o.jpg','fuar-foto-3-o.jpg','fuar-foto-4-o.jpg','fuar-foto-5-o.jpg','fuar-foto-6-o.jpg','fuar-foto-7-o.jpg','fuar-foto-8-o.jpg'];
+  let _galleryIdx = 0;
+  function openGalleryLb(i) {
+    _galleryIdx = i;
+    document.getElementById('galleryLbImg').src = _galleryPhotos[i];
+    document.getElementById('galleryLbCounter').textContent = (i+1) + ' / ' + _galleryPhotos.length;
+    document.getElementById('galleryLb').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeGalleryLb() {
+    document.getElementById('galleryLb').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  function galleryPrev(e) { e.stopPropagation(); openGalleryLb((_galleryIdx - 1 + _galleryPhotos.length) % _galleryPhotos.length); }
+  function galleryNext(e) { e.stopPropagation(); openGalleryLb((_galleryIdx + 1) % _galleryPhotos.length); }
+  document.addEventListener('keydown', e => {
+    if (document.getElementById('galleryLb').style.display === 'flex') {
+      if (e.key === 'Escape') closeGalleryLb();
+      if (e.key === 'ArrowLeft') galleryPrev(e);
+      if (e.key === 'ArrowRight') galleryNext(e);
+    }
+  });
+</script>
+<style>@media(max-width:640px){.fair-item{grid-template-columns:1fr;gap:8px}}</style>
+<script>
+(function(){
+  var SB='https://aatlnmineevzakxhpgkf.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhdGxubWluZWV2emFreGhwZ2tmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNTc3NDMsImV4cCI6MjExMDczMzc0M30.Iz8PyncVpCcN_qL2smJOdbkWdWRTm3pgkLrYjHXkZOQ',H={apikey:KEY,Authorization:'Bearer '+KEY},fairs=null;
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fmt(d,l){try{return new Date(d+'T00:00:00').toLocaleDateString(l==='en'?'en-GB':'tr-TR',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}}
+  function range(f,l){if(!f.fair_date)return '';if(!f.end_date||f.end_date===f.fair_date)return fmt(f.fair_date,l);
+    var a=new Date(f.fair_date+'T00:00:00'),z=new Date(f.end_date+'T00:00:00'),loc=l==='en'?'en-GB':'tr-TR';
+    if(a.getMonth()===z.getMonth()&&a.getFullYear()===z.getFullYear())return a.getDate()+'\u2013'+z.toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric'});
+    return fmt(f.fair_date,l)+' \u2013 '+fmt(f.end_date,l);}
+  function expired(f){var d=f.end_date||f.fair_date;if(!d)return false;var t=new Date();var today=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);return d<today;}
+  var CTR={'Türkiye':'Turkey'},CTY={'İstanbul':'Istanbul','İzmir':'Izmir'};
+  function row(f,l){var en=l==='en',nm=(en&&f.name_en)||f.name,ci=(en?(f.city_en||CTY[f.city]):'')||f.city,co=(en?(f.country_en||CTR[f.country]):'')||f.country;var loc=[ci,co].filter(Boolean).join(', ');
+    return '<div class="fair-item"><div class="fair-date">'+range(f,l)+'</div><div><div class="fair-name">'+esc(nm)+'</div>'+(loc?'<div class="fair-desc">'+esc(loc)+'</div>':'')+'</div></div>';}
+  function fill(secId,boxId,list,l){var s=document.getElementById(secId),b=document.getElementById(boxId);if(!s||!b)return;
+    if(!list.length){s.style.display='none';return;}b.innerHTML=list.map(function(f){return row(f,l);}).join('');s.style.display='';}
+  function render(){if(!fairs)return;var l=document.documentElement.lang==='en'?'en':'tr';
+    fill('fairsUpcoming','fairsList',fairs.filter(function(f){return !f.is_past&&!expired(f);}).sort(function(a,b){return (a.fair_date||'9999')<(b.fair_date||'9999')?-1:1;}),l);
+    fill('fairsPast','fairsPastList',fairs.filter(function(f){return f.is_past||expired(f);}).sort(function(a,b){return (a.fair_date||'')<(b.fair_date||'')?1:-1;}),l);}
+  var _sl=setLang; setLang=function(l){_sl(l);render();};
+  fetch(SB+'/rest/v1/fairs?select=*',{headers:H}).then(function(r){return r.ok?r.json():[];}).then(function(d){fairs=d;render();}).catch(function(){});
+
+  // Galeri: panelden yonetilen fotograflar (tablo yoksa/erisilemezse sitedeki hazir fotograflar kalir)
+  fetch(SB+'/rest/v1/fair_photos?select=*&order=display_order.asc',{headers:H}).then(function(r){return r.ok?r.json():null;}).then(function(rows){
+    if(!rows)return;
+    var sec=document.getElementById('fuarGaleri'),grid=document.getElementById('galleryGrid');
+    if(!rows.length){sec.style.display='none';return;}
+    _galleryPhotos.length=0;
+    grid.innerHTML='';
+    rows.forEach(function(p,i){
+      var src=p.storage_path?SB+'/storage/v1/object/public/fair-photos/'+p.storage_path:p.url;
+      _galleryPhotos.push(src);
+      var d=document.createElement('div');d.className='gallery-item';d.onclick=function(){openGalleryLb(i);};
+      var im=document.createElement('img');im.src=src;im.alt='Fuar '+(i+1);im.loading='lazy';
+      im.style.cssText='width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;';
+      d.appendChild(im);grid.appendChild(d);
+    });
+    sec.style.display='';
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

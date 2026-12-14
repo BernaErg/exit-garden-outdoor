@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/">
+  <script>try{localStorage.setItem('eg-lang','en')}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>EXIT Garden | Production</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--olive:#626148;--olive-dark:#4a4a35;--cream:#F5F0E8;--cream-mid:#EDE5D6;--dark:#1C1612;--muted:#8A7E70;--border:#D9CFBC;}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--dark);font-size:13px;line-height:1.75;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 64px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,240,232,.97);border-bottom:1px solid var(--border);}
+.logo-img{height:52px;width:auto;object-fit:contain}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--dark);position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--olive);transform:scaleX(0);transition:transform .3s ease}
+.nav-links a:hover,.nav-links a.active{color:var(--olive)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-lang{font-size:10px;letter-spacing:.15em;display:flex;gap:6px;color:var(--muted)}
+.nav-lang span{cursor:pointer;transition:color .2s}
+.nav-lang span.on{color:var(--dark);border-bottom:1px solid var(--dark);padding-bottom:1px}
+
+/* Hero */
+.hero{margin-top:88px;position:relative;height:480px;overflow:hidden;background:var(--dark)}
+.hero img{width:100%;height:100%;object-fit:cover;opacity:.7}
+.hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:64px 80px}
+.hero-eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:12px}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6vw,76px);font-weight:300;color:#fff;line-height:1.0}
+
+/* Pillars */
+.pillars-wrap{padding:80px 80px 0}
+.pillar-row{display:grid;grid-template-columns:1fr;gap:0;padding:52px 0;border-bottom:1px solid var(--border)}
+.pillar-row:first-child{padding-top:0}
+.pillar-num{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:var(--border);line-height:1;padding-top:4px}
+.pillar-body h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;margin-bottom:20px;color:var(--dark)}
+.pillar-body p{font-size:13px;line-height:1.9;color:var(--muted)}
+.pillar-body p+p{margin-top:14px}
+
+/* Quote strip */
+.quote-strip{padding:72px 80px;border-top:1px solid var(--border);margin-top:0}
+.quote-strip blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.2vw,28px);font-weight:400;font-style:italic;color:var(--olive);line-height:1.4;max-width:none}
+@media(min-width:1100px){.quote-strip blockquote{white-space:nowrap}}
+
+/* Photo gallery section */
+.gallery-section{padding:0 80px 100px}
+.gallery-header{display:flex;align-items:baseline;justify-content:space-between;padding:48px 0 32px;border-top:1px solid var(--border)}
+.gallery-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:400;color:var(--dark)}
+.gallery-manage-btn{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:9px 20px;cursor:pointer;transition:all .2s;background:none}
+.gallery-manage-btn:hover{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.photo-slot{position:relative;height:380px;background:var(--cream-mid);overflow:hidden;cursor:default}
+.photo-slot img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.photo-slot:hover img{transform:scale(1.03)}
+.photo-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--border)}
+.photo-placeholder svg{width:36px;height:36px;stroke:var(--border);fill:none;stroke-width:1.2}
+.photo-placeholder span{font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+
+/* Footer */
+footer{background:var(--dark);color:var(--cream);padding:72px 80px 36px}
+.ft-logo{height:48px;width:auto;margin-bottom:20px;filter:brightness(0) invert(1)}
+.ft-tagline{font-size:12px;line-height:1.9;opacity:.6;max-width:300px}
+.ft-bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;font-size:11px;opacity:.45;letter-spacing:.08em}
+
+/* nav: logo ustte, menu altta */
+nav{flex-direction:column!important;justify-content:center!important;gap:6px!important;padding:10px 64px!important}
+nav .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
+.hero{margin-top:96px!important}
+
+/* nav-std: tum sayfalarda ayni menu olcusu */
+nav{padding:8px 64px!important;gap:6px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+nav .logo-img,nav .nav-logo{height:52px!important;width:auto!important}
+nav .nav-links{gap:28px!important}
+nav .nav-links a{font-size:10px!important;letter-spacing:.22em!important;font-weight:500!important}
+nav .nav-lang{font-size:10px!important;letter-spacing:.15em!important}
+nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
+</style>
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+
+  <meta name="description" content="EXIT Garden production process: how our outdoor furniture is made in Bursa, from design to manufacturing.">
+  <link rel="canonical" href="https://www.exitgarden.com/en/uretim.html">
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="EXIT Garden"><meta property="og:title" content="EXIT Garden | Production">
+  <meta property="og:description" content="EXIT Garden production process: how our outdoor furniture is made in Bursa, from design to manufacturing."><meta property="og:url" content="https://www.exitgarden.com/en/uretim.html"><meta property="og:locale" content="en_GB"><meta property="og:image" content="https://www.exitgarden.com/og-default.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  
+
+
+  <link rel="alternate" hreflang="tr" href="https://www.exitgarden.com/uretim.html">
+  <link rel="alternate" hreflang="en" href="https://www.exitgarden.com/en/uretim.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.exitgarden.com/uretim.html">
+  <!-- i18n-alt -->
+</head>
+<body>
+<nav>
+  <a href="en/index.html"><img src="exit-garden-logo.png" alt="EXIT Garden" class="logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="en/koleksiyon.html" data-t="navKoleksiyon">Collections</a></li>
+    <li><a href="en/about.html" data-t="navHakkimizda">About Us</a></li>
+    <li><a href="en/projeler.html" data-t="navProjeler">Projects</a></li>
+    <li><a href="en/etkinlikler-fuarlar.html" data-t="navEtkinlikler">Events</a></li>
+    <li><a href="en/uretim.html" class="active" data-t="navUretim">Production</a></li>
+    <li><a href="en/surdurulebilirlik.html" data-t="navSurdurulebilirlik">Sustainability</a></li>
+    <li><a href="en/iletisim.html" data-t="navIletisim">Contact</a></li>
+    <li><a href="en/sss.html" data-t="navSss">FAQ</a></li>
+  </ul>
+  <div class="nav-lang">
+    <span data-lang="tr" onclick="setLang('tr')">TR</span>
+    <span style="opacity:.3">/</span>
+    <span class="on" data-lang="en" onclick="setLang('en')">EN</span>
+  </div>
+</nav>
+
+<div class="hero">
+  <img src="uretim_tesisi-o.jpg" alt="EXIT Garden Üretim" loading="lazy">
+  <div class="hero-overlay">
+    <span class="hero-eyebrow" data-t="eyebrow">Production</span>
+    <h1 class="hero-title" data-t="heroTitle">Production</h1>
+  </div>
+</div>
+
+<div class="pillars-wrap">
+  <div class="pillar-row">
+    <div class="pillar-body">
+      <h2 data-t="p1Title">Excellence in Material &amp; Production Technology</h2>
+      <p data-t="p1a">The main frame of our furniture is made of lightweight yet extremely durable aluminium. By coating aluminium surfaces with powder paint, we enhance resistance to corrosion and outdoor conditions, extending the life of our products.</p>
+      <p data-t="p1b">For our woven furniture, we use internationally certified outdoor-grade mesh materials. These meshes offer long-lasting performance with high resistance to UV rays, moisture and abrasion.</p>
+      <p data-t="p1c">For wood details, we prefer iroko wood, specially selected for outdoor conditions. With its natural aesthetic and durability, iroko provides years of flawless use.</p>
+    </div>
+  </div>
+  <div class="pillar-row">
+    <div class="pillar-body">
+      <h2 data-t="p2Title">Professional Approach from Design to Production</h2>
+      <p data-t="p2a">We work with state-of-the-art equipment and expert teams in our production processes. Precision CNC cutting, laser welding and polishing ensure our products are both solid and flawlessly finished.</p>
+      <p data-t="p2b">Strict quality control applied at every stage keeps user satisfaction at the highest level.</p>
+    </div>
+  </div>
+  <div class="pillar-row" style="border-bottom:none">
+    <div class="pillar-body">
+      <h2 data-t="p3Title">Beautifying Life in the Outdoors</h2>
+      <p data-t="p3a">Our modern and timeless designs bring together comfort and aesthetics. Our furniture, specially designed for outdoor spaces such as gardens, terraces, hotel areas and cafe gardens, provides harmony and elegance in every setting.</p>
+      <p data-t="p3b">EXIT Garden continues to add value to your living spaces with outdoor furniture that perfectly combines durability, design and functionality.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Photo Gallery Section -->
+<div class="gallery-section">
+  <div class="gallery-header">
+    <h2 class="gallery-title" data-t="galleryTitle">From Our Facility</h2>
+  </div>
+  <div class="photo-grid" id="photoGrid">
+    <!-- slots rendered by JS -->
+  </div>
+</div>
+
+<div class="quote-strip">
+  <blockquote data-t="quoteText">"You can choose our products for a quality and stylish outdoor experience."</blockquote>
+</div>
+
+<footer class="eg-footer"><div class="eg-f-top"><div><img class="eg-f-logo" src="exit-garden-logo.png" alt="EXIT Garden" onerror="this.style.display='none'"><p class="eg-f-tag">Crafted for timeless outdoor spaces.<br>Turkey and Worldwide Projects<br>www.exitgarden.com</p><div class="eg-f-social"><a href="https://www.instagram.com/exitgardenfurniture/" title="Instagram" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/showcase/exit.garden/" title="LinkedIn" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7 10v7M7 7v.5M11 17v-4c0-1.5 1-3 3-3s3 1 3 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div></div><div><div class="eg-f-title">Collections</div><ul class="eg-f-links"><li><a href="en/kategori-oturma-grubu.html">Seating Groups</a></li><li><a href="en/kategori-sezlonglar.html">Sun Loungers</a></li><li><a href="en/kategori-masalar.html">Tables</a></li><li><a href="en/kategori-sandalyeler.html">Chairs</a></li><li><a href="en/kategori-sehpalar.html">Side Tables &amp; Benches</a></li><li><a href="en/kategori-bar-barbeku.html">Bar, Bistro &amp; Barbecue</a></li></ul></div><div><div class="eg-f-title">Company</div><ul class="eg-f-links"><li><a href="en/about.html">About Us</a></li><li><a href="en/projeler.html">Projects</a></li><li><a href="en/etkinlikler-fuarlar.html">Events &amp; Fairs</a></li><li><a href="en/uretim.html">Production</a></li><li><a href="en/surdurulebilirlik.html">Sustainability</a></li><li><a href="en/bakim-kilavuzu.html">Care &amp; Use</a></li><li><a href="en/sss.html">FAQ</a></li></ul></div><div><div class="eg-f-title">Contact</div><ul class="eg-f-links"><li><a href="mailto:info@exitgarden.com.tr">info@exitgarden.com.tr</a></li><li><a href="mailto:info@bngint.com">info@bngint.com</a></li><li><a href="mailto:export@bngint.com">export@bngint.com</a></li><li><a href="tel:02244110724">0 224 411 07 24</a></li><li><a href="https://wa.me/905547784570" target="_blank" rel="noopener">WhatsApp: +90 554 778 45 70</a></li><li><a href="en/iletisim.html">Contact Form</a></li><li class="eg-f-addr">Üçevler Mh. 82. Sk. No:1<br>Nilüfer / Bursa, Turkey</li></ul></div></div><div class="eg-f-bottom"><span>© 2026 EXIT Garden. All rights reserved.</span><span>Design · Quality · Experience</span></div></footer>
+
+<script>
+// ---- TRANSLATIONS ----
+const T={
+  tr:{navKoleksiyon:'Koleksiyonlar',navHakkimizda:'Hakkımızda',navProjeler:'Projeler',navEtkinlikler:'Etkinlikler',navUretim:'Üretim',navSurdurulebilirlik:'Sürdürülebilirlik',navIletisim:'İletişim',navSss:'SSS',eyebrow:'Üretim',heroTitle:'Üretim',p1Title:'Malzeme ve Üretim Teknolojisinde Üstünlük',p1a:'Mobilyalarımızın ana gövdesi, hafif ama son derece dayanıklı alüminyumdan üretilmektedir. Alüminyum yüzeyleri toz boya ile kaplayarak, ürünlerin korozyona ve dış etkilere karşı dayanıklılığını artırıyor, ömrünü uzatıyoruz.',p1b:'Fileli mobilyalarımızda, uluslararası standartlara uygun, dış mekan kullanımı için sertifikalandırılmış file malzemeler kullanıyoruz. Bu fileler, UV ışınlarına, neme ve aşınmaya karşı dayanıklılığıyla uzun ömürlü bir performans sunar.',p1c:'Ahşap detaylarda ise dış mekan koşullarına özel olarak seçilen iroko ağacını tercih ediyoruz. Doğal yapısıyla estetik bir dokunuş sunan iroko, dayanıklılığı sayesinde yıllarca sorunsuz bir kullanım sağlar.',p2Title:'Tasarımdan Üretime Profesyonel Yaklaşım',p2a:'Üretim süreçlerimizde son teknoloji ekipmanlar ve uzman kadrolarla çalışıyoruz. Hassas CNC kesim, lazer kaynak ve polisaj gibi işlemler, ürünlerimizin hem sağlam hem de kusursuz bir görünüme sahip olmasını sağlar.',p2b:'Her aşamada uyguladığımız sıkı kalite kontrol, kullanıcı memnuniyetini en üst düzeyde tutar.',p3Title:'Dış Mekanda Yaşamı Güzelleştiriyoruz',p3a:'Modern ve zamansız tasarımlarımız, hem konforu hem de estetiği bir araya getiriyor. Bahçeler, teraslar, otel alanları ve kafe bahçeleri gibi dış mekanlara özel olarak tasarlanan mobilyalarımız, her ortamda uyum ve zarafet sağlar.',p3b:'EXIT Garden; dayanıklılığın, tasarımın ve işlevselliğin mükemmel uyumunu sunan dış mekan mobilyalarıyla yaşam alanlarınıza değer katmaya devam ediyor.',galleryTitle:'Tesisimizden Kareler',galleryManageBtn:'Fotoğrafları Yönet',placeholder:'Fotoğraf Eklenecek',quoteText:'"Kaliteli ve şık bir dış mekan deneyimi için ürünlerimizi tercih edebilirsiniz."',ftTagline:'Zamansız dış mekânlar için tasarlandı.\nTürkiye ve Dünya Geneli Projeler',ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.',ftMotto:'Tasarım · Kalite · Deneyim'},
+  en:{navKoleksiyon:'Collections',navHakkimizda:'About Us',navProjeler:'Projects',navEtkinlikler:'Events',navUretim:'Production',navSurdurulebilirlik:'Sustainability',navIletisim:'Contact',navSss:'FAQ',eyebrow:'Production',heroTitle:'Production',p1Title:'Excellence in Material & Production Technology',p1a:'The main frame of our furniture is made of lightweight yet extremely durable aluminium. By coating aluminium surfaces with powder paint, we enhance resistance to corrosion and outdoor conditions, extending the life of our products.',p1b:'For our woven furniture, we use internationally certified outdoor-grade mesh materials. These meshes offer long-lasting performance with high resistance to UV rays, moisture and abrasion.',p1c:'For wood details, we prefer iroko wood, specially selected for outdoor conditions. With its natural aesthetic and durability, iroko provides years of flawless use.',p2Title:'Professional Approach from Design to Production',p2a:'We work with state-of-the-art equipment and expert teams in our production processes. Precision CNC cutting, laser welding and polishing ensure our products are both solid and flawlessly finished.',p2b:'Strict quality control applied at every stage keeps user satisfaction at the highest level.',p3Title:'Beautifying Life in the Outdoors',p3a:'Our modern and timeless designs bring together comfort and aesthetics. Our furniture, specially designed for outdoor spaces such as gardens, terraces, hotel areas and cafe gardens, provides harmony and elegance in every setting.',p3b:'EXIT Garden continues to add value to your living spaces with outdoor furniture that perfectly combines durability, design and functionality.',galleryTitle:'From Our Facility',galleryManageBtn:'Manage Photos',placeholder:'Photo to be Added',quoteText:'"You can choose our products for a quality and stylish outdoor experience."',ftTagline:'Designed for timeless outdoor spaces.\nTurkey and Global Projects',ftCopyright:'© 2026 EXIT Garden. All rights reserved.',ftMotto:'Design · Quality · Experience'}
+};
+function setLang(lang){
+  document.documentElement.lang=lang==='tr'?'tr':'en';
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const k=el.getAttribute('data-t');
+    if(T[lang][k]!==undefined)el.textContent=T[lang][k];
+  });
+  document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>s.classList.toggle('on',s.getAttribute('data-lang')===lang));
+  try{localStorage.setItem('eg-lang',lang)}catch(e){};
+}
+
+// ---- PHOTO GRID (Supabase) ----
+const _sb = supabase.createClient('https://aatlnmineevzakxhpgkf.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhdGxubWluZWV2emFreGhwZ2tmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNTc3NDMsImV4cCI6MjExMDczMzc0M30.Iz8PyncVpCcN_qL2smJOdbkWdWRTm3pgkLrYjHXkZOQ')
+async function loadPhotos(){
+  const grid=document.getElementById('photoGrid');
+  const lang=(function(){try{return localStorage.getItem('eg-lang')}catch(e){return null}})()||'tr';
+  const label=T[lang]?.placeholder||'Fotoğraf Eklenecek';
+  grid.innerHTML='';
+  const {data}=await _sb.from('facility_photos').select('*').order('slot_order',{ascending:true});
+  const slots=[null,null,null,null];
+  if(data) data.forEach(r=>{ if(r.slot_order>=1&&r.slot_order<=4) slots[r.slot_order-1]=r });
+  slots.forEach((row,i)=>{
+    const slot=document.createElement('div');
+    slot.className='photo-slot';
+    if(row&&row.storage_path){
+      const url=_sb.storage.from('facility-photos').getPublicUrl(row.storage_path).data.publicUrl;
+      const img=document.createElement('img');
+      img.src=url;
+      img.alt='Tesis fotoğrafı '+(i+1);
+      slot.appendChild(img);
+    }else{
+      slot.innerHTML=`<div class="photo-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>${label}</span></div>`;
+    }
+    grid.appendChild(slot);
+  });
+}
+loadPhotos();
+setLang((function(){try{return localStorage.getItem('eg-lang')}catch(e){return null}})()||'tr');
+</script>
+</body>
+</html>

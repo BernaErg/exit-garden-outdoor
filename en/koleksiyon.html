@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/">
+  <script>try{localStorage.setItem('eg-lang','en')}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXIT Garden — Koleksiyon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--olive:#626148;--olive-dark:#4a4a35;--cream:#F5F0E8;--cream-mid:#EDE5D6;--dark:#1C1612;--muted:#8A7E70;--border:#D9CFBC;}
+    html{scroll-behavior:smooth}
+    body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--dark);font-size:13px;line-height:1.75;overflow-x:hidden}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 64px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,240,232,.97);border-bottom:1px solid var(--border);}
+    .logo-img{height:52px;width:auto;object-fit:contain}
+    .nav-links{display:flex;gap:32px;list-style:none}
+    .nav-links a{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--dark);position:relative;transition:color .2s}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--olive);transform:scaleX(0);transition:transform .3s ease}
+    .nav-links a:hover,.nav-links a.active{color:var(--olive)}
+    .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+    .nav-lang{font-size:10px;letter-spacing:.15em;display:flex;gap:6px;color:var(--muted)}
+    .nav-lang span{cursor:pointer;transition:color .2s}
+    .nav-lang span.on{color:var(--dark);border-bottom:1px solid var(--dark);padding-bottom:1px}
+    .page-header{padding:140px 80px 60px;background:var(--cream)}
+    .page-eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--olive);margin-bottom:16px;display:block}
+    .page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,80px);font-weight:300;line-height:1.0}
+    .cat-grid{display:grid;padding:0 40px 80px;gap:3px;grid-template-columns:1fr 1fr;}
+    .cat-card{position:relative;overflow:hidden;cursor:pointer;display:block}
+    .cat-card:hover .cat-img{transform:scale(1.05)}
+    .cat-img-wrap{overflow:hidden}
+    .cat-img{width:100%;height:100%;object-fit:cover;transition:transform .75s cubic-bezier(.25,.46,.45,.94);display:block}
+    .cat-overlay{position:absolute;bottom:0;left:0;right:0;padding:40px 36px 36px;background:linear-gradient(to top,rgba(28,22,18,.72) 0%,transparent 100%);color:#fff;display:flex;justify-content:space-between;align-items:flex-end}
+    .cat-name{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-height:1.1}
+    .cat-count{font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.65;margin-top:4px}
+    .cat-arrow{width:38px;height:38px;border:1px solid rgba(255,255,255,.45);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all .25s;margin-left:16px}
+    .cat-card:hover .cat-arrow{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.9)}
+    .cat-card .cat-img-wrap{aspect-ratio:16/9}
+    footer{background:var(--dark);color:var(--cream);padding:72px 80px 36px}
+    .ft-logo{height:48px;width:auto;margin-bottom:20px}
+    .ft-tagline{font-size:12px;line-height:1.9;opacity:.6;max-width:300px}
+    .ft-bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;font-size:11px;opacity:.45;letter-spacing:.08em}
+    .color-opts{padding:0 80px 120px;text-align:center}
+    .color-opts .co-eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    .color-opts h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,48px);font-weight:300;margin-bottom:40px;color:var(--dark)}
+    .color-opts img{width:100%;max-width:820px;height:auto;margin:0 auto;box-shadow:0 2px 24px rgba(28,22,18,.08)}
+    @media(max-width:700px){.color-opts{padding:0 20px 80px}}
+  
+/* nav: logo ustte, menu altta */
+nav{flex-direction:column!important;justify-content:center!important;gap:6px!important;padding:10px 64px!important}
+nav .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
+.hero{margin-top:96px!important}
+
+/* nav-std: tum sayfalarda ayni menu olcusu */
+nav{padding:8px 64px!important;gap:6px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+nav .logo-img,nav .nav-logo{height:52px!important;width:auto!important}
+nav .nav-links{gap:28px!important}
+nav .nav-links a{font-size:10px!important;letter-spacing:.22em!important;font-weight:500!important}
+nav .nav-lang{font-size:10px!important;letter-spacing:.15em!important}
+nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
+</style>
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+
+  <meta name="description" content="The EXIT Garden collection: seating groups, sun loungers, tables, chairs, side tables, benches, bar and barbecue products.">
+  <link rel="canonical" href="https://www.exitgarden.com/en/koleksiyon.html">
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="EXIT Garden"><meta property="og:title" content="EXIT Garden — Koleksiyon">
+  <meta property="og:description" content="The EXIT Garden collection: seating groups, sun loungers, tables, chairs, side tables, benches, bar and barbecue products."><meta property="og:url" content="https://www.exitgarden.com/en/koleksiyon.html"><meta property="og:locale" content="en_GB"><meta property="og:image" content="https://www.exitgarden.com/og-default.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  
+
+
+  <link rel="alternate" hreflang="tr" href="https://www.exitgarden.com/koleksiyon.html">
+  <link rel="alternate" hreflang="en" href="https://www.exitgarden.com/en/koleksiyon.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.exitgarden.com/koleksiyon.html">
+  <!-- i18n-alt -->
+</head>
+<body>
+<nav id="mainNav">
+  <a href="en/index.html"><img src="exit-garden-logo.png" alt="EXIT Garden" class="logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="en/koleksiyon.html" class="active" data-t="navCollections">Collections</a></li>
+    <li><a href="en/about.html" data-t="navStory">About Us</a></li>
+    <li><a href="en/projeler.html" data-t="navProjects">Projects</a></li>
+    <li><a href="en/etkinlikler-fuarlar.html" data-t="navEvents">Events</a></li>
+    <li><a href="en/uretim.html" data-t="navUretim">Production</a></li>
+    <li><a href="en/surdurulebilirlik.html" data-t="navSurdurulebilirlik">Sustainability</a></li>
+    <li><a href="en/iletisim.html" data-t="navContact">Contact</a></li>
+    <li><a href="en/sss.html" data-t="navSSS">FAQ</a></li>
+  </ul>
+  <div class="nav-lang">
+    <span data-lang="tr" onclick="setLang('tr')">TR</span>
+    <span style="opacity:.3">/</span>
+    <span class="on" data-lang="en" onclick="setLang('en')">EN</span>
+  </div>
+</nav>
+<div class="page-header">
+  <span class="page-eyebrow" data-t="colEyebrow">All Products</span>
+  <h1 class="page-title" data-t="colTitle">Collection</h1>
+</div>
+<div class="cat-grid">
+  <a href="en/kategori-oturma-grubu.html" class="cat-card cat-card-1">
+    <div class="cat-img-wrap"><img class="cat-img" src="os-tenedos-1-t.jpg" alt="Oturma Grupları" loading="lazy"></div>
+    <div class="cat-overlay"><div><div class="cat-name" data-t="cat1Name">Seating Collections</div><div class="cat-count" data-t="cat1Count">Sets</div></div><div class="cat-arrow">&#8594;</div></div>
+  </a>
+  <a href="en/kategori-sezlonglar.html" class="cat-card cat-card-2">
+    <div class="cat-img-wrap"><img class="cat-img" src="aqua-sezlong-1-t.jpg" alt="Şezlonglar" loading="lazy"></div>
+    <div class="cat-overlay"><div><div class="cat-name" data-t="cat2Name">Sun Loungers</div><div class="cat-count" data-t="cat2Count">Lounger · Daybed</div></div><div class="cat-arrow">&#8594;</div></div>
+  </a>
+  <a href="en/kategori-masalar.html" class="cat-card cat-card-3">
+    <div class="cat-img-wrap"><img class="cat-img" src="mz-enzo-1-t.jpg" alt="Masalar" loading="lazy"></div>
+    <div class="cat-overlay"><div><div class="cat-name" data-t="cat3Name">Tables</div><div class="cat-count" data-t="cat3Count">Dining Table</div></div><div class="cat-arrow">&#8594;</div></div>
+  </a>
+  <a href="en/kategori-sandalyeler.html" class="cat-card cat-card-4">
+    <div class="cat-img-wrap"><img class="cat-img" src="sd-tenedos-1-t.jpg" alt="Sandalyeler" loading="lazy"></div>
+    <div class="cat-overlay"><div><div class="cat-name" data-t="cat4Name">Chairs</div><div class="cat-count" data-t="cat4Count">Outdoor Chairs</div></div><div class="cat-arrow">&#8594;</div></div>
+  </a>
+  <a href="en/kategori-sehpalar.html" class="cat-card cat-card-5">
+    <div class="cat-img-wrap"><img class="cat-img" src="dogo-bank-1-t.jpg" alt="Sehpalar ve Banklar" loading="lazy"></div>
+    <div class="cat-overlay"><div><div class="cat-name" data-t="cat5Name">Side Tables &amp; Benches</div><div class="cat-count" data-t="cat5Count">Side Table · Coffee Table · Bench</div></div><div class="cat-arrow">&#8594;</div></div>
+  </a>
+  <a href="en/kategori-bar-barbeku.html" class="cat-card cat-card-6">
+    <div class="cat-img-wrap"><img class="cat-img" src="bistro-bar-masa-artemis-1-t.jpg" alt="Bar, Bistro & Barbekü" loading="lazy"></div>
+    <div class="cat-overlay"><div><div class="cat-name" data-t="cat6Name">Bar, Bistro &amp; Barbecue</div><div class="cat-count" data-t="cat6Count">Bar Table · Bar Chair · Barbecue</div></div><div class="cat-arrow">&#8594;</div></div>
+  </a>
+</div>
+<section class="color-opts" id="renk-secenekleri">
+  <h2 data-t="coTitle">Color Options for Products</h2>
+  <img id="colorImg" src="renk-secenekleri-tr-2.jpg" alt="Renk Seçenekleri" loading="lazy">
+</section>
+<footer class="eg-footer"><div class="eg-f-top"><div><img class="eg-f-logo" src="exit-garden-logo.png" alt="EXIT Garden" onerror="this.style.display='none'"><p class="eg-f-tag">Crafted for timeless outdoor spaces.<br>Turkey and Worldwide Projects<br>www.exitgarden.com</p><div class="eg-f-social"><a href="https://www.instagram.com/exitgardenfurniture/" title="Instagram" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/showcase/exit.garden/" title="LinkedIn" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7 10v7M7 7v.5M11 17v-4c0-1.5 1-3 3-3s3 1 3 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div></div><div><div class="eg-f-title">Collections</div><ul class="eg-f-links"><li><a href="en/kategori-oturma-grubu.html">Seating Groups</a></li><li><a href="en/kategori-sezlonglar.html">Sun Loungers</a></li><li><a href="en/kategori-masalar.html">Tables</a></li><li><a href="en/kategori-sandalyeler.html">Chairs</a></li><li><a href="en/kategori-sehpalar.html">Side Tables &amp; Benches</a></li><li><a href="en/kategori-bar-barbeku.html">Bar, Bistro &amp; Barbecue</a></li></ul></div><div><div class="eg-f-title">Company</div><ul class="eg-f-links"><li><a href="en/about.html">About Us</a></li><li><a href="en/projeler.html">Projects</a></li><li><a href="en/etkinlikler-fuarlar.html">Events &amp; Fairs</a></li><li><a href="en/uretim.html">Production</a></li><li><a href="en/surdurulebilirlik.html">Sustainability</a></li><li><a href="en/bakim-kilavuzu.html">Care &amp; Use</a></li><li><a href="en/sss.html">FAQ</a></li></ul></div><div><div class="eg-f-title">Contact</div><ul class="eg-f-links"><li><a href="mailto:info@exitgarden.com.tr">info@exitgarden.com.tr</a></li><li><a href="mailto:info@bngint.com">info@bngint.com</a></li><li><a href="mailto:export@bngint.com">export@bngint.com</a></li><li><a href="tel:02244110724">0 224 411 07 24</a></li><li><a href="https://wa.me/905547784570" target="_blank" rel="noopener">WhatsApp: +90 554 778 45 70</a></li><li><a href="en/iletisim.html">Contact Form</a></li><li class="eg-f-addr">Üçevler Mh. 82. Sk. No:1<br>Nilüfer / Bursa, Turkey</li></ul></div></div><div class="eg-f-bottom"><span>© 2026 EXIT Garden. All rights reserved.</span><span>Design · Quality · Experience</span></div></footer>
+<script>
+const T={tr:{navCollections:'Koleksiyonlar',navStory:'Hakkımızda',navProjects:'Projeler',navEvents:'Etkinlikler',navUretim:'Üretim',navSurdurulebilirlik:'Sürdürülebilirlik',navContact:'İletişim',navSSS:'SSS',colEyebrow:'Tüm Ürünler',colTitle:'Koleksiyon',coEyebrow:'Katalogdan',coTitle:'Renk Seçenekleri',cat1Name:'Oturma Grupları',cat1Count:'Setler',cat2Name:'Şezlonglar',cat2Count:'Şezlong · Daybed',cat3Name:'Masalar',cat3Count:'Yemek Masası',cat4Name:'Sandalyeler',cat4Count:'Dış Mekan Sandalyesi',cat5Name:'Sehpalar & Banklar',cat5Count:'Yan Sehpa · Orta Sehpa · Bank',cat6Name:'Bar, Bistro & Barbekü',cat6Count:'Bar Masa · Bar Sandalye · Barbekü',ftTagline:'Zamansız dış mekânlar için tasarlandı.\nTürkiye ve Dünya Geneli Projeler',ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.',ftMotto:'Tasarım · Kalite · Deneyim'},en:{navCollections:'Collections',navStory:'About Us',navProjects:'Projects',navEvents:'Events',navUretim:'Production',navSurdurulebilirlik:'Sustainability',navContact:'Contact',navSSS:'FAQ',colEyebrow:'All Products',colTitle:'Collection',coEyebrow:'From the Catalogue',coTitle:'Color Options for Products',cat1Name:'Seating Collections',cat1Count:'Sets',cat2Name:'Sun Loungers',cat2Count:'Lounger · Daybed',cat3Name:'Tables',cat3Count:'Dining Table',cat4Name:'Chairs',cat4Count:'Outdoor Chairs',cat5Name:'Side Tables & Benches',cat5Count:'Side Table · Coffee Table · Bench',cat6Name:'Bar, Bistro & Barbecue',cat6Count:'Bar Table · Bar Chair · Barbecue',ftTagline:'Designed for timeless outdoor spaces.\nTurkey and Global Projects',ftCopyright:'© 2026 EXIT Garden. All rights reserved.',ftMotto:'Design · Quality · Experience'}};
+function setLang(lang){document.documentElement.lang=lang==='tr'?'tr':'en';var ci=document.getElementById('colorImg');if(ci){ci.src=lang==='tr'?'renk-secenekleri-tr-2.jpg':'renk-secenekleri-en.jpg';ci.alt=lang==='tr'?'Renk Seçenekleri':'Color Options';}document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(T[lang][k]!==undefined)el.textContent=T[lang][k];});document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>s.classList.toggle('on',s.getAttribute('data-lang')===lang));try{localStorage.setItem('eg-lang',lang)}catch(e){};}
+setLang((function(){try{return localStorage.getItem('eg-lang')}catch(e){return null}})()||'tr');
+</script>
+</body>
+</html>

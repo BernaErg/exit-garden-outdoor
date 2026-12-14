@@ -62,11 +62,13 @@
   var CO_URL = ['about.html', 'projeler.html', 'etkinlikler-fuarlar.html', 'uretim.html', 'surdurulebilirlik.html', 'bakim-kilavuzu.html', 'sss.html'];
   var ICON_IG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
   var ICON_LI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7 10v7M7 7v.5M11 17v-4c0-1.5 1-3 3-3s3 1 3 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
-  function list(urls, names) { return names.map(function (n, i) { return '<li><a href="' + urls[i] + '">' + n + '</a></li>'; }).join(''); }
+  var PRE = ''; // Ingilizce sayfalarda baglantilar en/ altina gider
+  function list(urls, names) { return names.map(function (n, i) { return '<li><a href="' + PRE + urls[i] + '">' + n + '</a></li>'; }).join(''); }
   function render() {
     var f = document.querySelector('footer');
     if (!f) return;
     var t = L[document.documentElement.lang === 'en' ? 'en' : 'tr'];
+    PRE = document.documentElement.lang === 'en' ? 'en/' : '';
     f.className = (f.className.replace(/\beg-footer\b/, '') + ' eg-footer').trim();
     f.innerHTML =
       '<div class="eg-f-top">' +
@@ -81,7 +83,7 @@
           '<li><a href="mailto:export@bngint.com">export@bngint.com</a></li>' +
           '<li><a href="tel:02244110724">0 224 411 07 24</a></li>' +
           '<li><a href="https://wa.me/905547784570" target="_blank" rel="noopener">WhatsApp: +90 554 778 45 70</a></li>' +
-          '<li><a href="iletisim.html">' + t.contact + '</a></li>' +
+          '<li><a href="' + PRE + 'iletisim.html">' + t.contact + '</a></li>' +
           '<li class="eg-f-addr">' + t.addr + '</li></ul></div>' +
       '</div>' +
       '<div class="eg-f-bottom"><span>' + t.copy + '</span><span>' + t.motto + '</span></div>';
@@ -92,3 +94,17 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* dil dugmesi: TR/EN artik ayri adreslere gider (Turkce: /sayfa, Ingilizce: /en/sayfa) */
+document.addEventListener('click', function (e) {
+  var el = e.target.closest ? e.target.closest('.nav-lang [data-lang]') : null;
+  if (!el) return;
+  var want = el.getAttribute('data-lang');
+  var isEn = /^\/en(\/|$)/.test(location.pathname);
+  if ((want === 'en') === isEn) return;
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  try { localStorage.setItem('eg-lang', want); } catch (_) {}
+  var path = location.pathname;
+  path = isEn ? (path.replace(/^\/en/, '') || '/') : '/en' + (path === '/' ? '/' : path);
+  location.href = path + location.search + location.hash;
+}, true);

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/">
+  <script>try{localStorage.setItem('eg-lang','en')}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --olive:#626148; --khaki:#ADA796; --cream:#F5F0E8; --cream-mid:#EDE5D6; --white:#FDFAF6; --dark:#1C1612; --border:#D9CFBC; --muted:#8A7E70; }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Montserrat',sans-serif; background:var(--cream); color:var(--dark); overflow-x:hidden; font-size:13px; line-height:1.75; }
+    img { display:block; max-width:100%; } a { text-decoration:none; color:inherit; }
+    .annbar { background:var(--olive); color:rgba(255,255,255,.88); text-align:center; padding:9px 20px; font-size:10px; letter-spacing:.32em; text-transform:uppercase; }
+    nav { position:fixed; top:34px; left:0; right:0; z-index:200; padding:4px 64px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; transition:background .4s,padding .3s,top .4s; }
+    nav.scrolled { top:0; background:rgba(253,250,246,.97); padding:4px 64px; border-bottom:1px solid var(--border); }
+    nav.page-nav { top:0; background:rgba(253,250,246,.97); padding:4px 64px; border-bottom:1px solid var(--border); }
+    .nav-logo { height:68px; width:auto; display:block; }
+    .logo-wordmark { display:flex; flex-direction:column; align-items:center; text-decoration:none; gap:3px; }
+    .logo-exit { font-family:'Philosopher',serif; font-size:24px; font-weight:400; letter-spacing:.18em; text-transform:uppercase; color:var(--dark); line-height:1; transition:color .2s; }
+    .logo-sub { font-family:'Philosopher',serif; font-size:9px; font-weight:400; letter-spacing:.40em; text-transform:uppercase; color:var(--olive); line-height:1; transition:color .2s; }
+    .nav-divider { display:flex; align-items:center; gap:7px; width:100px; margin:0 auto 2px; }
+    .nav-divider::before, .nav-divider::after { content:''; flex:1; height:0.5px; background:var(--olive); opacity:.45; }
+    .nav-gem { width:4px; height:4px; border:0.5px solid var(--olive); transform:rotate(45deg); opacity:.6; flex-shrink:0; }
+    .hero-active .nav-divider::before, .hero-active .nav-divider::after { background:rgba(255,255,255,.35); opacity:1; }
+    .hero-active .nav-gem { border-color:rgba(255,255,255,.35); opacity:1; }
+
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--dark); position:relative; transition:color .2s; }
+    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--olive); transform:scaleX(0); transition:transform .3s ease; }
+    .nav-links a:hover,.nav-links a.active { color:var(--olive); }
+    .nav-links a:hover::after,.nav-links a.active::after { transform:scaleX(1); }
+    .nav-right { position:absolute; top:50%; right:64px; transform:translateY(-50%); display:flex; align-items:center; gap:24px; }
+    .nav-lang { font-size:10px; letter-spacing:.15em; display:flex; gap:6px; color:var(--muted); }
+    .nav-lang span { cursor:pointer; transition:color .2s; }
+    .nav-lang span.on { color:var(--dark); border-bottom:1px solid var(--dark); padding-bottom:1px; }
+    .nav-icon { cursor:pointer; opacity:.65; transition:opacity .2s; }
+    .sec-title { font-family:'Cormorant Garamond',serif; font-size:clamp(34px,3.8vw,54px); font-weight:300; line-height:1.1; color:var(--dark); }
+    .products { background:var(--cream); padding:100px 80px 96px; }
+    .products-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:52px; }
+    .ft-col-title { font-size:9px; letter-spacing:.35em; text-transform:uppercase; color:var(--khaki); margin-bottom:24px; }
+    footer { background: var(--cream); color:var(--cream); padding:88px 80px 40px; }
+    .ft-top { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:56px; padding-bottom:64px; border-bottom:1px solid rgba(255,255,255,.09); margin-bottom:36px; }
+    .ft-logo { height:60px; width:auto;  margin-bottom:24px; }
+    .ft-tagline { font-size:12px; line-height:1.85; color:var(--muted); margin-bottom:28px; }
+    .ft-social { display:flex; gap:14px; }
+    .ft-social a { width:34px; height:34px; border:1px solid rgba(255,255,255,.18); border-radius:50%; display:flex; align-items:center; justify-content:center; color:rgba(245,240,232,.5); transition:border-color .2s,color .2s; }
+    .ft-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .ft-links a { font-size:12px; color:rgba(245,240,232,.48); transition:color .2s; }
+    .ft-links a:hover { color:var(--cream); }
+    .ft-bottom { display:flex; justify-content:space-between; align-items:center; font-size:10px; color:var(--muted); }
+    .fu { opacity:0; transform:translateY(32px); transition:opacity .8s ease,transform .8s ease; }
+    .fu.vis { opacity:1; transform:translateY(0); }
+    [data-t] { transition:opacity .18s ease; }
+    .visit-hero { width:100%; aspect-ratio:2/1; overflow:hidden; margin-top:48px; }
+    .visit-hero img { width:100%; height:100%; object-fit:cover; object-position:center 100%; display:block; }
+    .visit-info-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:48px; }
+    .visit-map { aspect-ratio:16/9; background:var(--cream-mid); }
+    /* Harita renk filtresi — 1 seçenek aktif, diğerleri yorum */
+    .visit-details { display:flex; flex-direction:column; gap:32px; }
+    .visit-detail-block p { font-size:13px; line-height:1.85; color:var(--dark); margin-top:4px; }
+    .visit-detail-block a { color:var(--olive); text-decoration:none; }
+    .visit-detail-block a:hover { text-decoration:underline; }
+    @media (max-width:860px) { .visit-info-grid{grid-template-columns:1fr;} }
+  
+/* nav-std: tum sayfalarda ayni menu olcusu */
+nav{padding:8px 64px!important;gap:6px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+nav .logo-img,nav .nav-logo{height:52px!important;width:auto!important}
+nav .nav-links{gap:28px!important}
+nav .nav-links a{font-size:10px!important;letter-spacing:.22em!important;font-weight:500!important}
+nav .nav-lang{font-size:10px!important;letter-spacing:.15em!important}
+nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
+</style>
+<link rel="stylesheet" href="mobile.css">
+<script src="mobile.js" defer></script>
+
+  <meta name="description" content="Contact EXIT Garden: contact form, e-mail, phone, WhatsApp and address.">
+  <link rel="canonical" href="https://www.exitgarden.com/en/iletisim.html">
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="EXIT Garden"><meta property="og:title" content="Contact">
+  <meta property="og:description" content="Contact EXIT Garden: contact form, e-mail, phone, WhatsApp and address."><meta property="og:url" content="https://www.exitgarden.com/en/iletisim.html"><meta property="og:locale" content="en_GB"><meta property="og:image" content="https://www.exitgarden.com/og-default.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  
+
+
+  <link rel="alternate" hreflang="tr" href="https://www.exitgarden.com/iletisim.html">
+  <link rel="alternate" hreflang="en" href="https://www.exitgarden.com/en/iletisim.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.exitgarden.com/iletisim.html">
+  <!-- i18n-alt -->
+</head>
+<body>
+<nav id="mainNav" class="page-nav">
+  <a href="en/index.html" class="logo-wordmark">
+    <img src="exit-garden-logo.png" alt="EXIT Garden" class="nav-logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="en/koleksiyon.html" data-t="navCollections">Collections</a></li>
+    <li><a href="en/about.html" data-t="navStory">About Us</a></li>
+    <li><a href="en/projeler.html" data-t="navProjects">Projects</a></li>
+    <li><a href="en/etkinlikler-fuarlar.html" data-t="navEvents">Events</a></li>
+    <li><a href="en/uretim.html" data-t="navUretim">Production</a></li>
+    <li><a href="en/surdurulebilirlik.html" data-t="navSurdurulebilirlik">Sustainability</a></li>
+    <li><a href="en/iletisim.html" data-t="navContact">Contact</a></li>
+    <li><a href="en/sss.html" data-t="navSSS">FAQ</a></li>
+  </ul>
+  <div class="nav-right"><div class="nav-lang"><span data-lang="tr" onclick="setLang('tr')">TR</span><span style="opacity:.3;cursor:default;">/</span><span class="on" data-lang="en" onclick="setLang('en')">EN</span></div><svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M12 12 L16 16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+</nav>
+
+<section class="products fu">
+  <div class="products-head" style="margin-bottom:40px;">
+    <h1 class="sec-title" data-t="pageTitle">Contact</h1>
+  </div>
+  <div class="visit-info-grid">
+    <div class="visit-map">
+      <iframe src="https://maps.google.com/maps?q=Üçevler+Mah.+82.+Sk.+No:1+Nilüfer+Bursa+Türkiye&output=embed" loading="lazy" style="border:0;width:100%;height:100%;"></iframe>
+    </div>
+    <div class="visit-details">
+      <div class="visit-detail-block">
+        <div class="ft-col-title" data-t="contactAddrLabel">Address</div>
+        <p data-t="contactAddr">Üçevler Mh. 82. Sk. No:1<br>Nilüfer / Bursa, Turkey</p>
+      </div>
+      <div class="visit-detail-block">
+        <div class="ft-col-title" data-t="contactInfoLabel">Contact</div>
+        <p>
+          <a href="tel:02244110724">0 224 411 07 24</a><br>
+          <a href="mailto:info@exitgarden.com.tr">info@exitgarden.com.tr</a><br>
+          <a href="mailto:info@bngint.com">info@bngint.com</a><br>
+          <a href="mailto:export@bngint.com">export@bngint.com</a><br>
+          <a href="https://wa.me/905547784570" target="_blank" rel="noopener">WhatsApp: +90 554 778 45 70</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="eg-footer"><div class="eg-f-top"><div><img class="eg-f-logo" src="exit-garden-logo.png" alt="EXIT Garden" onerror="this.style.display='none'"><p class="eg-f-tag">Crafted for timeless outdoor spaces.<br>Turkey and Worldwide Projects<br>www.exitgarden.com</p><div class="eg-f-social"><a href="https://www.instagram.com/exitgardenfurniture/" title="Instagram" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/showcase/exit.garden/" title="LinkedIn" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7 10v7M7 7v.5M11 17v-4c0-1.5 1-3 3-3s3 1 3 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div></div><div><div class="eg-f-title">Collections</div><ul class="eg-f-links"><li><a href="en/kategori-oturma-grubu.html">Seating Groups</a></li><li><a href="en/kategori-sezlonglar.html">Sun Loungers</a></li><li><a href="en/kategori-masalar.html">Tables</a></li><li><a href="en/kategori-sandalyeler.html">Chairs</a></li><li><a href="en/kategori-sehpalar.html">Side Tables &amp; Benches</a></li><li><a href="en/kategori-bar-barbeku.html">Bar, Bistro &amp; Barbecue</a></li></ul></div><div><div class="eg-f-title">Company</div><ul class="eg-f-links"><li><a href="en/about.html">About Us</a></li><li><a href="en/projeler.html">Projects</a></li><li><a href="en/etkinlikler-fuarlar.html">Events &amp; Fairs</a></li><li><a href="en/uretim.html">Production</a></li><li><a href="en/surdurulebilirlik.html">Sustainability</a></li><li><a href="en/bakim-kilavuzu.html">Care &amp; Use</a></li><li><a href="en/sss.html">FAQ</a></li></ul></div><div><div class="eg-f-title">Contact</div><ul class="eg-f-links"><li><a href="mailto:info@exitgarden.com.tr">info@exitgarden.com.tr</a></li><li><a href="mailto:info@bngint.com">info@bngint.com</a></li><li><a href="mailto:export@bngint.com">export@bngint.com</a></li><li><a href="tel:02244110724">0 224 411 07 24</a></li><li><a href="https://wa.me/905547784570" target="_blank" rel="noopener">WhatsApp: +90 554 778 45 70</a></li><li><a href="en/iletisim.html">Contact Form</a></li><li class="eg-f-addr">Üçevler Mh. 82. Sk. No:1<br>Nilüfer / Bursa, Turkey</li></ul></div></div><div class="eg-f-bottom"><span>© 2026 EXIT Garden. All rights reserved.</span><span>Design · Quality · Experience</span></div></footer>
+<script>
+  const T = {
+    tr: { ftLink1a:'Oturma Grupları',ftLink1b:'Şezlonglar',ftLink1c:'Masalar',ftLink1d:'Sandalyeler',ftLink1e:'Sehpalar &amp; Banklar',ftLink1f:'Bar, Bistro &amp; Barbekü', pageTitle:'İletişim', annbar:'2026 Koleksiyonu &nbsp;·&nbsp; Dünya Geneli Teslimat', navCollections:'Koleksiyonlar', navStory:'Hakkımızda', navProjects:'Projeler', navContact:'İletişim', navSSS:'SSS', navDesigners:'Tasarımcılar', navEvents:'Etkinlikler', navUretim:'Üretim', navSurdurulebilirlik:'Sürdürülebilirlik', navLounge:'EXIT Lounge', contactAddrLabel:'Adres', contactAddr:'Üçevler Mh. 82. Sk. No:1<br>Nilüfer / Bursa, Türkiye', contactInfoLabel:'İletişim', ftTagline:'Zamansız dış mekânlar için tasarlandı.<br>Türkiye ve Dünya Geneli Projeler<br>www.exitgarden.com', ftCol1:'Koleksiyonlar', ftCol2:'Şirket', ftLink2a:'Hakkımızda', ftLink2b:'Projeler', ftLink2c:'Malzemeler', ftLink2d:'B2B &amp; Otelcilik', ftLink2e:'Showroom', ftCol3:'İletişim', ftCopyright:'© 2026 EXIT Garden. Tüm hakları saklıdır.', ftMotto:'Tasarım · Kalite · Deneyim' },
+    en: { ftLink1a:'Seating Groups',ftLink1b:'Sun Loungers',ftLink1c:'Tables',ftLink1d:'Chairs',ftLink1e:'Side Tables &amp; Benches',ftLink1f:'Bar, Bistro &amp; Barbecue', pageTitle:'Contact', annbar:'New 2026 Collection &nbsp;·&nbsp; Worldwide Delivery', navCollections:'Collections', navStory:'About Us', navProjects:'Projects', navContact:'Contact', navSSS:'FAQ', navDesigners:'Designers', navEvents:'Events', navUretim:'Production', navSurdurulebilirlik:'Sustainability', navLounge:'EXIT Lounge', contactAddrLabel:'Address', contactAddr:'Üçevler Mh. 82. Sk. No:1<br>Nilüfer / Bursa, Turkey', contactInfoLabel:'Contact', ftTagline:'Crafted for timeless outdoor spaces.<br>Turkey and Worldwide Projects<br>www.exitgarden.com', ftCol1:'Collections', ftCol2:'Company', ftLink2a:'About Us', ftLink2b:'Projects', ftLink2c:'Materials', ftLink2d:'B2B &amp; Hospitality', ftLink2e:'Showroom', ftCol3:'Contact', ftCopyright:'© 2026 EXIT Garden. All rights reserved.', ftMotto:'Design · Quality · Experience' }
+  };
+  function setLang(lang) { document.documentElement.lang=lang; document.title=T[lang].pageTitle; document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(T[lang][k]!==undefined)el.innerHTML=T[lang][k];}); document.querySelectorAll('.nav-lang span[data-lang]').forEach(s=>s.classList.toggle('on',s.dataset.lang===lang)); try{localStorage.setItem('eg-lang',lang)}catch(e){}; }
+  const nav=document.getElementById('mainNav'); window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>10),{passive:true});
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:0.1}); document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+  setLang((function(){try{return localStorage.getItem('eg-lang')}catch(e){return null}})()||'tr');
+</script>
+</body>
+</html>
