@@ -72,7 +72,7 @@
       '<div class="eg-f-top">' +
         '<div><img class="eg-f-logo" src="exit-garden-logo.png" alt="EXIT Garden" onerror="this.style.display=\'none\'">' +
           '<p class="eg-f-tag">' + t.tag + '</p>' +
-          (SOCIAL.instagram || SOCIAL.linkedin ? '<div class="eg-f-social">' + (SOCIAL.instagram ? '<a href="' + SOCIAL.instagram + '" title="Instagram" target="_blank" rel="noopener">' + ICON_IG + '</a>' : '') + (SOCIAL.linkedin ? '<a href="' + SOCIAL.linkedin + '" title="LinkedIn" target="_blank" rel="noopener">' + ICON_LI + '</a>' : '') + '</div>' : '') + '</div></div>' +
+          (SOCIAL.instagram || SOCIAL.linkedin ? '<div class="eg-f-social">' + (SOCIAL.instagram ? '<a href="' + SOCIAL.instagram + '" title="Instagram" target="_blank" rel="noopener">' + ICON_IG + '</a>' : '') + (SOCIAL.linkedin ? '<a href="' + SOCIAL.linkedin + '" title="LinkedIn" target="_blank" rel="noopener">' + ICON_LI + '</a>' : '') + '</div>' : '') + '</div>' +
         '<div><div class="eg-f-title">' + t.c1 + '</div><ul class="eg-f-links">' + list(COL_URL, t.col) + '</ul></div>' +
         '<div><div class="eg-f-title">' + t.c2 + '</div><ul class="eg-f-links">' + list(CO_URL, t.co) + '</ul></div>' +
         '<div><div class="eg-f-title">' + t.c3 + '</div><ul class="eg-f-links">' +
@@ -91,12 +91,4 @@
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-})();
-
-/* SSS ana menuden kaldirildi (footer'da) */
-(function () {
-  function hideFaq() {
-    document.querySelectorAll('nav a[href="sss.html"]').forEach(function (a) { var li = a.closest('li') || a; li.style.display = 'none'; });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hideFaq); else hideFaq();
 })();

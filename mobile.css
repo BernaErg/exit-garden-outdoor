@@ -113,8 +113,6 @@ nav.nav-open .nav-burger span:nth-child(3){transform:translateY(-6.5px) rotate(-
   .product-grid{grid-template-columns:1fr!important;gap:28px!important}
   .gallery{position:static!important}
 }
-/* SSS ana menuden kaldirildi */
-nav .nav-links li:has(> a[href="sss.html"]){display:none!important}
 
 /* ===== ortak footer (eski mobile.js icindeki CSS buraya tasindi) ===== */
 footer.eg-footer{background:#4a4a35!important;color:#F5F0E8!important;padding:88px 80px 40px!important;font-family:"Montserrat",sans-serif}
