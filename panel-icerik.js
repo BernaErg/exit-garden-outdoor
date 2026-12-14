@@ -57,7 +57,7 @@
         cols.forEach(function (c) {
           var mine = ps.filter(function (p) { return p.collection_id === c.id; });
           if (!mine.length) return; // urunsuz koleksiyon sitede gosterilmez
-          var cover = '';
+          var cover = c.cover_path ? img('product-images', c.cover_path) : '';
           for (var i = 0; i < mine.length && !cover; i++) cover = firstImg(mine[i]);
           html += '<a href="' + PRE + 'koleksiyon-detay.html?c=' + encodeURIComponent(c.slug || c.id) + '" class="cat-card"><div class="cat-img-wrap">' +
             (cover ? '<img class="cat-img" src="' + esc(cover) + '" alt="' + esc(pick(c.name, c.name_en)) + '" loading="lazy">' : '') +

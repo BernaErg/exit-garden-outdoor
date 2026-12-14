@@ -308,6 +308,15 @@ nav { flex: 1; padding: 16px 0; }
       <label class="form-label">Kategori Adı (İngilizce)</label>
       <input class="form-input" id="col-name-en" placeholder="e.g. Chairs">
     </div>
+    <div class="form-group" id="col-cover-group">
+      <label class="form-label">Kapak Fotoğrafı (Koleksiyonlar sayfasındaki kart)</label>
+      <div id="col-cover-preview" style="margin-bottom:8px"></div>
+      <div class="upload-box" onclick="document.getElementById('col-cover-file').click()">
+        Kapak görseli seç (JPG/PNG/WEBP)
+        <input type="file" id="col-cover-file" accept="image/*" style="display:none">
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:6px">Seçilmezse kategorideki ilk ürünün ilk fotoğrafı kullanılır. Yatay (16:9) görsel en iyi sonucu verir.</div>
+    </div>
     <div class="form-group" id="col-cat-group" style="display:none">
       <label class="form-label">Sitedeki yeri</label>
       <select class="form-input" id="col-cat">
@@ -684,6 +693,9 @@ document.getElementById('add-col-btn').addEventListener('click', () => {
   document.getElementById('col-name-en').value = ''
   document.getElementById('col-cat').value = 'ozel'
   document.getElementById('col-cat-group').style.display = 'none'
+  pendingCover = null
+  document.getElementById('col-cover-preview').innerHTML = ''
+  document.getElementById('col-cover-group').style.display = ''
   openModal('modal-col')
 })
 async function editCol(e, id) {
@@ -697,8 +709,20 @@ async function editCol(e, id) {
   document.getElementById('col-cat').value = c.category || 'ozel'
   // hazır kategorilerde yer değiştirilemez
   document.getElementById('col-cat-group').style.display = 'none'
+  pendingCover = null
+  const isOzel = !c.category || c.category === 'ozel'
+  document.getElementById('col-cover-group').style.display = isOzel ? '' : 'none'
+  document.getElementById('col-cover-preview').innerHTML = c.cover_path
+    ? '<img src="' + imgUrl(c.cover_path, 'product-images') + '" style="max-width:240px;border:1px solid var(--border)">' : ''
   openModal('modal-col')
 }
+let pendingCover = null
+document.getElementById('col-cover-file').addEventListener('change', e => {
+  const f = e.target.files[0]; e.target.value = ''
+  if (!f) return
+  pendingCover = f
+  document.getElementById('col-cover-preview').innerHTML = '<img src="' + URL.createObjectURL(f) + '" style="max-width:240px;border:1px solid var(--border)">'
+})
 document.getElementById('col-save-btn').addEventListener('click', async () => {
   const id   = document.getElementById('col-id').value
   const name = document.getElementById('col-name').value.trim()
@@ -706,12 +730,19 @@ document.getElementById('col-save-btn').addEventListener('click', async () => {
   const name_en = document.getElementById('col-name-en').value.trim() || null
   const category = document.getElementById('col-cat').value || 'ozel'
   let err
+  const extra = {}
+  if (pendingCover) {
+    const cf = await shrinkImage(pendingCover)
+    const cpath = 'covers/' + Date.now() + '-' + cf.name.replace(/\s/g, '_')
+    const { error: ce } = await sb.storage.from('product-images').upload(cpath, cf)
+    if (ce) { toast('Kapak yüklenemedi: ' + ce.message, true); return }
+    extra.cover_path = cpath
+  }
   if (id) {
-    const grp = true
-    const upd = grp ? { name, name_en } : { name, name_en, category }
+    const upd = Object.assign({ name, name_en }, extra)
     err = (await sb.from('collections').update(upd).eq('id', id)).error
   } else {
-    err = (await sb.from('collections').insert({ name, name_en, category, slug: slugify(name) })).error
+    err = (await sb.from('collections').insert(Object.assign({ name, name_en, category, slug: slugify(name) }, extra))).error
   }
   if (err) { toast('Kaydedilemedi: ' + err.message, true); return }
   closeModal('modal-col')

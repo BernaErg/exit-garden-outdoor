@@ -141,6 +141,7 @@ create table if not exists public.collections (
 );
 alter table public.collections add column if not exists name_en text;
 alter table public.collections add column if not exists category text;  -- sitedeki kategori sayfasi anahtari; 'ozel' = yeni koleksiyon (ayri sayfa)
+alter table public.collections add column if not exists cover_path text;  -- yeni kategori kart kapagi (product-images/covers/...)
 alter table public.collections add column if not exists display_order int not null default 0;
 
 create table if not exists public.products (
