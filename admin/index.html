@@ -351,11 +351,11 @@ nav { flex: 1; padding: 16px 0; }
       <textarea class="form-textarea" id="product-desc-en" placeholder="Product description..."></textarea>
     </div>
     <div class="form-group">
-      <label class="form-label">Teknik özellikler (Türkçe) — her satıra bir özellik, "Etiket: Değer"</label>
+      <label class="form-label">Ölçüler ve teknik özellikler (Türkçe) — her satıra bir özellik; iki noktadan sonrasını doldurun</label>
       <textarea class="form-textarea" id="product-specs-tr" placeholder="Ölçü: 51×77×Y87 cm&#10;Ağırlık: 22,10 kg&#10;Malzeme: Alüminyum"></textarea>
     </div>
     <div class="form-group">
-      <label class="form-label">Teknik özellikler (İngilizce)</label>
+      <label class="form-label">Ölçüler ve teknik özellikler (İngilizce)</label>
       <textarea class="form-textarea" id="product-specs-en" placeholder="Dimensions: 51×77×H87 cm&#10;Weight: 22.10 kg&#10;Material: Aluminium"></textarea>
     </div>
     <div class="form-group">
@@ -739,7 +739,9 @@ function openAddProduct(colId) {
   document.getElementById('product-col-id').value = colId
   document.getElementById('product-name').value = ''
   document.getElementById('product-desc').value = ''
-  ;['product-name-en','product-desc-en','product-specs-tr','product-specs-en'].forEach(k => document.getElementById(k).value = '')
+  ;['product-name-en','product-desc-en'].forEach(k => document.getElementById(k).value = '')
+  document.getElementById('product-specs-tr').value = 'En × Derinlik × Yükseklik: \nPaketli Ağırlık: '
+  document.getElementById('product-specs-en').value = 'Width × Depth × Height: \nPacked Weight: '
   pendingProductImgs = []; existingProductImgs = []; deleteProductImgs = []
   renderProductImgs()
   openModal('modal-product')
@@ -781,6 +783,11 @@ document.getElementById('product-img-file').addEventListener('change', e => {
   e.target.value = ''
   renderProductImgs()
 })
+// değeri boş bırakılan satırları ("Etiket:") at
+function cleanSpecs(v) {
+  const out = v.split(/\r?\n/).map(l => l.trim()).filter(l => l && !/:\s*$/.test(l)).join('\n')
+  return out || null
+}
 document.getElementById('product-save-btn').addEventListener('click', async () => {
   const id    = document.getElementById('product-id').value
   const colId = document.getElementById('product-col-id').value
@@ -790,8 +797,8 @@ document.getElementById('product-save-btn').addEventListener('click', async () =
     name, description: desc,
     name_en: document.getElementById('product-name-en').value.trim() || null,
     description_en: document.getElementById('product-desc-en').value.trim() || null,
-    specs_tr: document.getElementById('product-specs-tr').value.trim() || null,
-    specs_en: document.getElementById('product-specs-en').value.trim() || null
+    specs_tr: cleanSpecs(document.getElementById('product-specs-tr').value),
+    specs_en: cleanSpecs(document.getElementById('product-specs-en').value)
   }
   if (!name) { toast('Ürün adı gerekli.', true); return }
   const btn = document.getElementById('product-save-btn')
