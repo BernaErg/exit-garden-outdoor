@@ -37,7 +37,7 @@
 
 /* ortak footer: tum sayfalarda ayni (TR/EN). Duzenlemek icin sadece burayi degistirin. */
 (function () {
-  var SOCIAL = { instagram: '', linkedin: '' }; // gercek profil adreslerini buraya yazin (bos birakilirsa ikonlar gorunmez)
+  var SOCIAL = { instagram: 'https://www.instagram.com/exitgardenfurniture/', linkedin: 'https://www.linkedin.com/showcase/exit.garden/' }; // gercek profil adreslerini buraya yazin (bos birakilirsa ikonlar gorunmez)
   var L = {
     tr: {
       tag: 'Zamansız dış mekânlar için tasarlandı.<br>Türkiye ve Dünya Geneli Projeler<br>www.exitgarden.com',

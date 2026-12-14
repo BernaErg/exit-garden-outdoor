@@ -99,6 +99,34 @@ where not exists (select 1 from public.fair_photos);
 
 -- Fuarlar: bitis tarihi
 alter table public.fairs add column if not exists end_date date;
+alter table public.fairs add column if not exists name_en text;
+alter table public.fairs add column if not exists city_en text;
+alter table public.fairs add column if not exists country_en text;
 
 -- Eski kayitlari yeni dosya adlarina cevir (gorsel optimizasyonu sonrasi .webp -> -o.jpg)
 update public.fair_photos set url = replace(url, '.webp', '-o.jpg') where url like 'fuar-foto-%.webp';
+
+-- SSS (sik sorulan sorular): panelden eklenip silinebilir
+create table if not exists public.faqs (
+  id uuid primary key default gen_random_uuid(),
+  question_tr text not null,
+  answer_tr text not null,
+  question_en text,
+  answer_en text,
+  display_order int not null default 0,
+  created_at timestamptz default now()
+);
+alter table public.faqs enable row level security;
+drop policy if exists "Public read" on public.faqs;
+drop policy if exists "Auth write" on public.faqs;
+create policy "Public read" on public.faqs for select using (true);
+create policy "Auth write" on public.faqs for all to authenticated using (true) with check (true);
+
+-- mevcut 3 soruyu ilk kurulumda ekle (tablo bossa)
+insert into public.faqs (question_tr, answer_tr, question_en, answer_en, display_order)
+select v.a, v.b, v.c, v.d, v.o from (values
+  ('Ürünleriniz dış mekan koşullarına dayanıklı mı?','Evet, tüm koleksiyonlarımız UV dayanımlı kumaşlar, toz boyalı alüminyum iskelet ve deniz kalitesinde paslanmaz aksam ile üretilmektedir. Ürünlerimiz her mevsim koşulunda zarafetle hizmet verecek şekilde tasarlanmıştır.','Are your products suitable for outdoor conditions?','Yes, all our collections are crafted with UV-resistant fabrics, powder-coated aluminium frames and marine-grade stainless accessories, designed to perform beautifully in all weather conditions.',1),
+  ('Özel ölçülerde ya da renklerde üretim yapıyor musunuz?','Evet, kendi üretim tesisimiz sayesinde ölçü, renk ve konfigürasyon bazında özel üretim yapabiliyoruz. Proje detaylarınızı bizimle paylaşmanız yeterli.','Do you offer custom sizing or colour options?','Yes, our in-house production facility allows us to accommodate custom dimensions, colours and configurations. Simply share your project details with us.',2),
+  ('Türkiye dışına teslimat yapıyor musunuz?','Evet, 28''den fazla ülkeye teslimat gerçekleştiriyoruz. Uluslararası lojistik süreçleri hakkında detaylı bilgi için bizimle iletişime geçebilirsiniz.','Do you ship internationally?','Yes, we deliver to over 28 countries. Please contact us for full details on international logistics.',3)
+) as v(a,b,c,d,o)
+where not exists (select 1 from public.faqs);

@@ -189,6 +189,7 @@ nav { flex: 1; padding: 16px 0; }
         <div class="nav-item active" data-section="katalog"><span class="nav-icon">📄</span> Katalog</div>
         <div class="nav-item" data-section="urunler"><span class="nav-icon">🪑</span> Koleksiyonlar</div>
         <div class="nav-item" data-section="fuarlar"><span class="nav-icon">🏛</span> Fuarlar</div>
+        <div class="nav-item" data-section="sss"><span class="nav-icon">❓</span> SSS</div>
         <div class="nav-item" data-section="projeler"><span class="nav-icon">🏗</span> Projeler</div>
         <div class="nav-item" data-section="tesis"><span class="nav-icon">🏭</span> Tesis Fotoğrafları</div>
       </nav>
@@ -237,6 +238,13 @@ nav { flex: 1; padding: 16px 0; }
           <input type="file" id="fair-photo-file" accept="image/*" multiple style="display:none">
           <div id="fair-photos-list" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:18px"></div>
         </div>
+      </section>
+
+      <section id="sec-sss" class="section">
+        <div class="section-title">Sıkça Sorulan Sorular</div>
+        <div class="section-desc">Sitedeki SSS sayfasında görünen sorular. Ekleyebilir, düzenleyebilir ve silebilirsiniz. İngilizce alanlar boşsa Türkçe metin gösterilir.</div>
+        <button class="btn btn-primary" id="add-faq-btn" style="margin-bottom:24px">+ Soru Ekle</button>
+        <div id="faqs-list"></div>
       </section>
 
       <section id="sec-projeler" class="section">
@@ -333,6 +341,22 @@ nav { flex: 1; padding: 16px 0; }
 </div>
 
 <!-- Fuar modal -->
+<div class="modal-overlay" id="modal-faq">
+  <div class="modal">
+    <h2 id="modal-faq-title">Soru Ekle</h2>
+    <input type="hidden" id="faq-id">
+    <div class="form-group"><label class="form-label">Soru (Türkçe)</label><input class="form-input" id="faq-q-tr"></div>
+    <div class="form-group"><label class="form-label">Cevap (Türkçe)</label><textarea class="form-textarea" id="faq-a-tr" rows="4"></textarea></div>
+    <div class="form-group"><label class="form-label">Soru (İngilizce)</label><input class="form-input" id="faq-q-en"></div>
+    <div class="form-group"><label class="form-label">Cevap (İngilizce)</label><textarea class="form-textarea" id="faq-a-en" rows="4"></textarea></div>
+    <div class="form-group"><label class="form-label">Sıra (küçük sayı önce görünür)</label><input class="form-input" id="faq-order" type="number" value="1"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-faq')">İptal</button>
+      <button class="btn btn-primary" id="faq-save-btn">Kaydet</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="modal-fair">
   <div class="modal">
     <h2 id="modal-fair-title">Fuar Ekle</h2>
@@ -351,14 +375,30 @@ nav { flex: 1; padding: 16px 0; }
         <label class="form-label">Bitiş Tarihi</label>
         <input class="form-input" id="fair-end-date" type="date">
       </div>
+    </div>
+    <div class="form-row">
       <div class="form-group">
         <label class="form-label">Şehir</label>
         <input class="form-input" id="fair-city" placeholder="İstanbul">
       </div>
+      <div class="form-group">
+        <label class="form-label">Ülke</label>
+        <input class="form-input" id="fair-country" placeholder="Türkiye">
+      </div>
     </div>
     <div class="form-group">
-      <label class="form-label">Ülke</label>
-      <input class="form-input" id="fair-country" placeholder="Türkiye">
+      <label class="form-label">Fuar Adı (İngilizce) — boşsa Türkçe ad gösterilir</label>
+      <input class="form-input" id="fair-name-en" placeholder="e.g. International Istanbul Furniture Fair">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Şehir (İngilizce)</label>
+        <input class="form-input" id="fair-city-en" placeholder="Istanbul">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ülke (İngilizce)</label>
+        <input class="form-input" id="fair-country-en" placeholder="Turkey">
+      </div>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-fair')">İptal</button>
@@ -464,6 +504,7 @@ document.querySelectorAll('.nav-item').forEach(item => {
     document.getElementById('sec-' + sec).classList.add('active')
     if (sec === 'urunler')  loadCollections()
     if (sec === 'fuarlar')  { loadFairs(); loadFairPhotos() }
+    if (sec === 'sss')      loadFaqs()
     if (sec === 'projeler') loadProjects()
   })
 })
@@ -740,6 +781,7 @@ document.getElementById('add-fair-btn').addEventListener('click', () => {
   document.getElementById('fair-name').value = ''
   document.getElementById('fair-date').value = ''
   document.getElementById('fair-end-date').value = ''
+  ;['fair-name-en','fair-city-en','fair-country-en'].forEach(i => document.getElementById(i).value = '')
   document.getElementById('fair-city').value = ''
   document.getElementById('fair-country').value = 'Türkiye'
   openModal('modal-fair')
@@ -752,6 +794,9 @@ async function editFair(id) {
   document.getElementById('fair-name').value = f.name
   document.getElementById('fair-date').value = f.fair_date || ''
   document.getElementById('fair-end-date').value = f.end_date || ''
+  document.getElementById('fair-name-en').value = f.name_en || ''
+  document.getElementById('fair-city-en').value = f.city_en || ''
+  document.getElementById('fair-country-en').value = f.country_en || ''
   document.getElementById('fair-city').value = f.city || ''
   document.getElementById('fair-country').value = f.country || 'Türkiye'
   openModal('modal-fair')
@@ -761,19 +806,79 @@ document.getElementById('fair-save-btn').addEventListener('click', async () => {
   const name    = document.getElementById('fair-name').value.trim()
   const date    = document.getElementById('fair-date').value || null
   const endDate = document.getElementById('fair-end-date').value || null
+  const nameEn    = document.getElementById('fair-name-en').value.trim() || null
+  const cityEn    = document.getElementById('fair-city-en').value.trim() || null
+  const countryEn = document.getElementById('fair-country-en').value.trim() || null
   const city    = document.getElementById('fair-city').value.trim() || null
   const country = document.getElementById('fair-country').value.trim() || 'Türkiye'
   const isPast  = document.getElementById('fair-is-past').value === 'true'
   if (!name) { toast('Fuar adı gerekli.', true); return }
   if (date && endDate && endDate < date) { toast('Bitiş tarihi başlangıçtan önce olamaz.', true); return }
   const res = id
-    ? await sb.from('fairs').update({ name, fair_date: date, end_date: endDate, city, country }).eq('id', id)
-    : await sb.from('fairs').insert({ name, fair_date: date, end_date: endDate, city, country, is_past: isPast })
+    ? await sb.from('fairs').update({ name, fair_date: date, end_date: endDate, city, country, name_en: nameEn, city_en: cityEn, country_en: countryEn }).eq('id', id)
+    : await sb.from('fairs').insert({ name, fair_date: date, end_date: endDate, city, country, name_en: nameEn, city_en: cityEn, country_en: countryEn, is_past: isPast })
   if (res.error) { toast('Kaydedilemedi: ' + res.error.message + ' (db/kurulum.sql çalıştırıldı mı?)', true); return }
   closeModal('modal-fair')
   toast(id ? 'Fuar güncellendi.' : 'Fuar eklendi.')
   loadFairs()
 })
+async function loadFaqs() {
+  const list = document.getElementById('faqs-list')
+  list.innerHTML = '<div class="loading">Yükleniyor...</div>'
+  const { data, error } = await sb.from('faqs').select('*').order('display_order').order('created_at')
+  if (error) { list.innerHTML = '<div class="loading">Hata: ' + esc(error.message) + ' (db/kurulum.sql çalıştırıldı mı?)</div>'; return }
+  if (!data.length) { list.innerHTML = '<div class="loading">Henüz soru yok. Soru eklenmezse sitede varsayılan sorular görünür.</div>'; return }
+  list.innerHTML = data.map(f =>
+    '<div class="item-row"><div class="item-row-info">'
+    + '<div class="item-row-title">' + esc(f.question_tr) + '</div>'
+    + '<div class="item-row-meta">' + esc((f.answer_tr || '').substring(0, 90)) + ((f.answer_tr || '').length > 90 ? '…' : '') + (f.question_en ? ' · EN ✓' : ' · EN yok') + '</div></div>'
+    + '<div class="item-row-actions">'
+    + '<button class="btn btn-ghost btn-sm" onclick="editFaq(\'' + esc(f.id) + '\')">Düzenle</button>'
+    + '<button class="btn btn-danger btn-sm" onclick="deleteFaq(\'' + esc(f.id) + '\')">Sil</button>'
+    + '</div></div>'
+  ).join('')
+}
+document.getElementById('add-faq-btn').addEventListener('click', async () => {
+  const { data } = await sb.from('faqs').select('display_order').order('display_order', { ascending: false }).limit(1)
+  document.getElementById('modal-faq-title').textContent = 'Soru Ekle'
+  document.getElementById('faq-id').value = ''
+  ;['faq-q-tr','faq-a-tr','faq-q-en','faq-a-en'].forEach(i => document.getElementById(i).value = '')
+  document.getElementById('faq-order').value = (data && data[0] ? data[0].display_order : 0) + 1
+  openModal('modal-faq')
+})
+async function editFaq(id) {
+  const { data: f } = await sb.from('faqs').select('*').eq('id', id).single()
+  document.getElementById('modal-faq-title').textContent = 'Soru Düzenle'
+  document.getElementById('faq-id').value = f.id
+  document.getElementById('faq-q-tr').value = f.question_tr || ''
+  document.getElementById('faq-a-tr').value = f.answer_tr || ''
+  document.getElementById('faq-q-en').value = f.question_en || ''
+  document.getElementById('faq-a-en').value = f.answer_en || ''
+  document.getElementById('faq-order').value = f.display_order || 0
+  openModal('modal-faq')
+}
+document.getElementById('faq-save-btn').addEventListener('click', async () => {
+  const id = document.getElementById('faq-id').value
+  const row = {
+    question_tr: document.getElementById('faq-q-tr').value.trim(),
+    answer_tr: document.getElementById('faq-a-tr').value.trim(),
+    question_en: document.getElementById('faq-q-en').value.trim() || null,
+    answer_en: document.getElementById('faq-a-en').value.trim() || null,
+    display_order: parseInt(document.getElementById('faq-order').value, 10) || 0
+  }
+  if (!row.question_tr || !row.answer_tr) { toast('Türkçe soru ve cevap gerekli.', true); return }
+  const res = id ? await sb.from('faqs').update(row).eq('id', id) : await sb.from('faqs').insert(row)
+  if (res.error) { toast('Kaydedilemedi: ' + res.error.message, true); return }
+  closeModal('modal-faq')
+  toast(id ? 'Soru güncellendi.' : 'Soru eklendi.')
+  loadFaqs()
+})
+async function deleteFaq(id) {
+  if (!confirm('Bu soruyu silmek istediğinizden emin misiniz?')) return
+  await sb.from('faqs').delete().eq('id', id)
+  toast('Soru silindi.')
+  loadFaqs()
+}
 async function deleteFair(id) {
   if (!confirm('Bu fuarı silmek istediğinizden emin misiniz?')) return
   await sb.from('fairs').delete().eq('id', id)
