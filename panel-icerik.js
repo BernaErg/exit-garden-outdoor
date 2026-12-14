@@ -39,7 +39,9 @@
         if (!ps.length) return;
         var grid = document.querySelector('.p-grid');
         if (!grid) return;
-        grid.insertAdjacentHTML('beforeend', ps.map(function (p) { return pCard(p, cname[p.collection_id] || ''); }).join(''));
+        var ex = grid.querySelector('.p-type'); // sayfadaki mevcut kartlarin etiketi (ornek: "Seating Set"), yoksa kategori adi
+        var lbl = ex ? ex.textContent.trim() : '';
+        grid.insertAdjacentHTML('beforeend', ps.map(function (p) { return pCard(p, lbl || cname[p.collection_id] || ''); }).join(''));
       });
     }).catch(function () {});
   }
