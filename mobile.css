@@ -137,3 +137,13 @@ footer.eg-footer a{text-decoration:none;color:inherit}
 .eg-f-top{grid-template-columns:1fr}
 .eg-f-bottom{flex-direction:column;text-align:center}}
 
+/* footer: telefonda 2 sutun (Koleksiyonlar | Sirket), marka ve iletisim tam genislik */
+@media (max-width:600px){
+  footer.eg-footer .eg-f-top{grid-template-columns:1fr 1fr;gap:28px 20px;padding-bottom:28px;margin-bottom:24px}
+  footer.eg-footer .eg-f-top>div:first-child,footer.eg-footer .eg-f-top>div:last-child{grid-column:1/-1}
+  footer.eg-footer .eg-f-logo{height:48px;margin-bottom:14px}
+  footer.eg-footer .eg-f-tag{margin-bottom:0;font-size:11px;line-height:1.7}
+  footer.eg-footer .eg-f-title{margin-bottom:14px}
+  footer.eg-footer .eg-f-links{gap:8px}
+  footer.eg-footer .eg-f-links a{font-size:12px}
+}

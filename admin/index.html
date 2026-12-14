@@ -344,8 +344,12 @@ nav { flex: 1; padding: 16px 0; }
     </div>
     <div class="form-row">
       <div class="form-group">
-        <label class="form-label">Tarih</label>
+        <label class="form-label">Başlangıç Tarihi</label>
         <input class="form-input" id="fair-date" type="date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bitiş Tarihi</label>
+        <input class="form-input" id="fair-end-date" type="date">
       </div>
       <div class="form-group">
         <label class="form-label">Şehir</label>
@@ -720,6 +724,7 @@ async function loadFairs() {
     + '<div class="item-row-title">' + esc(f.name) + '</div>'
     + '<div class="item-row-meta">'
     + (f.fair_date ? new Date(f.fair_date + 'T00:00:00').toLocaleDateString('tr-TR') : '')
+    + (f.end_date && f.end_date !== f.fair_date ? ' – ' + new Date(f.end_date + 'T00:00:00').toLocaleDateString('tr-TR') : '')
     + (f.city ? ' — ' + esc(f.city) : '')
     + (f.country ? ' / ' + esc(f.country) : '')
     + '</div></div><div class="item-row-actions">'
@@ -734,6 +739,7 @@ document.getElementById('add-fair-btn').addEventListener('click', () => {
   document.getElementById('fair-is-past').value = fairTab === 'past' ? 'true' : 'false'
   document.getElementById('fair-name').value = ''
   document.getElementById('fair-date').value = ''
+  document.getElementById('fair-end-date').value = ''
   document.getElementById('fair-city').value = ''
   document.getElementById('fair-country').value = 'Türkiye'
   openModal('modal-fair')
@@ -745,6 +751,7 @@ async function editFair(id) {
   document.getElementById('fair-is-past').value = String(f.is_past)
   document.getElementById('fair-name').value = f.name
   document.getElementById('fair-date').value = f.fair_date || ''
+  document.getElementById('fair-end-date').value = f.end_date || ''
   document.getElementById('fair-city').value = f.city || ''
   document.getElementById('fair-country').value = f.country || 'Türkiye'
   openModal('modal-fair')
@@ -753,12 +760,16 @@ document.getElementById('fair-save-btn').addEventListener('click', async () => {
   const id      = document.getElementById('fair-id').value
   const name    = document.getElementById('fair-name').value.trim()
   const date    = document.getElementById('fair-date').value || null
+  const endDate = document.getElementById('fair-end-date').value || null
   const city    = document.getElementById('fair-city').value.trim() || null
   const country = document.getElementById('fair-country').value.trim() || 'Türkiye'
   const isPast  = document.getElementById('fair-is-past').value === 'true'
   if (!name) { toast('Fuar adı gerekli.', true); return }
-  if (id) { await sb.from('fairs').update({ name, fair_date: date, city, country }).eq('id', id) }
-  else    { await sb.from('fairs').insert({ name, fair_date: date, city, country, is_past: isPast }) }
+  if (date && endDate && endDate < date) { toast('Bitiş tarihi başlangıçtan önce olamaz.', true); return }
+  const res = id
+    ? await sb.from('fairs').update({ name, fair_date: date, end_date: endDate, city, country }).eq('id', id)
+    : await sb.from('fairs').insert({ name, fair_date: date, end_date: endDate, city, country, is_past: isPast })
+  if (res.error) { toast('Kaydedilemedi: ' + res.error.message + ' (db/kurulum.sql çalıştırıldı mı?)', true); return }
   closeModal('modal-fair')
   toast(id ? 'Fuar güncellendi.' : 'Fuar eklendi.')
   loadFairs()

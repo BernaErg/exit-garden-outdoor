@@ -118,7 +118,6 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
     <li><a href="uretim.html" data-t="navUretim">Üretim</a></li>
     <li><a href="surdurulebilirlik.html" data-t="navSurdurulebilirlik">Sürdürülebilirlik</a></li>
     <li><a href="iletisim.html" data-t="navContact">İletişim</a></li>
-    <li><a href="sss.html" data-t="navSSS">SSS</a></li>
   </ul>
   <div class="nav-right"><div class="nav-lang"><span class="on" data-lang="tr" onclick="setLang('tr')">TR</span><span style="opacity:.3;cursor:default;">/</span><span data-lang="en" onclick="setLang('en')">EN</span></div><svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M12 12 L16 16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
 </nav>
@@ -245,13 +244,18 @@ nav > .nav-lang{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
   var SB='https://aatlnmineevzakxhpgkf.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhdGxubWluZWV2emFreGhwZ2tmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNTc3NDMsImV4cCI6MjExMDczMzc0M30.Iz8PyncVpCcN_qL2smJOdbkWdWRTm3pgkLrYjHXkZOQ',H={apikey:KEY,Authorization:'Bearer '+KEY},fairs=null;
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function fmt(d,l){try{return new Date(d+'T00:00:00').toLocaleDateString(l==='en'?'en-GB':'tr-TR',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}}
+  function range(f,l){if(!f.fair_date)return '';if(!f.end_date||f.end_date===f.fair_date)return fmt(f.fair_date,l);
+    var a=new Date(f.fair_date+'T00:00:00'),z=new Date(f.end_date+'T00:00:00'),loc=l==='en'?'en-GB':'tr-TR';
+    if(a.getMonth()===z.getMonth()&&a.getFullYear()===z.getFullYear())return a.getDate()+'\u2013'+z.toLocaleDateString(loc,{day:'numeric',month:'long',year:'numeric'});
+    return fmt(f.fair_date,l)+' \u2013 '+fmt(f.end_date,l);}
+  function expired(f){var d=f.end_date||f.fair_date;if(!d)return false;var t=new Date();var today=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);return d<today;}
   function row(f,l){var loc=[f.city,f.country].filter(Boolean).join(', ');
-    return '<div class="fair-item"><div class="fair-date">'+(f.fair_date?fmt(f.fair_date,l):'')+'</div><div><div class="fair-name">'+esc(f.name)+'</div>'+(loc?'<div class="fair-desc">'+esc(loc)+'</div>':'')+'</div></div>';}
+    return '<div class="fair-item"><div class="fair-date">'+range(f,l)+'</div><div><div class="fair-name">'+esc(f.name)+'</div>'+(loc?'<div class="fair-desc">'+esc(loc)+'</div>':'')+'</div></div>';}
   function fill(secId,boxId,list,l){var s=document.getElementById(secId),b=document.getElementById(boxId);if(!s||!b)return;
     if(!list.length){s.style.display='none';return;}b.innerHTML=list.map(function(f){return row(f,l);}).join('');s.style.display='';}
   function render(){if(!fairs)return;var l=document.documentElement.lang==='en'?'en':'tr';
-    fill('fairsUpcoming','fairsList',fairs.filter(function(f){return !f.is_past;}).sort(function(a,b){return (a.fair_date||'9999')<(b.fair_date||'9999')?-1:1;}),l);
-    fill('fairsPast','fairsPastList',fairs.filter(function(f){return f.is_past;}).sort(function(a,b){return (a.fair_date||'')<(b.fair_date||'')?1:-1;}),l);}
+    fill('fairsUpcoming','fairsList',fairs.filter(function(f){return !f.is_past&&!expired(f);}).sort(function(a,b){return (a.fair_date||'9999')<(b.fair_date||'9999')?-1:1;}),l);
+    fill('fairsPast','fairsPastList',fairs.filter(function(f){return f.is_past||expired(f);}).sort(function(a,b){return (a.fair_date||'')<(b.fair_date||'')?1:-1;}),l);}
   var _sl=setLang; setLang=function(l){_sl(l);render();};
   fetch(SB+'/rest/v1/fairs?select=*',{headers:H}).then(function(r){return r.ok?r.json():[];}).then(function(d){fairs=d;render();}).catch(function(){});
 

@@ -72,7 +72,7 @@ create policy "Auth write" on public.fairs for all to authenticated using (true)
 create table if not exists public.fair_photos (
   id uuid primary key default gen_random_uuid(),
   storage_path text,          -- yüklenen fotoğraflar (fair-photos bucket)
-  url text,                   -- sitedeki hazır dosyalar (ör. fuar-foto-1.webp)
+  url text,                   -- sitedeki hazır dosyalar (ör. fuar-foto-1-o.jpg)
   display_order int default 0,
   created_at timestamptz default now(),
   check (storage_path is not null or url is not null)
@@ -92,7 +92,13 @@ create policy "fair auth write" on storage.objects for all to authenticated usin
 -- 3) Sitedeki mevcut 8 fotoğrafı panelden yönetilebilir hale getir (yalnızca tablo boşsa)
 insert into public.fair_photos (url, display_order)
 select v.url, v.ord from (values
-  ('fuar-foto-1.webp',1),('fuar-foto-2.webp',2),('fuar-foto-3.webp',3),('fuar-foto-4.webp',4),
-  ('fuar-foto-5.webp',5),('fuar-foto-6.webp',6),('fuar-foto-7.webp',7),('fuar-foto-8.webp',8)
+  ('fuar-foto-1-o.jpg',1),('fuar-foto-2-o.jpg',2),('fuar-foto-3-o.jpg',3),('fuar-foto-4-o.jpg',4),
+  ('fuar-foto-5-o.jpg',5),('fuar-foto-6-o.jpg',6),('fuar-foto-7-o.jpg',7),('fuar-foto-8-o.jpg',8)
 ) as v(url,ord)
 where not exists (select 1 from public.fair_photos);
+
+-- Fuarlar: bitis tarihi
+alter table public.fairs add column if not exists end_date date;
+
+-- Eski kayitlari yeni dosya adlarina cevir (gorsel optimizasyonu sonrasi .webp -> -o.jpg)
+update public.fair_photos set url = replace(url, '.webp', '-o.jpg') where url like 'fuar-foto-%.webp';
